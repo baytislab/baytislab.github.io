@@ -37,9 +37,6 @@
       </nav>
 
       <div class="topbar-actions">
-        <a href="./studio.html" class="btn btn-outline btn-sm" title="สตูดิโอเขียน E-Book และ IG Mini E-Book">
-          เขียน E-Book
-        </a>
         <a id="topLineBtn" href="https://lin.ee/w5gssCE" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
           แอด LINE
         </a>
@@ -144,7 +141,7 @@
         </div>
         <div class="ig-spotlight-actions">
           <button class="btn btn-accent" data-nav="store" data-filter="mini">เลือกดู Mini E-Book</button>
-          <button class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.22);" id="copyMiniLinkBtn">คัดลอกลิงก์ไปแปะหน้า IG</button>
+          <button class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.22);" data-nav="store" data-filter="ebook">ดู E-Book ฉบับเต็ม</button>
         </div>
       </div>
 
@@ -162,7 +159,7 @@
       <div class="section-heading">
         <div>
           <h2>ช่องทางลัด &amp; เครื่องมือฟรี</h2>
-          <p>ติดต่อสอบถาม คำนวณพลังงาน หรือสร้าง E-Book ของคุณเอง</p>
+          <p>ติดต่อสอบถาม นัดหมายบริการ หรือคำนวณพลังงานและโปรตีนเบื้องต้น</p>
         </div>
       </div>
 
@@ -197,15 +194,15 @@
           </div>
         </button>
 
-        <a href="./studio.html" class="quick-link-tile">
+        <button class="quick-link-tile" data-nav="store" data-filter="mini" style="text-align:left;">
           <span class="qtile-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           </span>
           <div>
-            <div class="qtile-title">E-Book Studio</div>
-            <div class="qtile-sub">เขียน &amp; Export PDF ฟรี</div>
+            <div class="qtile-title">Pocket Guide ฉบับย่อ</div>
+            <div class="qtile-sub">อ่านจบไวใน 10 นาที</div>
           </div>
-        </a>
+        </button>
       </div>
     </section>
 
@@ -309,10 +306,6 @@
           <button class="filter-pill" data-filter="ebook">Full E-Book (ฉบับเต็ม)</button>
           <button class="filter-pill" data-filter="program">Training Program</button>
         </div>
-
-        <a href="./studio.html" class="btn btn-outline btn-sm">
-          + เปิดสตูดิโอเขียน E-Book
-        </a>
       </div>
 
       <div id="storeProductGrid" class="product-grid"></div>
@@ -429,7 +422,6 @@
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
         <a href="https://www.instagram.com/baytislab/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Instagram</a>
         <a href="https://lin.ee/w5gssCE" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">LINE OA</a>
-        <a href="./studio.html" class="btn btn-outline btn-sm">E-Book Studio (สำหรับผู้เขียน)</a>
       </div>
     </div>
   </footer>
