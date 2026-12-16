@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BAYTIS LAB — Train · Recover · Learn</title>
+  <meta name="description" content="BAYTIS LAB — Personal Training, Mobile Sports Massage, E-Books & IG Mini Guides โดยหลักวิทยาศาสตร์การกีฬา" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <meta property="og:title" content="BAYTIS LAB — Train · Recover · Learn" />
+  <meta property="og:description" content="Personal Training · Mobile Sports Massage · Sport Science E-Books & IG Mini Guides" />
+  <meta property="og:image" content="./assets/hero-banner.jpg" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#home" class="brand-mark" data-nav="home">
+        <img src="./assets/brand-avatar.jpg" alt="BAYTIS LAB Logo" />
+        <span class="brand-mark-text">
+          <span class="brand-mark-title">BAYTIS LAB</span>
+          <span class="brand-mark-sub">TRAIN · RECOVER · LEARN</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="เมนูหลัก">
+        <button class="nav-pill active" data-nav="home">หน้าแรก</button>
+        <button class="nav-pill" data-nav="train">Train</button>
+        <button class="nav-pill" data-nav="recover">Recover</button>
+        <button class="nav-pill" data-nav="store">E-Book & Learn</button>
+        <button class="nav-pill" data-nav="lab">คำนวณ TDEE</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <a href="./studio.html" class="btn btn-outline btn-sm" title="สตูดิโอเขียน E-Book และ IG Mini E-Book">
+          เขียน E-Book
+        </a>
+        <a id="topLineBtn" href="https://lin.ee/w5gssCE" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          แอด LINE
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section">
+    <!-- ==================== VIEW: HOME (IG LINK-IN-BIO HUB) ==================== -->
+    <section id="view-home" class="view active" aria-label="หน้าแรก BAYTIS LAB">
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div class="hero-body">
+            <div class="profile-row">
+              <img src="./assets/brand-avatar.jpg" alt="Baytis Lab" class="profile-avatar" />
+              <div>
+                <div class="profile-handle">@baytislab</div>
+                <div class="profile-sub">SPORT SCIENCE &amp; HUMAN PERFORMANCE</div>
+              </div>
+            </div>
+
+            <h1 class="hero-title">
+              ฝึกให้ถูก ฟื้นฟูให้เป็น<br />
+              <span>พัฒนาอย่างมีหลักการ</span>
+            </h1>
+
+            <p class="hero-bio">
+              ออกแบบโปรแกรมฝึกเฉพาะบุคคล บริการ Mobile Sports Massage ถึงที่พัก และคลัง E-Book / Mini Guide ฉบับย่อที่นำไปใช้ได้จริงในชีวิตประจำวัน
+            </p>
+
+            <div class="hero-cta-row">
+              <button class="btn btn-accent" data-nav="store" data-filter="mini">
+                ดู IG Mini E-Book
+              </button>
+              <button class="btn btn-primary" id="heroBookBtn">
+                นัดหมาย / ปรึกษาบริการ
+              </button>
+              <a href="https://www.instagram.com/baytislab/" target="_blank" rel="noopener" class="btn btn-outline">
+                Instagram
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img src="./assets/hero-banner.jpg" alt="BAYTIS LAB — Train Recover Learn" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Core Pillars -->
+      <div class="section-heading">
+        <div>
+          <h2>บริการและคลังความรู้</h2>
+          <p>เลือกหมวดหมู่ที่ตรงกับเป้าหมายของคุณ</p>
+        </div>
+      </div>
+
+      <div class="hub-grid">
+        <button class="hub-card" data-nav="train">
+          <div class="hub-card-thumb">
+            <img src="./assets/pillar-train.jpg" alt="TRAIN Personal Training" />
+          </div>
+          <div class="hub-card-meta">
+            <span class="hub-card-num">01 · PERSONAL TRAINING</span>
+            <span class="hub-card-arrow" aria-hidden="true">→</span>
+          </div>
+          <h3>TRAIN · โปรแกรมการฝึก</h3>
+          <p>เวทเทรนนิ่ง ลดไขมัน เพิ่มกล้ามเนื้อ ฝึกวิ่ง และให้คำปรึกษาออกแบบแผนฝึกเฉพาะบุคคล</p>
+        </button>
+
+        <button class="hub-card" data-nav="recover">
+          <div class="hub-card-thumb">
+            <img src="./assets/pillar-recover.jpg" alt="RECOVER Sports Massage" />
+          </div>
+          <div class="hub-card-meta">
+            <span class="hub-card-num">02 · MOBILE RECOVERY</span>
+            <span class="hub-card-arrow" aria-hidden="true">→</span>
+          </div>
+          <h3>RECOVER · ฟื้นฟูร่างกาย</h3>
+          <p>Mobile Sports Massage ผ่อนคลายกล้ามเนื้อ ลดอาการปวดตึงหลังฝึกและออฟฟิศซินโดรม ถึงที่พัก</p>
+        </button>
+
+        <button class="hub-card" data-nav="store">
+          <div class="hub-card-thumb">
+            <img src="./assets/pillar-learn.jpg" alt="LEARN E-Books & Knowledge" />
+          </div>
+          <div class="hub-card-meta">
+            <span class="hub-card-num">03 · E-BOOK &amp; LEARN</span>
+            <span class="hub-card-arrow" aria-hidden="true">→</span>
+          </div>
+          <h3>LEARN · E-Book &amp; ความรู้</h3>
+          <p>E-Book ฉบับเต็ม, IG Mini E-Book อ่านจบไว โปรแกรมฝึกสำเร็จรูป และบทความวิทยาศาสตร์การกีฬา</p>
+        </button>
+      </div>
+
+      <!-- IG Mini E-Book Spotlight -->
+      <div class="ig-spotlight">
+        <div>
+          <span class="ig-badge">IG EDITION · อ่านจบไวใน 10 นาที</span>
+          <h3>Mini E-Book ฉบับย่อ สำหรับสาย IG</h3>
+          <p>คัดเฉพาะเนื้อหาที่นำไปทำตามได้ทันที อ่านง่ายบนจอมือถือ ราคาเริ่มต้น ฿79 พร้อมตัวอ่านตัวอย่างฟรีก่อนตัดสินใจ</p>
+        </div>
+        <div class="ig-spotlight-actions">
+          <button class="btn btn-accent" data-nav="store" data-filter="mini">เลือกดู Mini E-Book</button>
+          <button class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.22);" id="copyMiniLinkBtn">คัดลอกลิงก์ไปแปะหน้า IG</button>
+        </div>
+      </div>
+
+      <!-- Featured E-Books Preview on Home -->
+      <div class="section-heading">
+        <div>
+          <h2>E-Book แนะนำ</h2>
+          <p>กดอ่านตัวอย่างฟรี หรือสั่งซื้อรับไฟล์ PDF ได้ทันที</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" data-nav="store">ดูทั้งหมด →</button>
+      </div>
+      <div id="homeFeaturedProducts" class="product-grid"></div>
+
+      <!-- Quick Connect Tiles -->
+      <div class="section-heading">
+        <div>
+          <h2>ช่องทางลัด &amp; เครื่องมือฟรี</h2>
+          <p>ติดต่อสอบถาม คำนวณพลังงาน หรือสร้าง E-Book ของคุณเอง</p>
+        </div>
+      </div>
+
+      <div class="quick-links-grid">
+        <a href="https://lin.ee/qxigXus" target="_blank" rel="noopener" class="quick-link-tile">
+          <span class="qtile-icon line">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </span>
+          <div>
+            <div class="qtile-title">LINE นัดหมายบริการ</div>
+            <div class="qtile-sub">Train &amp; Sports Massage</div>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/baytislab/" target="_blank" rel="noopener" class="quick-link-tile">
+          <span class="qtile-icon ig">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </span>
+          <div>
+            <div class="qtile-title">@baytislab</div>
+            <div class="qtile-sub">ความรู้สั้นๆ &amp; รีวิว</div>
+          </div>
+        </a>
+
+        <button class="quick-link-tile" data-nav="lab" style="text-align:left;">
+          <span class="qtile-icon blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </span>
+          <div>
+            <div class="qtile-title">คำนวณ TDEE &amp; โปรตีน</div>
+            <div class="qtile-sub">เครื่องมือฟรีจาก Lab</div>
+          </div>
+        </button>
+
+        <a href="./studio.html" class="quick-link-tile">
+          <span class="qtile-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </span>
+          <div>
+            <div class="qtile-title">E-Book Studio</div>
+            <div class="qtile-sub">เขียน &amp; Export PDF ฟรี</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: TRAIN ==================== -->
+    <section id="view-train" class="view" aria-label="Personal Training">
+      <div class="page-header">
+        <span class="eyebrow">01 · PERSONAL TRAINING</span>
+        <h1 class="page-title">ออกกำลังกายอย่างมีเป้าหมาย<br />ด้วยหลักวิทยาศาสตร์การกีฬา</h1>
+        <p class="page-lead">
+          ไม่ว่าคุณจะต้องการลดไขมัน เพิ่มกล้ามเนื้อ เริ่มต้นวิ่ง หรือดูแลสุขภาพให้ดีขึ้น BAYTIS LAB ออกแบบแผนฝึกที่เหมาะกับสมรรถภาพ ประสบการณ์ และชีวิตประจำวันของแต่ละบุคคล
+        </p>
+      </div>
+
+      <div id="trainServicesGrid" class="service-stack"></div>
+
+      <div class="ig-spotlight" style="margin-top:28px;">
+        <div>
+          <span class="ig-badge">START WITH A PLAN</span>
+          <h3>ทุกความก้าวหน้า เริ่มต้นจากแผนที่เหมาะกับคุณ</h3>
+          <p>การออกกำลังกายที่ดีไม่จำเป็นต้องหนักที่สุด แต่ควรเหมาะสมกับร่างกาย มีเป้าหมายชัดเจน และทำได้อย่างต่อเนื่องในระยะยาว</p>
+        </div>
+        <div class="ig-spotlight-actions">
+          <button class="btn btn-accent" data-open-booking="train">ปรึกษาเพื่อเลือกบริการที่เหมาะกับคุณ</button>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        หมายเหตุ: บริการให้คำปรึกษาด้านการออกกำลังกายไม่ใช่การตรวจวินิจฉัยหรือรักษาโรค ผู้ที่มีอาการผิดปกติหรือภาวะสุขภาพที่ต้องดูแลเป็นพิเศษ ควรได้รับการประเมินจากบุคลากรทางการแพทย์ก่อนเริ่มฝึก
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: RECOVER ==================== -->
+    <section id="view-recover" class="view" aria-label="Recovery & Mobile Sports Massage">
+      <div class="page-header">
+        <span class="eyebrow">02 · RECOVERY &amp; SPORTS MASSAGE</span>
+        <h1 class="page-title" id="recoverTitle">ผ่อนคลายกล้ามเนื้อ ฟื้นฟูร่างกาย<br />พร้อมบริการถึงที่พักของคุณ</h1>
+        <p class="page-lead" id="recoverIntro"></p>
+      </div>
+
+      <!-- 3 Benefits -->
+      <div id="recoverBenefitsGrid" class="recover-grid-3"></div>
+
+      <!-- Deliverables + Official Video -->
+      <div class="split-card">
+        <div>
+          <span class="eyebrow">WHAT YOU WILL RECEIVE</span>
+          <h2 style="margin:12px 0 12px;font-size:1.25rem;">สิ่งที่คุณจะได้รับจากบริการ</h2>
+          <ul id="recoverDeliverables" class="check-list"></ul>
+
+          <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border);">
+            <div style="font-size:0.84rem;font-weight:700;color:var(--ink);">เลือกจุดที่ต้องการเน้น (เพื่อส่งนัดหมายไวขึ้น)</div>
+            <div id="focusAreaChips" class="chip-group"></div>
+            <button class="btn btn-accent btn-block" id="bookRecoverBtn">
+              นัดหมาย Mobile Sports Massage
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <span class="eyebrow">MOBILE SPORTS MASSAGE</span>
+          <h2 style="margin:0;font-size:1.25rem;">สะดวก เป็นส่วนตัว ถึงบ้านและคอนโด</h2>
+          <p id="recoverMobileNote" style="margin:0;font-size:0.9rem;color:var(--ink-2);"></p>
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/i9aDYJlFRaM"
+              title="BAYTIS LAB Sports Massage & Recovery"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Who is it for -->
+      <div class="section-heading">
+        <div>
+          <h2>บริการนี้เหมาะกับใคร?</h2>
+          <p>ปรับแรงกดและเทคนิคตามการใช้งานร่างกายของแต่ละบุคคล</p>
+        </div>
+      </div>
+      <div id="recoverAudienceGrid" class="audience-grid"></div>
+
+      <div id="recoverDisclaimer" class="disclaimer"></div>
+    </section>
+
+    <!-- ==================== VIEW: STORE & LEARN ==================== -->
+    <section id="view-store" class="view" aria-label="E-Book Store & Knowledge">
+      <div class="page-header">
+        <span class="eyebrow">03 · LEARN &amp; DIGITAL STORE</span>
+        <h1 class="page-title">E-Book, Mini Guide หน้า IG<br />และคลังความรู้ที่ใช้ได้จริง</h1>
+        <p class="page-lead">
+          ถ่ายทอดองค์ความรู้วิทยาศาสตร์การกีฬาให้เข้าใจง่าย เรียบเรียงเป็นระบบ เลือกได้ทั้ง E-Book ฉบับเต็มและ Mini E-Book ฉบับย่อสำหรับอ่านไวบนมือถือ
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-pills" id="storeFilterPills" role="tablist">
+          <button class="filter-pill active" data-filter="all">ทั้งหมด</button>
+          <button class="filter-pill" data-filter="mini">IG Mini E-Book (ฉบับย่อ)</button>
+          <button class="filter-pill" data-filter="ebook">Full E-Book (ฉบับเต็ม)</button>
+          <button class="filter-pill" data-filter="program">Training Program</button>
+        </div>
+
+        <a href="./studio.html" class="btn btn-outline btn-sm">
+          + เปิดสตูดิโอเขียน E-Book
+        </a>
+      </div>
+
+      <div id="storeProductGrid" class="product-grid"></div>
+
+      <!-- Articles Section -->
+      <div class="section-heading" style="margin-top:48px;">
+        <div>
+          <h2>บทความและความรู้สุขภาพ</h2>
+          <p>อ่านฟรี — สรุปจากหลักฐานงานวิจัยด้านวิทยาศาสตร์การกีฬา</p>
+        </div>
+      </div>
+      <div id="articlesGrid" class="article-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW: SPORT SCIENCE LAB ==================== -->
+    <section id="view-lab" class="view" aria-label="Baytis Sport Science Calculator">
+      <div class="page-header">
+        <span class="eyebrow">FREE TOOL · SPORT SCIENCE LAB</span>
+        <h1 class="page-title">คำนวณพลังงาน (TDEE) &amp;<br />โปรตีนที่เหมาะกับเป้าหมายคุณ</h1>
+        <p class="page-lead">
+          ประเมินพลังงานต่อวันและปริมาณโปรตีนเบื้องต้นด้วยสมการ Mifflin-St Jeor พร้อมคำแนะนำแนวทางเริ่มต้นจาก BAYTIS LAB
+        </p>
+      </div>
+
+      <div class="lab-grid">
+        <div class="card">
+          <h3 style="margin:0 0 16px;font-size:1.05rem;">กรอกข้อมูลพื้นฐานของคุณ</h3>
+          <form id="tdeeForm" class="form-grid">
+            <div class="field">
+              <label for="calcGender">เพศ</label>
+              <select id="calcGender" class="select">
+                <option value="male">ชาย</option>
+                <option value="female">หญิง</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="calcAge">อายุ (ปี)</label>
+              <input id="calcAge" type="number" class="input" value="28" min="14" max="90" />
+            </div>
+            <div class="field">
+              <label for="calcWeight">น้ำหนัก (กก.)</label>
+              <input id="calcWeight" type="number" class="input" value="68" min="30" max="200" step="0.5" />
+            </div>
+            <div class="field">
+              <label for="calcHeight">ส่วนสูง (ซม.)</label>
+              <input id="calcHeight" type="number" class="input" value="172" min="120" max="220" />
+            </div>
+            <div class="field full">
+              <label for="calcActivity">ระดับกิจกรรม / การออกกำลังกายต่อสัปดาห์</label>
+              <select id="calcActivity" class="select">
+                <option value="1.2">นั่งทำงานเป็นหลัก ไม่ค่อยได้ออกกำลังกาย</option>
+                <option value="1.375">ออกกำลังกายเบาๆ 1–3 วัน/สัปดาห์</option>
+                <option value="1.55" selected>ออกกำลังกายปานกลาง 3–5 วัน/สัปดาห์</option>
+                <option value="1.725">ฝึกหนักสม่ำเสมอ 6–7 วัน/สัปดาห์</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="calcGoal">เป้าหมายหลักของคุณ</label>
+              <select id="calcGoal" class="select">
+                <option value="cut" selected>ลดไขมัน รักษากล้ามเนื้อ (Fat Loss)</option>
+                <option value="maintain">ดูแลสุขภาพ / คงรูปร่าง (Maintain &amp; Recomp)</option>
+                <option value="bulk">เพิ่มกล้ามเนื้อและความแข็งแรง (Lean Bulk)</option>
+              </select>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">YOUR LAB ESTIMATE</span>
+          <h3 style="margin:10px 0 4px;font-size:1.1rem;">ผลลัพธ์เบื้องต้นของคุณ</h3>
+          <p id="labGoalNote" style="margin:0;font-size:0.86rem;color:var(--muted);"></p>
+
+          <div class="stat-grid">
+            <div class="stat-box primary">
+              <div class="stat-label">เป้าหมายพลังงาน/วัน</div>
+              <div class="stat-value" id="resTargetKcal">1,980</div>
+              <div class="stat-unit">kcal / วัน</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">โปรตีนแนะนำ/วัน</div>
+              <div class="stat-value" id="resProtein">122–136</div>
+              <div class="stat-unit">กรัม / วัน</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">TDEE (คงน้ำหนัก)</div>
+              <div class="stat-value" id="resTdee">2,380</div>
+              <div class="stat-unit">kcal / วัน</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">BMR (พื้นฐานร่างกาย)</div>
+              <div class="stat-value" id="resBmr">1,640</div>
+              <div class="stat-unit">kcal / วัน</div>
+            </div>
+          </div>
+
+          <div class="summary-box" id="labRecommendation"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+            <button class="btn btn-accent btn-sm" id="labSendToLineBtn">ส่งผลนี้ไปปรึกษาทาง LINE</button>
+            <button class="btn btn-outline btn-sm" data-nav="store" data-filter="mini">ดู Mini E-Book ลดไขมัน</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-mark-title">BAYTIS LAB</div>
+        <div class="footer-note">TRAIN · RECOVER · LEARN — Sport Science &amp; Human Performance</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <a href="https://www.instagram.com/baytislab/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Instagram</a>
+        <a href="https://lin.ee/w5gssCE" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">LINE OA</a>
+        <a href="./studio.html" class="btn btn-outline btn-sm">E-Book Studio (สำหรับผู้เขียน)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom App Bar -->
+  <nav class="bottom-nav" aria-label="เมนูแอปมือถือ">
+    <button class="bnav-item active" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>หน้าแรก</span>
+    </button>
+    <button class="bnav-item" data-nav="train">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M4 10v4"/><path d="M20 10v4"/><path d="M8 7v10"/><path d="M16 7v10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      <span>Train</span>
+    </button>
+    <button class="bnav-item" data-nav="recover">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Recover</span>
+    </button>
+    <button class="bnav-item" data-nav="store">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>E-Book</span>
+    </button>
+    <button class="bnav-item" data-nav="lab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      <span>Lab</span>
+    </button>
+  </nav>
+
+  <!-- Reusable Interactive Modal / Bottom Sheet -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span id="modalEyebrow" class="eyebrow"></span>
+          <h3 id="modalTitle" class="modal-title"></h3>
+        </div>
+        <button id="modalCloseBtn" class="icon-close" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

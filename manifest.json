@@ -1,0 +1,16 @@
+{
+  "name": "BAYTIS LAB — Train · Recover · Learn",
+  "short_name": "BAYTIS LAB",
+  "description": "Sport Science & Human Performance — Personal Training, Mobile Sports Massage, E-Books & Mini Guides",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B1F3A",
+  "icons": [
+    {
+      "src": "./assets/brand-avatar.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
