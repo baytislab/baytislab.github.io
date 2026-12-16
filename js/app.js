@@ -678,7 +678,7 @@ function bindEvents() {
   $("#heroBookBtn").addEventListener("click", () => openBookingModal("train"));
   $("#bookRecoverBtn").addEventListener("click", () => openBookingModal("recover"));
 
-  $("#copyMiniLinkBtn").addEventListener("click", () => {
+  $("#copyMiniLinkBtn")?.addEventListener("click", () => {
     copyText(getShareUrl("#mini"), "คัดลอกลิงก์รวม IG Mini E-Book แล้ว!");
   });
 
