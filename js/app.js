@@ -4,7 +4,7 @@ import {
   RECOVER_SERVICE,
   PRODUCTS,
   ARTICLES
-} from "./data.js";
+} from "./data.js?v=3";
 
 /* ============================================================
    State
@@ -419,10 +419,10 @@ function openCheckoutModal(product) {
     <div class="order-preview">${orderMsg}</div>
 
     <div style="display:grid;grid-template-columns:1fr;gap:8px;">
-      <button class="btn btn-line btn-block" id="orderViaLineBtn">คัดลอกออเดอร์ &amp; เปิด LINE OA</button>
+      <button class="btn btn-accent btn-block" id="orderViaIgBtn">คัดลอกออเดอร์ &amp; ส่งสลิปทางแชท IG (@baytislab)</button>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button class="btn btn-outline btn-sm" id="orderViaIgBtn">คัดลอก &amp; เปิด IG DM</button>
-        <button class="btn btn-outline btn-sm" id="copyDirectBookLinkBtn">คัดลอกลิงก์ขายเล่มนี้</button>
+        <button class="btn btn-line btn-sm" id="orderViaLineBtn">หรือส่งทาง LINE OA</button>
+        <button class="btn btn-outline btn-sm" id="copyDirectBookLinkBtn">คัดลอกลิงก์หนังสือนี้</button>
       </div>
     </div>
   `;
@@ -433,14 +433,14 @@ function openCheckoutModal(product) {
     html
   });
 
-  $("#orderViaLineBtn")?.addEventListener("click", async () => {
-    await copyText(orderMsg, "คัดลอกข้อความสั่งซื้อแล้ว กำลังเปิด LINE...");
-    window.open(BRAND.links.lineGeneral, "_blank", "noopener");
+  $("#orderViaIgBtn")?.addEventListener("click", async () => {
+    await copyText(orderMsg, "คัดลอกออเดอร์แล้ว! กำลังเปิดแชท IG กดวางส่งได้เลย");
+    window.open(BRAND.links.instagramDm, "_blank", "noopener");
   });
 
-  $("#orderViaIgBtn")?.addEventListener("click", async () => {
-    await copyText(orderMsg, "คัดลอกข้อความสั่งซื้อแล้ว กำลังเปิด IG...");
-    window.open(BRAND.links.instagram, "_blank", "noopener");
+  $("#orderViaLineBtn")?.addEventListener("click", async () => {
+    await copyText(orderMsg, "คัดลอกออเดอร์แล้ว กำลังเปิด LINE OA...");
+    window.open(BRAND.links.lineGeneral, "_blank", "noopener");
   });
 
   $("#copyDirectBookLinkBtn")?.addEventListener("click", () => {
@@ -489,10 +489,11 @@ function openBookingModal(type = "train", preselectedService = "") {
         <textarea id="bkNote" class="textarea" rows="2" placeholder="ระบุเพิ่มเติมได้ (ถ้ามี)"></textarea>
       </div>
 
-      <div style="font-size:0.8rem;font-weight:700;color:var(--muted);">ข้อความนัดหมายที่จะส่งไปทาง LINE OA:</div>
+      <div style="font-size:0.8rem;font-weight:700;color:var(--muted);">ข้อความนัดหมาย (ระบบจะคัดลอกให้อัตโนมัติ แค่กดวางส่งในแชทได้เลย):</div>
       <div id="bkPreview" class="order-preview"></div>
 
-      <button type="submit" class="btn btn-line btn-block">คัดลอกข้อความ &amp; เปิด LINE นัดหมาย</button>
+      <button type="submit" class="btn btn-accent btn-block">คัดลอกข้อความ &amp; ทักแชท IG (@baytislab)</button>
+      <button type="button" id="bkLineBtn" class="btn btn-outline btn-block btn-sm">หรือส่งนัดหมายทาง LINE OA (สำหรับดูแลเทรนต่อเนื่อง)</button>
     </form>
   `;
 
@@ -532,7 +533,13 @@ function openBookingModal(type = "train", preselectedService = "") {
   $("#bookingForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const msg = buildMsg();
-    await copyText(msg, "คัดลอกรายละเอียดนัดหมายแล้ว กำลังเปิด LINE...");
+    await copyText(msg, "คัดลอกข้อความแล้ว! กำลังเปิดแชท IG กดวางส่งได้เลย");
+    window.open(BRAND.links.instagramDm, "_blank", "noopener");
+  });
+
+  $("#bkLineBtn").addEventListener("click", async () => {
+    const msg = buildMsg();
+    await copyText(msg, "คัดลอกรายละเอียดนัดหมายแล้ว กำลังเปิด LINE OA...");
     window.open(BRAND.links.lineBooking, "_blank", "noopener");
   });
 }
@@ -746,8 +753,8 @@ function bindEvents() {
       `• โปรตีนแนะนำ: ${c.proteinLow}–${c.proteinHigh} กรัม/วัน`,
       "อยากสอบถามแนวทางเริ่มต้นครับ"
     ].join("\n");
-    await copyText(msg, "คัดลอกผลคำนวณแล้ว กำลังเปิด LINE...");
-    window.open(BRAND.links.lineBooking, "_blank", "noopener");
+    await copyText(msg, "คัดลอกผลคำนวณแล้ว! กำลังเปิดแชท IG กดวางส่งได้เลย");
+    window.open(BRAND.links.instagramDm, "_blank", "noopener");
   });
 
   // Calculator live updates
