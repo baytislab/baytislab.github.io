@@ -98,6 +98,12 @@ function handleHashRoute() {
     return;
   }
 
+  if (raw === "coffee" || raw === "support") {
+    setView("home", { skipHash: true });
+    openCoffeeModal();
+    return;
+  }
+
   if (raw.startsWith("product/")) {
     const id = raw.slice("product/".length);
     const product = PRODUCTS.find((p) => p.id === id);
@@ -391,19 +397,25 @@ function openCheckoutModal(product) {
         ชำระเงินและดาวน์โหลดทันที →
       </a>
     ` : `
-      <div style="margin:14px 0 6px;font-size:0.84rem;font-weight:700;">ขั้นตอนการสั่งซื้อ (รับไฟล์ PDF ทันทีหลังแจ้งโอน)</div>
-      <div class="summary-box" style="margin-top:6px;">
-        <div style="font-size:0.8rem;color:var(--muted);">ช่องทาง PromptPay / โอนชำระ</div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;">
-          <strong style="font-size:1rem;">${BRAND.payment.promptPayId}</strong>
-          <button class="btn btn-outline btn-sm" id="copyPromptPayBtn">คัดลอกเลข</button>
+      <div style="margin:14px 0 6px;font-size:0.84rem;font-weight:700;">1. สแกนจ่ายด้วย Thai QR Payment (ทุกธนาคาร)</div>
+      <div class="qr-pay-box">
+        <span class="qr-amount-pill">ระบุยอดโอน ${formatBaht(product.price)}</span>
+        <div class="qr-frame">
+          <img src="${BRAND.payment.qrImage}" alt="BAYTIS LAB Thai QR Payment PromptPay" />
         </div>
-        <div style="font-size:0.8rem;color:var(--ink-2);margin-top:4px;">${BRAND.payment.accountName}</div>
-        <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;">${BRAND.payment.bankNote}</div>
+        <div style="font-size:0.78rem;color:var(--ink-2);font-weight:600;">
+          ${BRAND.payment.bankLabel} · ${BRAND.payment.promptPayMasked}
+        </div>
+        <a href="${BRAND.payment.qrImage}" download="BAYTISLAB-PromptPay-QR.jpg" class="btn btn-outline btn-sm">
+          บันทึกรูป QR Code (สำหรับสแกนจากมือถือ)
+        </a>
+        <div style="font-size:0.76rem;color:var(--muted);max-width:40ch;">
+          ${BRAND.payment.bankNote}
+        </div>
       </div>
     `}
 
-    <div style="font-size:0.82rem;font-weight:700;margin-top:14px;">ข้อความสั่งซื้อสำเร็จรูป (กดคัดลอกแล้วส่งใน LINE หรือ IG DM)</div>
+    <div style="font-size:0.84rem;font-weight:700;margin-top:14px;">2. กดส่งข้อความออเดอร์ + แนบสลิปเพื่อรับไฟล์ PDF</div>
     <div class="order-preview">${orderMsg}</div>
 
     <div style="display:grid;grid-template-columns:1fr;gap:8px;">
@@ -419,10 +431,6 @@ function openCheckoutModal(product) {
     eyebrow: `ORDER · ${product.badge}`,
     title: "สั่งซื้อและรับไฟล์ดิจิทัล",
     html
-  });
-
-  $("#copyPromptPayBtn")?.addEventListener("click", () => {
-    copyText(BRAND.payment.promptPayId, "คัดลอกเลข PromptPay แล้ว");
   });
 
   $("#orderViaLineBtn")?.addEventListener("click", async () => {
@@ -541,9 +549,12 @@ function openArticleModal(article) {
     <div style="display:flex;flex-direction:column;gap:14px;font-size:0.95rem;line-height:1.85;color:var(--ink-2);">
       ${article.content.map((p) => `<p style="margin:0;">${p}</p>`).join("")}
     </div>
-    <div class="summary-box" style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-      <div style="font-size:0.84rem;">อยากนำหลักการนี้ไปปรับใช้กับตารางของคุณ?</div>
-      <button class="btn btn-accent btn-sm" id="artConsultBtn">ปรึกษา BAYTIS LAB</button>
+    <div class="summary-box" style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <div style="font-size:0.84rem;">อยากนำหลักการนี้ไปปรับใช้กับตารางของคุณ หรือสนับสนุนคอนเทนต์?</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" id="artCoffeeBtn">☕ ค่ากาแฟ</button>
+        <button class="btn btn-accent btn-sm" id="artConsultBtn">ปรึกษา BAYTIS LAB</button>
+      </div>
     </div>
   `;
 
@@ -553,7 +564,44 @@ function openArticleModal(article) {
     html
   });
 
+  $("#artCoffeeBtn")?.addEventListener("click", () => openCoffeeModal());
   $("#artConsultBtn")?.addEventListener("click", () => openBookingModal("train"));
+}
+
+/* ============================================================
+   Interactive Modal 5: Support Coffee (QR PromptPay)
+   ============================================================ */
+function openCoffeeModal() {
+  const html = `
+    <p style="margin:0 0 14px;font-size:0.92rem;color:var(--ink-2);line-height:1.7;">
+      ขอบคุณทุกคนที่ติดตาม <strong>BAYTIS LAB</strong> 💛 หากความรู้ บทความ หรือเครื่องมือฟรีบนเว็บนี้มีประโยชน์ สามารถสนับสนุนค่ากาแฟเป็นกำลังใจในการสร้างคอนเทนต์วิทยาศาสตร์การกีฬาต่อไปได้ครับ
+    </p>
+
+    <div class="qr-pay-box">
+      <span class="qr-amount-pill">สนับสนุนตามกำลังศรัทธา ☕</span>
+      <div class="qr-frame">
+        <img src="${BRAND.payment.qrImage}" alt="BAYTIS LAB Support Coffee QR PromptPay" />
+      </div>
+      <div style="font-size:0.78rem;color:var(--ink-2);font-weight:600;">
+        ${BRAND.payment.bankLabel} · ${BRAND.payment.promptPayMasked}
+      </div>
+      <a href="${BRAND.payment.qrImage}" download="BAYTISLAB-Coffee-QR.jpg" class="btn btn-outline btn-sm">
+        บันทึกรูป QR Code (สแกนจากแอปธนาคาร)
+      </a>
+    </div>
+
+    <div style="display:flex;justify-content:center;margin-top:12px;">
+      <a href="${BRAND.links.instagram}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+        ติดตามความรู้ใหม่ๆ ที่ @baytislab →
+      </a>
+    </div>
+  `;
+
+  openModal({
+    eyebrow: "SUPPORT BAYTIS LAB",
+    title: "สนับสนุนค่ากาแฟ ☕",
+    html
+  });
 }
 
 /* ============================================================
@@ -671,6 +719,11 @@ function bindEvents() {
     if (artBtn) {
       const a = ARTICLES.find((item) => item.id === artBtn.dataset.openArticle);
       if (a) openArticleModal(a);
+      return;
+    }
+
+    if (e.target.closest("[data-open-coffee]")) {
+      openCoffeeModal();
     }
   });
 

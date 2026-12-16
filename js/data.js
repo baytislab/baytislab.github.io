@@ -20,11 +20,12 @@ export const BRAND = {
     instagram: "https://www.instagram.com/baytislab/",
     recoveryVideoId: "i9aDYJlFRaM"
   },
-  // ตั้งค่าการรับชำระเงินสำหรับขาย E-Book (ฟรี 0% ค่าธรรมเนียมผ่าน PromptPay + LINE)
+  // ตั้งค่าการรับชำระเงินสำหรับขาย E-Book (ฟรี 0% ค่าธรรมเนียมผ่าน Thai QR PromptPay)
   payment: {
-    promptPayId: "0XX-XXX-XXXX", // เปลี่ยนเป็นเบอร์พร้อมเพย์หรือเลขบัญชีของคุณ
-    accountName: "BAYTIS LAB (แก้ไขชื่อบัญชีใน js/data.js)",
-    bankNote: "โอนผ่าน PromptPay แล้วส่งสลิปทาง LINE OA เพื่อรับไฟล์ PDF ทันที"
+    qrImage: "./assets/promptpay-qr.jpg",
+    bankLabel: "SCB · Thai QR Payment (PromptPay)",
+    promptPayMasked: "x-xxxx-xxxx992-1",
+    bankNote: "สแกนหรือบันทึกรูป QR เพื่อโอนผ่านแอปธนาคาร (ระบุยอดตามราคาหนังสือ) แล้วส่งสลิปทาง LINE OA หรือ IG DM เพื่อรับไฟล์ PDF ทันที"
   }
 };
 

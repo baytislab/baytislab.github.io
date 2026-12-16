@@ -1509,6 +1509,48 @@ button {
   margin: 10px 0 16px;
 }
 
+/* QR Payment Box */
+.qr-pay-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px;
+  text-align: center;
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.qr-frame {
+  background: #FFFFFF;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+  max-width: 240px;
+  width: 100%;
+}
+
+.qr-frame img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.qr-amount-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   margin-top: 40px;
