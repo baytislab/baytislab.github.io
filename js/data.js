@@ -26,7 +26,7 @@ export const BRAND = {
     qrImage: "./assets/promptpay-qr.jpg",
     bankLabel: "SCB · Thai QR Payment (PromptPay)",
     promptPayMasked: "x-xxxx-xxxx992-1",
-    bankNote: "สแกนหรือบันทึกรูป QR เพื่อโอนผ่านแอปธนาคาร (ระบุยอดตามราคาหนังสือ) แล้วส่งสลิปทางแชท IG @baytislab หรือ LINE OA เพื่อรับไฟล์ PDF ทันที"
+    bankNote: "สแกนหรือบันทึกรูป QR เพื่อโอนผ่านแอปธนาคาร แล้วส่งสลิปพร้อมอีเมล (Gmail) ทางแชท IG @baytislab เพื่อเปิดสิทธิ์เข้าอ่านใน Member Reader ทันที"
   }
 };
 
@@ -159,14 +159,16 @@ export const PRODUCTS = [
   {
     id: "ig-fatloss-mini",
     category: "mini",
-    badge: "POCKET GUIDE",
+    badge: "POCKET GUIDE · พร้อมอ่าน",
     featured: true,
     bestseller: true,
+    comingSoon: false,
+    readerUrl: "./ebooks/fatloss/",
     title: "ลดไขมันฉบับคนไม่มีเวลา",
-    subtitle: "คู่มือฉบับย่อ อ่านจบใน 10 นาที วางแผนกิน + เวท + เดิน แบบไม่เครียด",
+    subtitle: "คู่มือพกพา 11 หน้า อ่านง่ายบนมือถือ วางแผนกิน + จัดจาน 2:1:1 + โพยโปรตีน + ตารางเวท 30 นาที + เช็กลิสต์ 4 สัปดาห์ติ๊กได้จริง",
     price: 99,
     originalPrice: 159,
-    pages: "12 หน้า · PDF มือถือ",
+    pages: "11 หน้า · Member Web Reader + เช็กลิสต์ 4 สัปดาห์",
     format: "9:16 Mobile Ready",
     coverImage: "./assets/cover-ig-fatloss-mini.jpg",
     accent: "#0D7DF2",
@@ -175,9 +177,9 @@ export const PRODUCTS = [
     coverLine2: "FOR BUSY PEOPLE",
     checkoutUrl: "",
     highlights: [
-      "สูตรตั้งเป้าพลังงานและโปรตีนแบบไม่ต้องชั่งอาหารทุกมื้อ",
-      "ตารางเวท 30 นาที/วัน สำหรับคนทำงานยุ่ง",
-      "เช็กลิสต์พฤติกรรม 5 ข้อที่ทำให้ลดไขมันได้ต่อเนื่องไม่โยโย่"
+      "อ่านบนมือถือสัดส่วน 9:16 ปัดหน้าได้ลื่น + จำหน้าที่อ่านล่าสุดให้อัตโนมัติ",
+      "จัดจาน 2:1:1 + โพยโปรตีนร้านสะดวกซื้อ/ตามสั่ง + เมนู 1 วันจริง (~1,650 kcal)",
+      "ตารางเวท 30 นาทีพร้อมภาพท่าฝึก 6 ท่า + สเกล RPE + เช็กลิสต์ 4 สัปดาห์ติ๊กเก็บประวัติได้จริง"
     ],
     sampleChapters: [
       {
@@ -197,9 +199,10 @@ export const PRODUCTS = [
   {
     id: "ig-office-recovery-mini",
     category: "mini",
-    badge: "POCKET GUIDE",
+    badge: "COMING SOON",
     featured: true,
     bestseller: false,
+    comingSoon: true,
     title: "7 ท่าคลายคอ บ่า ไหล่ สำหรับชาวออฟฟิศ",
     subtitle: "ฉบับย่อทำตามได้ทันทีหน้าโต๊ะทำงาน ใช้เวลาแค่วันละ 8 นาที",
     price: 79,
@@ -231,9 +234,10 @@ export const PRODUCTS = [
   {
     id: "ig-gym-starter-mini",
     category: "mini",
-    badge: "POCKET GUIDE",
+    badge: "COMING SOON",
     featured: false,
     bestseller: false,
+    comingSoon: true,
     title: "ตารางเวทมือใหม่ 3 วัน/สัปดาห์",
     subtitle: "เข้ายิมแบบไม่หลงทาง รู้ทันทีว่าต้องเล่นท่าไหน กี่เซ็ต พักกี่นาที",
     price: 99,
@@ -261,9 +265,10 @@ export const PRODUCTS = [
   {
     id: "ebook-strength-blueprint",
     category: "ebook",
-    badge: "FULL E-BOOK",
+    badge: "COMING SOON",
     featured: true,
-    bestseller: true,
+    bestseller: false,
+    comingSoon: true,
     title: "Strength & Body Composition Blueprint",
     subtitle: "คู่มือฉบับเต็มด้านวิทยาศาสตร์การฝึกเวทเทรนนิ่ง ลดไขมัน และสร้างกล้ามเนื้ออย่างยั่งยืน",
     price: 490,
@@ -295,9 +300,10 @@ export const PRODUCTS = [
   {
     id: "ebook-run-smart",
     category: "ebook",
-    badge: "FULL E-BOOK",
+    badge: "COMING SOON",
     featured: false,
     bestseller: false,
+    comingSoon: true,
     title: "Run Smart: วิ่งอย่างเข้าใจ ไม่เจ็บ ไม่เหนื่อยเกิน",
     subtitle: "คู่มือฝึกวิ่งและคาร์ดิโอจากพื้นฐานสู่ 10K ด้วยหลัก Zone 2 และเวทเสริมสำหรับนักวิ่ง",
     price: 390,
@@ -325,9 +331,10 @@ export const PRODUCTS = [
   {
     id: "program-8wk-lean",
     category: "program",
-    badge: "TRAINING PROGRAM",
+    badge: "COMING SOON",
     featured: false,
     bestseller: false,
+    comingSoon: true,
     title: "8-Week Lean Strength Program",
     subtitle: "โปรแกรมฝึกด้วยตัวเอง 8 สัปดาห์ (เลือกได้ทั้งยิมและดัมเบลที่บ้าน) พร้อมตารางเพิ่มน้ำหนักอัตโนมัติ",
     price: 590,

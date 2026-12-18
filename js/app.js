@@ -4,7 +4,7 @@ import {
   RECOVER_SERVICE,
   PRODUCTS,
   ARTICLES
-} from "./data.js?v=5";
+} from "./data.js?v=6";
 
 /* ============================================================
    State
@@ -185,15 +185,24 @@ function createProductCardHTML(p) {
         <p class="product-subtitle">${p.subtitle}</p>
 
         <div class="product-price-row">
-          <span class="price-now">${formatBaht(p.price)}</span>
-          ${p.originalPrice > p.price ? `<span class="price-old">${formatBaht(p.originalPrice)}</span>` : ""}
-          ${savePct > 0 ? `<span class="tag" style="color:var(--accent);background:var(--accent-soft);">ประหยัด ${savePct}%</span>` : ""}
+          <span class="price-now">${p.comingSoon ? "เร็วๆ นี้" : formatBaht(p.price)}</span>
+          ${!p.comingSoon && p.originalPrice > p.price ? `<span class="price-old">${formatBaht(p.originalPrice)}</span>` : ""}
+          ${!p.comingSoon && savePct > 0 ? `<span class="tag" style="color:var(--accent);background:var(--accent-soft);">ประหยัด ${savePct}%</span>` : ""}
+          ${p.comingSoon ? `<span class="tag">คาดราคา ${formatBaht(p.price)}</span>` : ""}
         </div>
 
         <div class="product-actions">
           <button class="btn btn-outline btn-sm" data-preview-product="${p.id}">อ่านตัวอย่าง</button>
-          <button class="btn btn-accent btn-sm" data-buy-product="${p.id}">สั่งซื้อ</button>
+          ${p.comingSoon
+            ? `<button class="btn btn-primary btn-sm" data-waitlist-product="${p.id}">แจ้งเตือนเมื่อออก</button>`
+            : `<button class="btn btn-accent btn-sm" data-buy-product="${p.id}">สั่งซื้อ</button>`
+          }
         </div>
+        ${p.readerUrl && !p.comingSoon ? `
+          <a href="${p.readerUrl}" class="btn btn-ghost btn-sm btn-block" style="margin-top:4px;font-size:0.78rem;color:var(--accent);">
+            เคยซื้อแล้ว? เข้าสู่ระบบอ่านเล่มนี้ →
+          </a>
+        ` : ""}
       </div>
     </article>
   `;
@@ -354,10 +363,13 @@ function openReaderModal(product, chapterIdx = 0) {
 
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;">
       <div>
-        <div style="font-size:0.74rem;color:var(--muted);font-weight:600;">ราคาพิเศษ</div>
-        <div style="font-size:1.35rem;font-weight:800;">${formatBaht(product.price)}</div>
+        <div style="font-size:0.74rem;color:var(--muted);font-weight:600;">${product.comingSoon ? "สถานะ" : "ราคาพิเศษ"}</div>
+        <div style="font-size:1.35rem;font-weight:800;">${product.comingSoon ? "เร็วๆ นี้" : formatBaht(product.price)}</div>
       </div>
-      <button class="btn btn-accent" id="readerBuyNowBtn">สั่งซื้อเล่มนี้ทันที</button>
+      ${product.comingSoon
+        ? `<button class="btn btn-primary" id="readerWaitlistBtn">ลงชื่อแจ้งเตือนเมื่อออก</button>`
+        : `<button class="btn btn-accent" id="readerBuyNowBtn">สั่งซื้อเล่มนี้ทันที</button>`
+      }
     </div>
   `;
 
@@ -370,6 +382,33 @@ function openReaderModal(product, chapterIdx = 0) {
   $("#readerPrevBtn")?.addEventListener("click", () => openReaderModal(product, chapterIdx - 1));
   $("#readerNextBtn")?.addEventListener("click", () => openReaderModal(product, chapterIdx + 1));
   $("#readerBuyNowBtn")?.addEventListener("click", () => openCheckoutModal(product));
+  $("#readerWaitlistBtn")?.addEventListener("click", () => openWaitlistModal(product));
+}
+
+function openWaitlistModal(product) {
+  const msg = [
+    "สวัสดีครับ BAYTIS LAB",
+    `สนใจหนังสือ "${product.title}" (Coming Soon)`,
+    "หากเปิดตัวพร้อมขายแล้ว รบกวนทักแจ้งด้วยนะครับ"
+  ].join("\n");
+
+  openModal({
+    eyebrow: "COMING SOON · EARLY ACCESS",
+    title: "แจ้งเตือนเมื่อหนังสือเปิดตัว",
+    html: `
+      <div class="summary-box">
+        <div style="font-weight:800;">${product.title}</div>
+        <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">เล่มนี้กำลังอยู่ระหว่างจัดทำเนื้อหาและภาพประกอบอย่างละเอียดเพื่อให้ได้คุณภาพที่ดีที่สุดครับ</div>
+      </div>
+      <div class="order-preview">${msg}</div>
+      <button class="btn btn-accent btn-block" id="waitlistIgBtn">คัดลอกข้อความ &amp; ทักจองสิทธิ์ทางแชท IG</button>
+    `
+  });
+
+  $("#waitlistIgBtn")?.addEventListener("click", async () => {
+    await copyText(msg, "คัดลอกข้อความแล้ว! กำลังเปิดแชท IG");
+    window.open(BRAND.links.instagramDm, "_blank", "noopener");
+  });
 }
 
 /* ============================================================
@@ -379,10 +418,11 @@ function openCheckoutModal(product) {
   const orderCode = `BL-${product.id.slice(0, 4).toUpperCase()}-${String(Date.now()).slice(-4)}`;
   const orderMsg = [
     `สวัสดีครับ BAYTIS LAB`,
-    `ต้องการสั่งซื้อ: ${product.title} (${product.badge})`,
+    `ต้องการสั่งซื้อ: ${product.title}`,
     `ราคา: ${formatBaht(product.price)}`,
     `รหัสออเดอร์: ${orderCode}`,
-    `แจ้งโอน / ขอรับไฟล์ PDF ครับ`
+    `อีเมลสำหรับเปิดสิทธิ์เข้าอ่าน: [พิมพ์อีเมล Gmail ของคุณที่นี่]`,
+    `แนบสลิปโอนเงินให้ครับ`
   ].join("\n");
 
   const directUrl = getShareUrl(`#product/${product.id}`);
@@ -421,7 +461,7 @@ function openCheckoutModal(product) {
       </div>
     `}
 
-    <div style="font-size:0.84rem;font-weight:700;margin-top:14px;">2. กดส่งข้อความออเดอร์ + แนบสลิปเพื่อรับไฟล์ PDF</div>
+    <div style="font-size:0.84rem;font-weight:700;margin-top:14px;">2. กดส่งข้อความออเดอร์ + อีเมลของคุณ + สลิป เพื่อเปิดสิทธิ์อ่านทันที</div>
     <div class="order-preview">${orderMsg}</div>
 
     <div style="display:grid;grid-template-columns:1fr;gap:8px;">
@@ -430,6 +470,11 @@ function openCheckoutModal(product) {
         <button class="btn btn-line btn-sm" id="orderViaLineBtn">หรือส่งทาง LINE OA</button>
         <button class="btn btn-outline btn-sm" id="copyDirectBookLinkBtn">คัดลอกลิงก์หนังสือนี้</button>
       </div>
+      ${product.readerUrl ? `
+        <a href="${product.readerUrl}" class="btn btn-ghost btn-sm btn-block" style="color:var(--accent);">
+          ได้รับสิทธิ์แล้ว? เข้าสู่ระบบเปิดอ่านหนังสือ →
+        </a>
+      ` : ""}
     </div>
   `;
 
@@ -698,6 +743,13 @@ function bindEvents() {
     if (buyBtn) {
       const p = PRODUCTS.find((item) => item.id === buyBtn.dataset.buyProduct);
       if (p) openCheckoutModal(p);
+      return;
+    }
+
+    const waitBtn = e.target.closest("[data-waitlist-product]");
+    if (waitBtn) {
+      const p = PRODUCTS.find((item) => item.id === waitBtn.dataset.waitlistProduct);
+      if (p) openWaitlistModal(p);
       return;
     }
 
