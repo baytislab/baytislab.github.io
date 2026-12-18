@@ -1098,6 +1098,30 @@ button {
   box-shadow: 0 12px 24px rgba(11, 31, 58, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
 }
 
+.book-cover-img-wrap {
+  width: 158px;
+  border-radius: 6px 12px 12px 6px;
+  overflow: hidden;
+  box-shadow: -6px 12px 26px rgba(11, 31, 58, 0.22);
+  transition: transform 0.25s ease;
+}
+
+.book-cover-img-wrap.mini-ratio {
+  width: 132px;
+  border-radius: 14px;
+  box-shadow: 0 12px 24px rgba(11, 31, 58, 0.2);
+}
+
+.book-cover-img-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.product-card:hover .book-cover-img-wrap {
+  transform: translateY(-3px) scale(1.02);
+}
+
 .book-cover-top {
   display: flex;
   justify-content: space-between;

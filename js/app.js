@@ -4,7 +4,7 @@ import {
   RECOVER_SERVICE,
   PRODUCTS,
   ARTICLES
-} from "./data.js?v=3";
+} from "./data.js?v=5";
 
 /* ============================================================
    State
@@ -93,7 +93,7 @@ function handleHashRoute() {
     return;
   }
 
-  if (raw === "mini" || raw === "ig") {
+  if (raw === "mini" || raw === "pocket" || raw === "ig") {
     setView("store", { filter: "mini", skipHash: true });
     return;
   }
@@ -160,17 +160,23 @@ function createProductCardHTML(p) {
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         </button>
 
-        <div class="book-mockup ${isMini ? "mini-ratio" : ""}" style="background: linear-gradient(155deg, ${p.accent} 0%, #0B1F3A 100%);">
-          <div class="book-cover-top">
-            <span>${p.coverTag}</span>
-            <span>B</span>
+        ${p.coverImage ? `
+          <div class="book-cover-img-wrap ${isMini ? "mini-ratio" : ""}">
+            <img src="${p.coverImage}" alt="${p.title}" loading="lazy" />
           </div>
-          <div class="book-cover-center">
-            <div class="book-cover-line1">${p.coverLine1}</div>
-            <div class="book-cover-line2">${p.coverLine2}</div>
+        ` : `
+          <div class="book-mockup ${isMini ? "mini-ratio" : ""}" style="background: linear-gradient(155deg, ${p.accent} 0%, #0B1F3A 100%);">
+            <div class="book-cover-top">
+              <span>${p.coverTag}</span>
+              <span>B</span>
+            </div>
+            <div class="book-cover-center">
+              <div class="book-cover-line1">${p.coverLine1}</div>
+              <div class="book-cover-line2">${p.coverLine2}</div>
+            </div>
+            <div class="book-cover-foot">BAYTIS LAB</div>
           </div>
-          <div class="book-cover-foot">BAYTIS LAB</div>
-        </div>
+        `}
       </div>
 
       <div class="product-body">
@@ -639,7 +645,7 @@ function calculateLab() {
     proteinLow = Math.round(weight * 1.8);
     proteinHigh = Math.round(weight * 2.2);
     goalNote = "ลดพลังงานลง ~400 kcal/วัน จาก TDEE เพื่อลดไขมันอย่างปลอดภัยและไม่เสียกล้ามเนื้อ";
-    recText = "แนะนำ: ฝึกเวทเทรนนิ่ง 3 วัน/สัปดาห์ + เดินวันละ 7,500–9,000 ก้าว และเริ่มต้นอ่าน Mini E-Book 'ลดไขมันฉบับคนไม่มีเวลา' เพื่อวางแผนมื้ออาหารแบบไม่เครียด";
+    recText = "แนะนำ: ฝึกเวทเทรนนิ่ง 3 วัน/สัปดาห์ + เดินวันละ 7,500–9,000 ก้าว และเริ่มต้นอ่าน Pocket Guide 'ลดไขมันฉบับคนไม่มีเวลา' เพื่อวางแผนมื้ออาหารแบบไม่เครียด";
   } else if (goal === "bulk") {
     targetKcal = Math.round(tdee + 250);
     proteinLow = Math.round(weight * 1.6);
