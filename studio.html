@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAYTIS LAB — Local E-Book Studio</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <style>
+    body {
+      padding-bottom: 40px;
+    }
+
+    .studio-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 24px 0 48px;
+    }
+
+    @media (min-width: 960px) {
+      .studio-shell {
+        grid-template-columns: 440px 1fr;
+        align-items: start;
+      }
+    }
+
+    .studio-sidebar {
+      position: sticky;
+      top: 84px;
+      max-height: calc(100vh - 104px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .chapter-editor {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chapter-editor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .preview-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    /* Book Page Frames */
+    .book-page {
+      width: 100%;
+      max-width: 680px;
+      min-height: 920px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      padding: 48px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .preview-stage.mode-mini .book-page {
+      max-width: 410px;
+      min-height: 728px;
+      padding: 36px 28px;
+      border-radius: 24px;
+    }
+
+    .book-page.cover-page {
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .cover-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .cover-main-title {
+      font-size: clamp(1.9rem, 3.8vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 14px 0 12px;
+    }
+
+    .preview-stage.mode-mini .cover-main-title {
+      font-size: 1.85rem;
+    }
+
+    .cover-sub {
+      font-size: 1rem;
+      line-height: 1.6;
+      opacity: 0.88;
+      max-width: 38ch;
+    }
+
+    .cover-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      padding-top: 18px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .content-page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .content-page-body {
+      margin: 28px 0 auto;
+    }
+
+    .content-page-num {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+
+    .content-page-title {
+      margin: 6px 0 18px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .content-page-text {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--ink-2);
+      white-space: pre-line;
+    }
+
+    .content-page-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+    }
+
+    .swatch.active {
+      border-color: var(--ink);
+      transform: scale(1.1);
+    }
+
+    /* Clean Print / PDF Export */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .container,
+      .studio-shell {
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+      }
+      .preview-stage {
+        gap: 0 !important;
+      }
+      .book-page {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        max-width: none !important;
+        width: 100% !important;
+        min-height: 100vh !important;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .book-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <a href="./index.html" class="brand-mark">
+        <img src="./assets/brand-avatar.jpg" alt="BAYTIS LAB" />
+        <span class="brand-mark-text">
+          <span class="brand-mark-title">BAYTIS LAB STUDIO</span>
+          <span class="brand-mark-sub">E-BOOK &amp; IG MINI E-BOOK CREATOR</span>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <a href="./index.html" class="btn btn-outline btn-sm">← กลับหน้าเว็บหลัก</a>
+        <button id="copyJsonBtn" class="btn btn-outline btn-sm">คัดลอกโค้ดลงร้าน</button>
+        <button id="exportPdfBtn" class="btn btn-accent btn-sm">Export เป็น PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="studio-shell">
+      <!-- Left Editor Panel -->
+      <aside class="studio-sidebar no-print">
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <span class="eyebrow">FREE CREATOR STUDIO</span>
+            <h2 style="margin:8px 0 4px;font-size:1.15rem;">ตั้งค่าหนังสือของคุณ</h2>
+            <p style="margin:0;font-size:0.82rem;color:var(--muted);">
+              เขียนแล้วกด <strong>Export เป็น PDF</strong> เพื่อนำไปขายได้ทันที และกด <strong>คัดลอกโค้ดลงร้าน</strong> ไปวางใน <code>js/data.js</code>
+            </p>
+          </div>
+
+          <div class="field">
+            <label>รูปแบบหนังสือ</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" class="filter-pill active" id="modeMiniBtn">IG Mini (9:16 มือถือ)</button>
+              <button type="button" class="filter-pill" id="modeFullBtn">Full E-Book (A4)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="stTitle">ชื่อหนังสือ</label>
+            <input id="stTitle" class="input" type="text" />
+          </div>
+
+          <div class="field">
+            <label for="stSubtitle">คำโปรยสั้นๆ</label>
+            <textarea id="stSubtitle" class="textarea" rows="2"></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="stCoverLine1">หัวปก (อังกฤษบรรทัด 1)</label>
+              <input id="stCoverLine1" class="input" type="text" />
+            </div>
+            <div class="field">
+              <label for="stCoverLine2">หัวปก (บรรทัด 2)</label>
+              <input id="stCoverLine2" class="input" type="text" />
+            </div>
+            <div class="field">
+              <label for="stPrice">ราคาขาย (บาท)</label>
+              <input id="stPrice" class="input" type="number" />
+            </div>
+            <div class="field">
+              <label for="stOrigPrice">ราคาเต็ม (บาท)</label>
+              <input id="stOrigPrice" class="input" type="number" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>โทนสีปก</label>
+            <div class="swatch-row" id="swatchRow">
+              <button type="button" class="swatch active" data-color="#0D7DF2" style="background:#0D7DF2;"></button>
+              <button type="button" class="swatch" data-color="#0B1F3A" style="background:#0B1F3A;"></button>
+              <button type="button" class="swatch" data-color="#0B6E99" style="background:#0B6E99;"></button>
+              <button type="button" class="swatch" data-color="#1D4ED8" style="background:#1D4ED8;"></button>
+              <button type="button" class="swatch" data-color="#0F766E" style="background:#0F766E;"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <h3 style="margin:0;font-size:1rem;">หน้าเนื้อหา / บท</h3>
+            <button type="button" id="addChapterBtn" class="btn btn-accent btn-sm">+ เพิ่มหน้า</button>
+          </div>
+          <div id="chaptersEditorList" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </aside>
+
+      <!-- Right Live Preview (Also Printable to PDF) -->
+      <section>
+        <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+          <div style="font-size:0.86rem;font-weight:700;color:var(--ink-2);">
+            พรีวิวหนังสือจริง (บันทึกอัตโนมัติในเครื่องของคุณ)
+          </div>
+          <button type="button" id="resetDraftBtn" class="btn btn-ghost btn-sm">รีเซ็ตเป็นตัวอย่างเริ่มต้น</button>
+        </div>
+
+        <div id="previewStage" class="preview-stage mode-mini"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "baytislab_ebook_studio_v1";
+
+    const DEFAULT_DRAFT = {
+      mode: "mini", // "mini" | "ebook"
+      title: "ลดไขมันฉบับคนไม่มีเวลา",
+      subtitle: "คู่มือฉบับย่อ อ่านจบใน 10 นาที วางแผนกิน + เวท + เดิน แบบทำได้จริงในชีวิตประจำวัน",
+      coverLine1: "FAT LOSS",
+      coverLine2: "FOR BUSY PEOPLE",
+      price: 99,
+      originalPrice: 159,
+      accent: "#0D7DF2",
+      chapters: [
+        {
+          title: "ทำไมแผนลดไขมันส่วนใหญ่ถึงพังในสัปดาห์ที่ 2?",
+          body: "หลายคนเริ่มต้นด้วยความตั้งใจเต็มร้อย แต่เลือกแผนที่ตึงเกินไป เช่น อดแป้งทันที หรือออกกำลังกายทุกวันจนร่างพัง\n\nแนวทางของ BAYTIS LAB คือเริ่มจากโครงสร้างที่คุณทำได้ต่อเนื่องอย่างน้อย 80% ของทุกสัปดาห์ เพราะความสม่ำเสมอคือตัวแปรที่ให้ผลลัพธ์ดีที่สุดในระยะยาว"
+        },
+        {
+          title: "สูตร 3 ข้อ: โปรตีน + ผัก + ก้าวเดิน",
+          body: "1. โปรตีน: ตั้งเป้า 1.6–2.0 กรัม ต่อน้ำหนักตัว 1 กก. เพื่อช่วยรักษากล้ามเนื้อและอิ่มนาน\n\n2. ไฟเบอร์: เติมผักอย่างน้อย 2 มื้อต่อวันเพื่อคุมความหิวและช่วยระบบขับถ่าย\n\n3. ก้าวเดิน (NEAT): ตั้งเป้า 7,500–9,000 ก้าวต่อวัน เพิ่มการใช้พลังงานโดยไม่ทำให้ล้าเกินไป"
+        },
+        {
+          title: "ตารางเวทเทรนนิ่ง 30 นาที (3 วัน/สัปดาห์)",
+          body: "วันจันทร์ / พุธ / ศุกร์ (Full Body)\n• Squat หรือ Leg Press — 3 เซ็ต x 8–10 ครั้ง\n• Dumbbell Chest Press — 3 เซ็ต x 8–10 ครั้ง\n• Seated Cable Row หรือ Dumbbell Row — 3 เซ็ต x 10 ครั้ง\n• Plank — 3 เซ็ต x 30–45 วินาที\n\nคุมความเหนื่อยให้อยู่ที่ RPE 7.5–8 (รู้สึกว่ายังยกต่อได้อีกประมาณ 2 ครั้ง)"
+        }
+      ]
+    };
+
+    let draft = loadDraft();
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return structuredClone(DEFAULT_DRAFT);
+    }
+
+    function saveDraft() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function syncInputs() {
+      document.getElementById("stTitle").value = draft.title;
+      document.getElementById("stSubtitle").value = draft.subtitle;
+      document.getElementById("stCoverLine1").value = draft.coverLine1;
+      document.getElementById("stCoverLine2").value = draft.coverLine2;
+      document.getElementById("stPrice").value = draft.price;
+      document.getElementById("stOrigPrice").value = draft.originalPrice;
+
+      document.getElementById("modeMiniBtn").classList.toggle("active", draft.mode === "mini");
+      document.getElementById("modeFullBtn").classList.toggle("active", draft.mode === "ebook");
+
+      document.querySelectorAll(".swatch").forEach((s) => {
+        s.classList.toggle("active", s.dataset.color === draft.accent);
+      });
+    }
+
+    function renderChapterEditors() {
+      const container = document.getElementById("chaptersEditorList");
+      container.innerHTML = draft.chapters.map((ch, idx) => `
+        <div class="chapter-editor" data-idx="${idx}">
+          <div class="chapter-editor-head">
+            <span>หน้า ${String(idx + 1).padStart(2, "0")}</span>
+            ${draft.chapters.length > 1 ? `<button type="button" class="btn btn-ghost btn-sm" data-del-ch="${idx}" style="padding:2px 8px;font-size:0.74rem;">ลบ</button>` : ""}
+          </div>
+          <input class="input" type="text" data-ch-title="${idx}" value="${escapeAttr(ch.title)}" placeholder="หัวข้อหน้านี้" />
+          <textarea class="textarea" rows="4" data-ch-body="${idx}" placeholder="เนื้อหาหน้านี้...">${escapeHtml(ch.body)}</textarea>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/"/g, "&quot;");
+    }
+
+    function renderPreview() {
+      const stage = document.getElementById("previewStage");
+      stage.className = `preview-stage ${draft.mode === "mini" ? "mode-mini" : "mode-full"}`;
+
+      const badgeLabel = draft.mode === "mini" ? "BAYTIS LAB · IG MINI E-BOOK" : "BAYTIS LAB · FULL E-BOOK EDITION";
+
+      const coverHtml = `
+        <div class="book-page cover-page" style="background: linear-gradient(155deg, ${draft.accent} 0%, #0B1F3A 100%);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="cover-kicker">${badgeLabel}</span>
+            <span style="font-weight:800;font-size:1.1rem;">B</span>
+          </div>
+
+          <div style="margin:auto 0;">
+            <div style="font-size:0.85rem;font-weight:700;letter-spacing:0.14em;opacity:0.8;">
+              ${escapeHtml(draft.coverLine1)} ${draft.coverLine2 ? "· " + escapeHtml(draft.coverLine2) : ""}
+            </div>
+            <h1 class="cover-main-title">${escapeHtml(draft.title)}</h1>
+            <p class="cover-sub">${escapeHtml(draft.subtitle)}</p>
+          </div>
+
+          <div class="cover-footer">
+            <span>TRAIN · RECOVER · LEARN</span>
+            <span>@baytislab</span>
+          </div>
+        </div>
+      `;
+
+      const pagesHtml = draft.chapters.map((ch, idx) => `
+        <div class="book-page">
+          <div class="content-page-head">
+            <span>BAYTIS LAB</span>
+            <span>${escapeHtml(draft.title)}</span>
+          </div>
+
+          <div class="content-page-body">
+            <div class="content-page-num">${draft.mode === "mini" ? "PAGE" : "CHAPTER"} ${String(idx + 1).padStart(2, "0")}</div>
+            <h2 class="content-page-title">${escapeHtml(ch.title)}</h2>
+            <div class="content-page-text">${escapeHtml(ch.body)}</div>
+          </div>
+
+          <div class="content-page-foot">
+            <span>@baytislab · Sport Science &amp; Human Performance</span>
+            <span>${idx + 1} / ${draft.chapters.length}</span>
+          </div>
+        </div>
+      `).join("");
+
+      const backCoverHtml = `
+        <div class="book-page" style="background:#F7F9FC;justify-content:center;text-align:center;gap:16px;">
+          <img src="./assets/brand-avatar.jpg" alt="BAYTIS LAB" style="width:84px;height:84px;border-radius:50%;margin:0 auto;border:2px solid var(--border-strong);" />
+          <div style="font-size:0.78rem;font-weight:700;letter-spacing:0.14em;color:var(--accent);">THANK YOU FOR READING</div>
+          <h2 style="margin:0;font-size:1.45rem;font-weight:800;">เริ่มต้นพัฒนาตัวเองไปกับ BAYTIS LAB</h2>
+          <p style="margin:0 auto;max-width:38ch;font-size:0.92rem;color:var(--ink-2);">
+            หากต้องการคำปรึกษาส่วนตัว โปรแกรมฝึกเฉพาะบุคคล หรือ Mobile Sports Massage สามารถทักสอบถามได้ตลอดครับ
+          </p>
+          <div style="margin-top:10px;font-size:0.86rem;font-weight:700;color:var(--ink);">
+            IG: @baytislab &nbsp;·&nbsp; LINE: lin.ee/w5gssCE
+          </div>
+        </div>
+      `;
+
+      stage.innerHTML = coverHtml + pagesHtml + backCoverHtml;
+    }
+
+    function generateStoreEntryCode() {
+      const slug = "book-" + String(Date.now()).slice(-5);
+      const isMini = draft.mode === "mini";
+      const obj = {
+        id: slug,
+        category: isMini ? "mini" : "ebook",
+        badge: isMini ? "IG MINI E-BOOK" : "FULL E-BOOK",
+        featured: true,
+        bestseller: false,
+        title: draft.title,
+        subtitle: draft.subtitle,
+        price: Number(draft.price) || 99,
+        originalPrice: Number(draft.originalPrice) || Number(draft.price) || 99,
+        pages: `${draft.chapters.length + 2} หน้า · ${isMini ? "PDF มือถือ" : "A4 PDF"}`,
+        format: isMini ? "9:16 Mobile Ready" : "Full Digital Book",
+        accent: draft.accent,
+        coverTag: isMini ? "MINI GUIDE" : "FULL EDITION",
+        coverLine1: draft.coverLine1 || "BAYTIS LAB",
+        coverLine2: draft.coverLine2 || "DIGITAL GUIDE",
+        checkoutUrl: "",
+        highlights: draft.chapters.slice(0, 3).map((c) => c.title),
+        sampleChapters: draft.chapters.slice(0, 2).map((c, i) => ({
+          title: `หน้า ${String(i + 1).padStart(2, "0")} · ${c.title}`,
+          body: c.body
+        }))
+      };
+      return JSON.stringify(obj, null, 2) + ",";
+    }
+
+    // Bindings
+    ["stTitle", "stSubtitle", "stCoverLine1", "stCoverLine2", "stPrice", "stOrigPrice"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        draft.title = document.getElementById("stTitle").value;
+        draft.subtitle = document.getElementById("stSubtitle").value;
+        draft.coverLine1 = document.getElementById("stCoverLine1").value;
+        draft.coverLine2 = document.getElementById("stCoverLine2").value;
+        draft.price = Number(document.getElementById("stPrice").value) || 0;
+        draft.originalPrice = Number(document.getElementById("stOrigPrice").value) || 0;
+        saveDraft();
+        renderPreview();
+      });
+    });
+
+    document.getElementById("modeMiniBtn").addEventListener("click", () => {
+      draft.mode = "mini";
+      saveDraft();
+      syncInputs();
+      renderPreview();
+    });
+
+    document.getElementById("modeFullBtn").addEventListener("click", () => {
+      draft.mode = "ebook";
+      saveDraft();
+      syncInputs();
+      renderPreview();
+    });
+
+    document.getElementById("swatchRow").addEventListener("click", (e) => {
+      const btn = e.target.closest(".swatch");
+      if (!btn) return;
+      draft.accent = btn.dataset.color;
+      saveDraft();
+      syncInputs();
+      renderPreview();
+    });
+
+    document.getElementById("addChapterBtn").addEventListener("click", () => {
+      draft.chapters.push({
+        title: `หัวข้อหน้าใหม่ ${draft.chapters.length + 1}`,
+        body: "พิมพ์เนื้อหาที่ต้องการถ่ายทอดลงตรงนี้..."
+      });
+      saveDraft();
+      renderChapterEditors();
+      renderPreview();
+    });
+
+    document.getElementById("chaptersEditorList").addEventListener("input", (e) => {
+      if (e.target.dataset.chTitle !== undefined) {
+        draft.chapters[Number(e.target.dataset.chTitle)].title = e.target.value;
+      } else if (e.target.dataset.chBody !== undefined) {
+        draft.chapters[Number(e.target.dataset.chBody)].body = e.target.value;
+      }
+      saveDraft();
+      renderPreview();
+    });
+
+    document.getElementById("chaptersEditorList").addEventListener("click", (e) => {
+      const delBtn = e.target.closest("[data-del-ch]");
+      if (!delBtn) return;
+      draft.chapters.splice(Number(delBtn.dataset.delCh), 1);
+      saveDraft();
+      renderChapterEditors();
+      renderPreview();
+    });
+
+    document.getElementById("exportPdfBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("copyJsonBtn").addEventListener("click", async () => {
+      const code = generateStoreEntryCode();
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast("คัดลอกโค้ดแล้ว! นำไปวางใน PRODUCTS ในไฟล์ js/data.js ได้เลย");
+      } catch {
+        prompt("คัดลอกโค้ดนี้ไปวางใน js/data.js:", code);
+      }
+    });
+
+    document.getElementById("resetDraftBtn").addEventListener("click", () => {
+      draft = structuredClone(DEFAULT_DRAFT);
+      saveDraft();
+      syncInputs();
+      renderChapterEditors();
+      renderPreview();
+      showToast("รีเซ็ตเป็นตัวอย่างเริ่มต้นแล้ว");
+    });
+
+    syncInputs();
+    renderChapterEditors();
+    renderPreview();
+  </script>
+</body>
+</html>

@@ -2,2958 +2,478 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Coach BAY" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BAYTIS LAB — Train · Recover · Learn</title>
+  <meta name="description" content="BAYTIS LAB — Personal Training, Mobile Sports Massage, E-Books & IG Mini Guides โดยหลักวิทยาศาสตร์การกีฬา" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://baytislab.github.io/" />
+  <meta property="og:title" content="BAYTIS LAB — Train · Recover · Learn" />
+  <meta property="og:description" content="Personal Training · Mobile Sports Massage · E-Books &amp; IG Mini Guides · TDEE Lab" />
+  <meta property="og:image" content="https://baytislab.github.io/assets/bio-link-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://baytislab.github.io/assets/bio-link-banner.png" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <title>Coach BAY — ระบบบันทึกการเทรน วิ่ง เวท & นวดกีฬา</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"IBM Plex Sans Thai"', '"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['"Plus Jakarta Sans"', '"IBM Plex Sans Thai"', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body { font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif; background-color: #f4f7fb; color: #0f172a; -webkit-tap-highlight-color: transparent; padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
-    .safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
-    .bottom-nav { background: rgba(255,255,255,0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-    .num { font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif; font-variant-numeric: tabular-nums; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .glass-header { background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .animate-fade-up { animation: fadeUp 0.22s ease-out; }
-    .modal-backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); }
-    .pill-active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css?v=3" />
 </head>
-<body class="min-h-screen pb-16">
-  <!-- GitHub Pages API Connection (Data stays safely in your private Google Sheet & Drive) -->
-  <script>
-    window.GAS_INITIAL_TOKEN = "";
-    window.GAS_WEB_APP_URL = "";
-    window.COACHHUB_API_URL = "https://script.google.com/macros/s/AKfycbzvu5Kx4Vxt-6v1KRbm4c0w4P-IZCPLTNocsLQsBmbSX9qkhvaThbcWBC0a7TZt1jlTcQ/exec";
-  </script>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#home" class="brand-mark" data-nav="home">
+        <img src="./assets/brand-avatar.jpg" alt="BAYTIS LAB Logo" />
+        <span class="brand-mark-text">
+          <span class="brand-mark-title">BAYTIS LAB</span>
+          <span class="brand-mark-sub">TRAIN · RECOVER · LEARN</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="เมนูหลัก">
+        <button class="nav-pill active" data-nav="home">หน้าแรก</button>
+        <button class="nav-pill" data-nav="train">Train</button>
+        <button class="nav-pill" data-nav="recover">Recover</button>
+        <button class="nav-pill" data-nav="store">E-Book & Learn</button>
+        <button class="nav-pill" data-nav="lab">คำนวณ TDEE</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <a id="topIgDmBtn" href="https://ig.me/m/baytislab" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          ทักแชท IG
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section">
+    <!-- ==================== VIEW: HOME (IG LINK-IN-BIO HUB) ==================== -->
+    <section id="view-home" class="view active" aria-label="หน้าแรก BAYTIS LAB">
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div class="hero-body">
+            <div class="profile-row">
+              <img src="./assets/brand-avatar.jpg" alt="Baytis Lab" class="profile-avatar" />
+              <div>
+                <div class="profile-handle">@baytislab</div>
+                <div class="profile-sub">SPORT SCIENCE &amp; HUMAN PERFORMANCE</div>
+              </div>
+            </div>
+
+            <h1 class="hero-title">
+              ฝึกให้ถูก ฟื้นฟูให้เป็น<br />
+              <span>พัฒนาอย่างมีหลักการ</span>
+            </h1>
+
+            <p class="hero-bio">
+              ออกแบบโปรแกรมฝึกเฉพาะบุคคล บริการ Mobile Sports Massage ถึงที่พัก และคลัง E-Book / Mini Guide ฉบับย่อที่นำไปใช้ได้จริงในชีวิตประจำวัน
+            </p>
+
+            <div class="hero-cta-row">
+              <button class="btn btn-accent" data-nav="store" data-filter="mini">
+                ดู IG Mini E-Book
+              </button>
+              <button class="btn btn-primary" id="heroBookBtn">
+                นัดหมาย / ปรึกษาบริการ
+              </button>
+              <a href="https://www.instagram.com/baytislab/" target="_blank" rel="noopener" class="btn btn-outline">
+                Instagram
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img src="./assets/hero-banner.jpg" alt="BAYTIS LAB — Train Recover Learn" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Core Pillars -->
+      <div class="section-heading">
+        <div>
+          <h2>บริการและคลังความรู้</h2>
+          <p>เลือกหมวดหมู่ที่ตรงกับเป้าหมายของคุณ</p>
+        </div>
+      </div>
+
+      <div class="hub-grid">
+        <button class="hub-card" data-nav="train">
+          <div class="hub-card-thumb">
+            <img src="./assets/pillar-train.jpg" alt="TRAIN Personal Training" />
+          </div>
+          <div class="hub-card-meta">
+            <span class="hub-card-num">01 · PERSONAL TRAINING</span>
+            <span class="hub-card-arrow" aria-hidden="true">→</span>
+          </div>
+          <h3>TRAIN · โปรแกรมการฝึก</h3>
+          <p>เวทเทรนนิ่ง ลดไขมัน เพิ่มกล้ามเนื้อ ฝึกวิ่ง และให้คำปรึกษาออกแบบแผนฝึกเฉพาะบุคคล</p>
+        </button>
+
+        <button class="hub-card" data-nav="recover">
+          <div class="hub-card-thumb">
+            <img src="./assets/pillar-recover.jpg" alt="RECOVER Sports Massage" />
+          </div>
+          <div class="hub-card-meta">
+            <span class="hub-card-num">02 · MOBILE RECOVERY</span>
+            <span class="hub-card-arrow" aria-hidden="true">→</span>
+          </div>
+          <h3>RECOVER · ฟื้นฟูร่างกาย</h3>
+          <p>Mobile Sports Massage ผ่อนคลายกล้ามเนื้อ ลดอาการปวดตึงหลังฝึกและออฟฟิศซินโดรม ถึงที่พัก</p>
+        </button>
+
+        <button class="hub-card" data-nav="store">
+          <div class="hub-card-thumb">
+            <img src="./assets/pillar-learn.jpg" alt="LEARN E-Books & Knowledge" />
+          </div>
+          <div class="hub-card-meta">
+            <span class="hub-card-num">03 · E-BOOK &amp; LEARN</span>
+            <span class="hub-card-arrow" aria-hidden="true">→</span>
+          </div>
+          <h3>LEARN · E-Book &amp; ความรู้</h3>
+          <p>E-Book ฉบับเต็ม, IG Mini E-Book อ่านจบไว โปรแกรมฝึกสำเร็จรูป และบทความวิทยาศาสตร์การกีฬา</p>
+        </button>
+      </div>
+
+      <!-- IG Mini E-Book Spotlight -->
+      <div class="ig-spotlight">
+        <div>
+          <span class="ig-badge">IG EDITION · อ่านจบไวใน 10 นาที</span>
+          <h3>Mini E-Book ฉบับย่อ สำหรับสาย IG</h3>
+          <p>คัดเฉพาะเนื้อหาที่นำไปทำตามได้ทันที อ่านง่ายบนจอมือถือ ราคาเริ่มต้น ฿79 พร้อมตัวอ่านตัวอย่างฟรีก่อนตัดสินใจ</p>
+        </div>
+        <div class="ig-spotlight-actions">
+          <button class="btn btn-accent" data-nav="store" data-filter="mini">เลือกดู Mini E-Book</button>
+          <button class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.22);" data-nav="store" data-filter="ebook">ดู E-Book ฉบับเต็ม</button>
+        </div>
+      </div>
+
+      <!-- Featured E-Books Preview on Home -->
+      <div class="section-heading">
+        <div>
+          <h2>E-Book แนะนำ</h2>
+          <p>กดอ่านตัวอย่างฟรี หรือสั่งซื้อรับไฟล์ PDF ได้ทันที</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" data-nav="store">ดูทั้งหมด →</button>
+      </div>
+      <div id="homeFeaturedProducts" class="product-grid"></div>
+
+      <!-- Quick Connect Tiles -->
+      <div class="section-heading">
+        <div>
+          <h2>ช่องทางลัด &amp; เครื่องมือฟรี</h2>
+          <p>ติดต่อสอบถาม นัดหมายบริการ หรือคำนวณพลังงานและโปรตีนเบื้องต้น</p>
+        </div>
+      </div>
+
+      <div class="quick-links-grid">
+        <a href="https://ig.me/m/baytislab" target="_blank" rel="noopener" class="quick-link-tile">
+          <span class="qtile-icon ig">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </span>
+          <div>
+            <div class="qtile-title">ทักแชท IG @baytislab</div>
+            <div class="qtile-sub">สอบถาม / จองคิวไว</div>
+          </div>
+        </a>
+
+        <a href="https://lin.ee/qxigXus" target="_blank" rel="noopener" class="quick-link-tile">
+          <span class="qtile-icon line">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </span>
+          <div>
+            <div class="qtile-title">LINE OA เทรนจริงจัง</div>
+            <div class="qtile-sub">ดูแลโปรแกรม &amp; ติดตามผล</div>
+          </div>
+        </a>
+
+        <button class="quick-link-tile" data-nav="lab" style="text-align:left;">
+          <span class="qtile-icon blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </span>
+          <div>
+            <div class="qtile-title">คำนวณ TDEE &amp; โปรตีน</div>
+            <div class="qtile-sub">เครื่องมือฟรีจาก Lab</div>
+          </div>
+        </button>
+
+        <button class="quick-link-tile" data-open-coffee style="text-align:left;">
+          <span class="qtile-icon" style="background:#FFF7ED;color:#C2410C;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          </span>
+          <div>
+            <div class="qtile-title">สนับสนุนค่ากาแฟ ☕</div>
+            <div class="qtile-sub">เป็นกำลังใจให้ BAYTIS LAB</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: TRAIN ==================== -->
+    <section id="view-train" class="view" aria-label="Personal Training">
+      <div class="page-header">
+        <span class="eyebrow">01 · PERSONAL TRAINING</span>
+        <h1 class="page-title">ออกกำลังกายอย่างมีเป้าหมาย<br />ด้วยหลักวิทยาศาสตร์การกีฬา</h1>
+        <p class="page-lead">
+          ไม่ว่าคุณจะต้องการลดไขมัน เพิ่มกล้ามเนื้อ เริ่มต้นวิ่ง หรือดูแลสุขภาพให้ดีขึ้น BAYTIS LAB ออกแบบแผนฝึกที่เหมาะกับสมรรถภาพ ประสบการณ์ และชีวิตประจำวันของแต่ละบุคคล
+        </p>
+      </div>
+
+      <div id="trainServicesGrid" class="service-stack"></div>
+
+      <div class="ig-spotlight" style="margin-top:28px;">
+        <div>
+          <span class="ig-badge">START WITH A PLAN</span>
+          <h3>ทุกความก้าวหน้า เริ่มต้นจากแผนที่เหมาะกับคุณ</h3>
+          <p>การออกกำลังกายที่ดีไม่จำเป็นต้องหนักที่สุด แต่ควรเหมาะสมกับร่างกาย มีเป้าหมายชัดเจน และทำได้อย่างต่อเนื่องในระยะยาว</p>
+        </div>
+        <div class="ig-spotlight-actions">
+          <button class="btn btn-accent" data-open-booking="train">ปรึกษาเพื่อเลือกบริการที่เหมาะกับคุณ</button>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        หมายเหตุ: บริการให้คำปรึกษาด้านการออกกำลังกายไม่ใช่การตรวจวินิจฉัยหรือรักษาโรค ผู้ที่มีอาการผิดปกติหรือภาวะสุขภาพที่ต้องดูแลเป็นพิเศษ ควรได้รับการประเมินจากบุคลากรทางการแพทย์ก่อนเริ่มฝึก
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: RECOVER ==================== -->
+    <section id="view-recover" class="view" aria-label="Recovery & Mobile Sports Massage">
+      <div class="page-header">
+        <span class="eyebrow">02 · RECOVERY &amp; SPORTS MASSAGE</span>
+        <h1 class="page-title" id="recoverTitle">ผ่อนคลายกล้ามเนื้อ ฟื้นฟูร่างกาย<br />พร้อมบริการถึงที่พักของคุณ</h1>
+        <p class="page-lead" id="recoverIntro"></p>
+      </div>
+
+      <!-- 3 Benefits -->
+      <div id="recoverBenefitsGrid" class="recover-grid-3"></div>
+
+      <!-- Deliverables + Official Video -->
+      <div class="split-card">
+        <div>
+          <span class="eyebrow">WHAT YOU WILL RECEIVE</span>
+          <h2 style="margin:12px 0 12px;font-size:1.25rem;">สิ่งที่คุณจะได้รับจากบริการ</h2>
+          <ul id="recoverDeliverables" class="check-list"></ul>
+
+          <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border);">
+            <div style="font-size:0.84rem;font-weight:700;color:var(--ink);">เลือกจุดที่ต้องการเน้น (เพื่อส่งนัดหมายไวขึ้น)</div>
+            <div id="focusAreaChips" class="chip-group"></div>
+            <button class="btn btn-accent btn-block" id="bookRecoverBtn">
+              นัดหมาย Mobile Sports Massage
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <span class="eyebrow">MOBILE SPORTS MASSAGE</span>
+          <h2 style="margin:0;font-size:1.25rem;">สะดวก เป็นส่วนตัว ถึงบ้านและคอนโด</h2>
+          <p id="recoverMobileNote" style="margin:0;font-size:0.9rem;color:var(--ink-2);"></p>
+          <div class="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/i9aDYJlFRaM"
+              title="BAYTIS LAB Sports Massage & Recovery"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Who is it for -->
+      <div class="section-heading">
+        <div>
+          <h2>บริการนี้เหมาะกับใคร?</h2>
+          <p>ปรับแรงกดและเทคนิคตามการใช้งานร่างกายของแต่ละบุคคล</p>
+        </div>
+      </div>
+      <div id="recoverAudienceGrid" class="audience-grid"></div>
+
+      <div id="recoverDisclaimer" class="disclaimer"></div>
+    </section>
+
+    <!-- ==================== VIEW: STORE & LEARN ==================== -->
+    <section id="view-store" class="view" aria-label="E-Book Store & Knowledge">
+      <div class="page-header">
+        <span class="eyebrow">03 · LEARN &amp; DIGITAL STORE</span>
+        <h1 class="page-title">E-Book, Mini Guide หน้า IG<br />และคลังความรู้ที่ใช้ได้จริง</h1>
+        <p class="page-lead">
+          ถ่ายทอดองค์ความรู้วิทยาศาสตร์การกีฬาให้เข้าใจง่าย เรียบเรียงเป็นระบบ เลือกได้ทั้ง E-Book ฉบับเต็มและ Mini E-Book ฉบับย่อสำหรับอ่านไวบนมือถือ
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-pills" id="storeFilterPills" role="tablist">
+          <button class="filter-pill active" data-filter="all">ทั้งหมด</button>
+          <button class="filter-pill" data-filter="mini">IG Mini E-Book (ฉบับย่อ)</button>
+          <button class="filter-pill" data-filter="ebook">Full E-Book (ฉบับเต็ม)</button>
+          <button class="filter-pill" data-filter="program">Training Program</button>
+        </div>
+      </div>
+
+      <div id="storeProductGrid" class="product-grid"></div>
+
+      <!-- Articles Section -->
+      <div class="section-heading" style="margin-top:48px;">
+        <div>
+          <h2>บทความและความรู้สุขภาพ</h2>
+          <p>อ่านฟรี — สรุปจากหลักฐานงานวิจัยด้านวิทยาศาสตร์การกีฬา</p>
+        </div>
+      </div>
+      <div id="articlesGrid" class="article-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW: SPORT SCIENCE LAB ==================== -->
+    <section id="view-lab" class="view" aria-label="Baytis Sport Science Calculator">
+      <div class="page-header">
+        <span class="eyebrow">FREE TOOL · SPORT SCIENCE LAB</span>
+        <h1 class="page-title">คำนวณพลังงาน (TDEE) &amp;<br />โปรตีนที่เหมาะกับเป้าหมายคุณ</h1>
+        <p class="page-lead">
+          ประเมินพลังงานต่อวันและปริมาณโปรตีนเบื้องต้นด้วยสมการ Mifflin-St Jeor พร้อมคำแนะนำแนวทางเริ่มต้นจาก BAYTIS LAB
+        </p>
+      </div>
+
+      <div class="lab-grid">
+        <div class="card">
+          <h3 style="margin:0 0 16px;font-size:1.05rem;">กรอกข้อมูลพื้นฐานของคุณ</h3>
+          <form id="tdeeForm" class="form-grid">
+            <div class="field">
+              <label for="calcGender">เพศ</label>
+              <select id="calcGender" class="select">
+                <option value="male">ชาย</option>
+                <option value="female">หญิง</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="calcAge">อายุ (ปี)</label>
+              <input id="calcAge" type="number" class="input" value="28" min="14" max="90" />
+            </div>
+            <div class="field">
+              <label for="calcWeight">น้ำหนัก (กก.)</label>
+              <input id="calcWeight" type="number" class="input" value="68" min="30" max="200" step="0.5" />
+            </div>
+            <div class="field">
+              <label for="calcHeight">ส่วนสูง (ซม.)</label>
+              <input id="calcHeight" type="number" class="input" value="172" min="120" max="220" />
+            </div>
+            <div class="field full">
+              <label for="calcActivity">ระดับกิจกรรม / การออกกำลังกายต่อสัปดาห์</label>
+              <select id="calcActivity" class="select">
+                <option value="1.2">นั่งทำงานเป็นหลัก ไม่ค่อยได้ออกกำลังกาย</option>
+                <option value="1.375">ออกกำลังกายเบาๆ 1–3 วัน/สัปดาห์</option>
+                <option value="1.55" selected>ออกกำลังกายปานกลาง 3–5 วัน/สัปดาห์</option>
+                <option value="1.725">ฝึกหนักสม่ำเสมอ 6–7 วัน/สัปดาห์</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="calcGoal">เป้าหมายหลักของคุณ</label>
+              <select id="calcGoal" class="select">
+                <option value="cut" selected>ลดไขมัน รักษากล้ามเนื้อ (Fat Loss)</option>
+                <option value="maintain">ดูแลสุขภาพ / คงรูปร่าง (Maintain &amp; Recomp)</option>
+                <option value="bulk">เพิ่มกล้ามเนื้อและความแข็งแรง (Lean Bulk)</option>
+              </select>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">YOUR LAB ESTIMATE</span>
+          <h3 style="margin:10px 0 4px;font-size:1.1rem;">ผลลัพธ์เบื้องต้นของคุณ</h3>
+          <p id="labGoalNote" style="margin:0;font-size:0.86rem;color:var(--muted);"></p>
+
+          <div class="stat-grid">
+            <div class="stat-box primary">
+              <div class="stat-label">เป้าหมายพลังงาน/วัน</div>
+              <div class="stat-value" id="resTargetKcal">1,980</div>
+              <div class="stat-unit">kcal / วัน</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">โปรตีนแนะนำ/วัน</div>
+              <div class="stat-value" id="resProtein">122–136</div>
+              <div class="stat-unit">กรัม / วัน</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">TDEE (คงน้ำหนัก)</div>
+              <div class="stat-value" id="resTdee">2,380</div>
+              <div class="stat-unit">kcal / วัน</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">BMR (พื้นฐานร่างกาย)</div>
+              <div class="stat-value" id="resBmr">1,640</div>
+              <div class="stat-unit">kcal / วัน</div>
+            </div>
+          </div>
+
+          <div class="summary-box" id="labRecommendation"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+            <button class="btn btn-accent btn-sm" id="labSendToLineBtn">ส่งผลนี้ไปปรึกษาทางแชท IG</button>
+            <button class="btn btn-outline btn-sm" data-nav="store" data-filter="mini">ดู Mini E-Book ลดไขมัน</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-mark-title">BAYTIS LAB</div>
+        <div class="footer-note">TRAIN · RECOVER · LEARN — Sport Science &amp; Human Performance</div>
+      </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button class="btn btn-outline btn-sm" data-open-coffee>☕ สนับสนุนค่ากาแฟ</button>
+          <a href="https://www.instagram.com/baytislab/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Instagram</a>
+          <a href="https://lin.ee/w5gssCE" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">LINE OA</a>
+        </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom App Bar -->
+  <nav class="bottom-nav" aria-label="เมนูแอปมือถือ">
+    <button class="bnav-item active" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>หน้าแรก</span>
+    </button>
+    <button class="bnav-item" data-nav="train">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M4 10v4"/><path d="M20 10v4"/><path d="M8 7v10"/><path d="M16 7v10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      <span>Train</span>
+    </button>
+    <button class="bnav-item" data-nav="recover">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Recover</span>
+    </button>
+    <button class="bnav-item" data-nav="store">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>E-Book</span>
+    </button>
+    <button class="bnav-item" data-nav="lab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      <span>Lab</span>
+    </button>
+  </nav>
+
+  <!-- Reusable Interactive Modal / Bottom Sheet -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span id="modalEyebrow" class="eyebrow"></span>
+          <h3 id="modalTitle" class="modal-title"></h3>
+        </div>
+        <button id="modalCloseBtn" class="icon-close" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl flex items-center gap-2 max-w-[92vw]">
-    <span id="toast-msg"></span>
-  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Global Loading Overlay -->
-  <div id="loading-overlay" class="fixed inset-0 z-[90] bg-white/80 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
-    <div class="w-10 h-10 border-4 border-slate-200 border-t-emerald-500 rounded-full animate-spin"></div>
-    <p id="loading-text" class="text-sm font-medium text-slate-600">กำลังโหลดข้อมูล...</p>
-  </div>
-
-  <!-- Main App Container -->
-  <div id="app" class="min-h-screen"></div>
-
-  <!-- Modal Root -->
-  <div id="modal-root"></div>
-
-<script>
-/* ============================================================================
- * CONSTANTS & UTILITIES
- * ========================================================================== */
-const CLIENT_GROUPS = [
-  { id: 'วิ่ง/มาราธอน', label: 'วิ่ง/มาราธอน', icon: '🏃', color: 'emerald' },
-  { id: 'เวทเทรนนิ่ง', label: 'เวทเทรนนิ่ง', icon: '🏋️', color: 'violet' },
-  { id: 'นวดกีฬา/ฟื้นฟู', label: 'นวดกีฬา/ฟื้นฟู', icon: '💆', color: 'rose' },
-  { id: 'ลดน้ำหนัก/สุขภาพ', label: 'ลดน้ำหนัก/สุขภาพ', icon: '⚖️', color: 'amber' }
-];
-
-const ACTIVITIES = [
-  { id: 'Running Outdoor', label: 'วิ่ง Outdoor', icon: '🏃', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-  { id: 'Running Indoor', label: 'วิ่ง Indoor / ลู่', icon: '🏃‍♂️', badge: 'bg-teal-50 text-teal-700 border-teal-200' },
-  { id: 'Weight', label: 'เวทเทรนนิ่ง', icon: '🏋️', badge: 'bg-violet-50 text-violet-700 border-violet-200' },
-  { id: 'Massage', label: 'นวดกีฬา / ฟื้นฟู', icon: '💆', badge: 'bg-rose-50 text-rose-700 border-rose-200' },
-  { id: 'Cardio/Other', label: 'คาร์ดิโอ / อื่นๆ', icon: '🔥', badge: 'bg-orange-50 text-orange-700 border-orange-200' },
-  { id: 'Hr Sleep', label: 'การนอน / RHR', icon: '😴', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200' }
-];
-
-const RANGE_PACE_ORDER = [
-  { key: 'a_>10.30', label: '> 10.30' },
-  { key: 'b_10.00-10.30', label: '10.00-10.30' },
-  { key: 'c_9.30-10.00', label: '9.30-10.00' },
-  { key: 'd_9.00-9.30', label: '9.00-9.30' },
-  { key: 'e_8.30-9.00', label: '8.30-9.00' },
-  { key: 'f_8.00-8.30', label: '8.00-8.30' },
-  { key: 'g_<8.00', label: '< 8.00' }
-];
-
-const PHOTO_CATEGORIES = [
-  { id: 'หน้าตรง', label: 'หน้าตรง', icon: '🧍' },
-  { id: 'ด้านข้าง', label: 'ด้านข้าง', icon: '🚶' },
-  { id: 'ด้านหลัง', label: 'ด้านหลัง', icon: '🔙' },
-  { id: 'ผล InBody', label: 'ผล InBody', icon: '📊' },
-  { id: 'วิ่ง/อื่นๆ', label: 'วิ่ง/อื่นๆ', icon: '🏃' }
-];
-
-function parsePhotoUrls(val) {
-  if (!val) return [];
-  if (Array.isArray(val)) return val.filter(Boolean);
-  const s = String(val).trim();
-  if (!s) return [];
-  if (s.startsWith('[')) {
-    try { const arr = JSON.parse(s); return Array.isArray(arr) ? arr.filter(Boolean) : []; } catch (e) {}
-  }
-  return s.split(',').map(x => x.trim()).filter(Boolean);
-}
-
-function compressImageFile(file, maxDim = 1200, quality = 0.8) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error('อ่านไฟล์รูปภาพไม่สำเร็จ'));
-    reader.onload = ev => {
-      const img = new Image();
-      img.onerror = () => reject(new Error('ไฟล์รูปภาพไม่รองรับ กรุณาใช้ JPG/PNG'));
-      img.onload = () => {
-        let w = img.width, h = img.height;
-        if (w > maxDim || h > maxDim) {
-          if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
-          else { w = Math.round(w * maxDim / h); h = maxDim; }
-        }
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, w, h);
-        ctx.drawImage(img, 0, 0, w, h);
-        resolve(canvas.toDataURL('image/jpeg', quality));
-      };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-function canClientCoEdit(client) {
-  if (!client) return false;
-  const raw = client.allow_pt_edit;
-  if (raw === true || raw === 'TRUE' || raw === 'true' || raw === '1' || raw === 'yes') return true;
-  if (raw === false || raw === 'FALSE' || raw === 'false' || raw === '0' || raw === 'no') return false;
-  return String(client.client_id || '').trim() === 'CL-001';
-}
-
-function shiftDateISO(iso, daysDelta) {
-  const d = new Date(iso + 'T00:00:00');
-  if (isNaN(d.getTime())) return todayISO();
-  d.setDate(d.getDate() + daysDelta);
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
-function daysBetweenISO(d1, d2) {
-  if (!d1 || !d2) return null;
-  const t1 = new Date(d1).getTime(), t2 = new Date(d2).getTime();
-  if (isNaN(t1) || isNaN(t2)) return null;
-  return Math.round((t2 - t1) / 86400000);
-}
-
-const THAI_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
-
-function esc(str) {
-  return String(str === null || str === undefined ? '' : str)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-}
-
-function todayISO() {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
-function formatThaiDate(iso) {
-  if (!iso) return '-';
-  const parts = String(iso).split('-');
-  if (parts.length !== 3) return iso;
-  const y = parseInt(parts[0], 10);
-  const m = parseInt(parts[1], 10) - 1;
-  const d = parseInt(parts[2], 10);
-  return `${d} ${THAI_MONTHS[m] || parts[1]} ${y}`;
-}
-
-function formatMonthYearLabel(ym) {
-  if (!ym || ym.length < 7) return ym;
-  const [y, m] = ym.split('-');
-  return `${THAI_MONTHS[parseInt(m, 10) - 1] || m} ${y}`;
-}
-
-function getActivityMeta(act) {
-  return ACTIVITIES.find(a => a.id === act) || { id: act || '-', label: act || 'อื่นๆ', icon: '⚡', badge: 'bg-slate-100 text-slate-700 border-slate-200' };
-}
-
-function parseActivities(actVal) {
-  if (!actVal) return [];
-  if (Array.isArray(actVal)) return actVal.filter(Boolean);
-  return String(actVal).split(',').map(s => s.trim()).filter(Boolean);
-}
-
-function formatActivitiesText(actVal) {
-  const list = parseActivities(actVal);
-  if (!list.length) return 'อื่นๆ';
-  return list.map(a => getActivityMeta(a).label).join(' + ');
-}
-
-function formatActivitiesIcons(actVal) {
-  const list = parseActivities(actVal);
-  if (!list.length) return '⚡';
-  return list.map(a => getActivityMeta(a).icon).join('');
-}
-
-function getGroupBadge(groupName) {
-  const g = CLIENT_GROUPS.find(x => x.id === groupName);
-  if (!g) return `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600">${esc(groupName)}</span>`;
-  const styles = {
-    emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    violet: 'bg-violet-50 text-violet-700 border-violet-200',
-    rose: 'bg-rose-50 text-rose-700 border-rose-200',
-    amber: 'bg-amber-50 text-amber-700 border-amber-200'
-  };
-  return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border ${styles[g.color]}">${g.icon} ${esc(g.label)}</span>`;
-}
-
-function getTypeBadge(type) {
-  if (type === 'Personal Trainer') return '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-900 text-white">PT โค้ช</span>';
-  if (type === 'Home Work') return '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-100 text-amber-800">การบ้าน</span>';
-  if (type === 'Hr Sleep') return '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-100 text-indigo-800">การนอน</span>';
-  return `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700">${esc(type)}</span>`;
-}
-
-function getIntensityBadge(intVal) {
-  if (!intVal) return '';
-  if (intVal === 'หนัก') return '<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-red-50 text-red-700 border border-red-200">🔥 หนัก</span>';
-  if (intVal === 'ปานกลาง') return '<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-sky-50 text-sky-700 border border-sky-200">⚡ ปานกลาง</span>';
-  return '<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">🌿 เบา</span>';
-}
-
-function calcRangePaceLocal(act, paceAvg) {
-  const acts = parseActivities(act);
-  const hasRun = acts.some(a => ['Running Outdoor', 'Running Indoor', 'Cardio/Other'].includes(a));
-  if (!hasRun || !paceAvg) return 'N/A';
-  const p = parseFloat(paceAvg);
-  if (isNaN(p) || p <= 0) return 'N/A';
-  if (p > 10.30) return 'a_>10.30';
-  if (p >= 10.00) return 'b_10.00-10.30';
-  if (p >= 9.30) return 'c_9.30-10.00';
-  if (p >= 9.00) return 'd_9.00-9.30';
-  if (p >= 8.30) return 'e_8.30-9.00';
-  if (p >= 8.00) return 'f_8.00-8.30';
-  return 'g_<8.00';
-}
-
-function parseTimeSec(str) {
-  if (!str) return 0;
-  const s = String(str).trim();
-  if (/^\d+(\.\d+)?$/.test(s)) return Math.round(parseFloat(s) * 60);
-  const p = s.split(':').map(x => parseInt(x, 10) || 0);
-  if (p.length === 3) return p[0]*3600 + p[1]*60 + p[2];
-  if (p.length === 2) return p[0]*60 + p[1];
-  return 0;
-}
-
-function fmtSec(sec) {
-  if (!sec || sec <= 0) return '';
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  const s = sec % 60;
-  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-}
-
-function showToast(msg) {
-  const el = document.getElementById('toast');
-  document.getElementById('toast-msg').textContent = msg;
-  el.classList.remove('hidden');
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
-}
-
-function setLoading(show, text = 'กำลังโหลดข้อมูล...') {
-  const el = document.getElementById('loading-overlay');
-  document.getElementById('loading-text').textContent = text;
-  el.classList.toggle('hidden', !show);
-}
-
-function copyText(text, successMsg = 'คัดลอกลิงก์เรียบร้อย! พร้อมส่งใน LINE ได้เลย') {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-  } else {
-    fallbackCopy(text, successMsg);
-  }
-}
-
-function fallbackCopy(text, successMsg) {
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); showToast(successMsg); } catch (e) { alert('ลิงก์ส่วนตัว:\n' + text); }
-  document.body.removeChild(ta);
-}
-
-/* ============================================================================
- * BACKEND ADAPTER (Supports Google Apps Script, GitHub Pages API, & Local Preview)
- * ========================================================================== */
-const IS_GAS = (typeof google !== 'undefined' && google.script && google.script.run);
-const REMOTE_API_URL = (window.COACHHUB_API_URL || '').trim();
-const USE_REMOTE = Boolean(IS_GAS || REMOTE_API_URL);
-
-function callGas(fnName, ...args) {
-  if (IS_GAS) {
-    return new Promise((resolve, reject) => {
-      google.script.run
-        .withSuccessHandler(resolve)
-        .withFailureHandler(err => reject(new Error(err && err.message ? err.message : String(err))))
-        [fnName](...args);
-    });
-  }
-  if (REMOTE_API_URL) {
-    return fetch(REMOTE_API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      redirect: 'follow',
-      body: JSON.stringify({ action: fnName, args: args })
-    })
-      .then(res => {
-        if (!res.ok) throw new Error('เชื่อมต่อฐานข้อมูลไม่สำเร็จ (HTTP ' + res.status + ') — กรุณาอัปเดต Code.gs เวอร์ชันใหม่ใน Apps Script');
-        return res.json();
-      })
-      .then(json => {
-        if (!json || !json.ok) throw new Error((json && json.error) || 'เกิดข้อผิดพลาดจากเซิร์ฟเวอร์');
-        return json.data;
-      });
-  }
-  return Promise.reject(new Error('No backend configured'));
-}
-
-// Local Demo Storage Adapter (for preview.html standalone testing)
-const LOCAL_KEY = 'coachhub_demo_db_v1';
-function getLocalDB() {
-  let raw = localStorage.getItem(LOCAL_KEY);
-  if (raw) {
-    try { return JSON.parse(raw); } catch (e) {}
-  }
-  const seed = window.DEMO_SEED || {
-    settings: { coach_name: 'Coach Hub', coach_pin: '1234', brand_tagline: 'Personal Training • Running • Weight • Sport Massage', low_hours_alert: 3 },
-    clients: [], packages: [], logs: [], kpis: []
-  };
-  localStorage.setItem(LOCAL_KEY, JSON.stringify(seed));
-  return JSON.parse(JSON.stringify(seed));
-}
-function saveLocalDB(db) {
-  localStorage.setItem(LOCAL_KEY, JSON.stringify(db));
-}
-function enrichLocalPkgs(pkgs, logs) {
-  const usedMap = {};
-  logs.forEach(l => {
-    if (l.package_id && l.type === 'Personal Trainer') {
-      usedMap[l.package_id] = (usedMap[l.package_id] || 0) + (Number(l.pt_hours) || 0);
-    }
-  });
-  return pkgs.map(p => {
-    const total = Number(p.total_hours) || 0;
-    const offset = Number(p.used_hours_offset) || 0;
-    const used = Math.round(((usedMap[p.package_id] || 0) + offset) * 100) / 100;
-    const rem = Math.max(0, Math.round((total - used) * 100) / 100);
-    return { ...p, total_hours: total, used_hours: used, remaining_hours: rem, status: p.status || (rem <= 0 && total > 0 ? 'Completed' : 'Active') };
-  });
-}
-
-const API = {
-  async getPublicBrand() {
-    if (USE_REMOTE) return callGas('apiGetPublicBrand');
-    const db = getLocalDB();
-    return { coach_name: db.settings.coach_name, brand_tagline: db.settings.brand_tagline, web_app_url: window.location.href.split('?')[0] };
-  },
-  async getClientPortal(token) {
-    if (USE_REMOTE) return callGas('apiGetClientPortal', token);
-    const db = getLocalDB();
-    const client = db.clients.find(c => c.share_token === token);
-    if (!client) throw new Error('ลิงก์ไม่ถูกต้องหรือถูกยกเลิกแล้ว');
-    const logs = db.logs.filter(l => l.client_id === client.client_id);
-    const pkgs = enrichLocalPkgs(db.packages.filter(p => p.client_id === client.client_id), logs);
-    const kpis = db.kpis.filter(k => k.client_id === client.client_id);
-    const photos = (db.photos || []).filter(ph => ph.client_id === client.client_id);
-    const { private_notes, ...safeClient } = client;
-    return { brand: { coach_name: db.settings.coach_name, brand_tagline: db.settings.brand_tagline, web_app_url: window.location.href.split('?')[0] }, client: safeClient, packages: pkgs, logs, kpis, photos };
-  },
-  async clientSaveLog(token, payload) {
-    if (USE_REMOTE) return callGas('apiClientSaveLog', token, payload);
-    const db = getLocalDB();
-    const client = db.clients.find(c => c.share_token === token);
-    if (!client) throw new Error('ไม่มีสิทธิ์เข้าถึง');
-    const coEdit = canClientCoEdit(client);
-    const allowedType = (coEdit && payload.type === 'Personal Trainer') ? 'Personal Trainer' : (payload.type === 'Hr Sleep' ? 'Hr Sleep' : 'Home Work');
-    const act = allowedType === 'Hr Sleep' ? 'Hr Sleep' : (payload.activity || 'Running Outdoor');
-    const tot = payload.total_time || fmtSec(parseTimeSec(payload.warmup_time) + parseTimeSec(payload.workout_time));
-    const mergedPhotos = [...parsePhotoUrls(payload.photo_urls), ...(payload.new_photos || [])].slice(0, 3);
-    const ptHours = (coEdit && allowedType === 'Personal Trainer') ? (Number(payload.pt_hours) || 0) : 0;
-    const pkgId = (coEdit && allowedType === 'Personal Trainer') ? (payload.package_id || '') : '';
-    let pkgLabel = (coEdit && allowedType === 'Personal Trainer') ? String(payload.pt_package_label || '').trim() : '';
-    if (coEdit && allowedType === 'Personal Trainer' && pkgId && ptHours > 0 && !pkgLabel) {
-      const pkg = db.packages.find(p => p.package_id === pkgId);
-      if (pkg) {
-        let usedBefore = Number(pkg.used_hours_offset || 0);
-        db.logs.forEach(l => {
-          if (l.package_id === pkgId && l.type === 'Personal Trainer' && l.log_id !== payload.log_id) usedBefore += Number(l.pt_hours || 0);
-        });
-        const end = Math.round((usedBefore + ptHours) * 100) / 100;
-        pkgLabel = (Number.isInteger(usedBefore) && Number.isInteger(ptHours) && ptHours >= 2) ? `${usedBefore + 1}-${usedBefore + ptHours}/${pkg.total_hours}` : `${end}/${pkg.total_hours}`;
-      }
-    }
-    const rec = {
-      ...payload,
-      log_id: payload.log_id || ('LOG-' + Date.now()),
-      client_id: client.client_id,
-      package_id: pkgId,
-      type: allowedType,
-      activity: act,
-      pt_hours: ptHours,
-      pt_package_label: pkgLabel,
-      total_time: tot,
-      range_pace: calcRangePaceLocal(act, payload.pace_avg),
-      photo_urls: mergedPhotos.length ? JSON.stringify(mergedPhotos) : '',
-      created_by: 'Client',
-      updated_at: todayISO()
-    };
-    delete rec.new_photos;
-    const idx = db.logs.findIndex(l => l.log_id === rec.log_id);
-    if (idx >= 0) {
-      if (!coEdit && (db.logs[idx].type === 'Personal Trainer' || db.logs[idx].created_by !== 'Client')) throw new Error('แก้ไขได้เฉพาะรายการที่คุณบันทึกเองครับ');
-      rec.coach_note = db.logs[idx].coach_note || '';
-      rec.created_by = db.logs[idx].created_by || 'Client';
-      db.logs[idx] = rec;
-    } else {
-      rec.coach_note = '';
-      db.logs.push(rec);
-    }
-    saveLocalDB(db);
-    return rec;
-  },
-  async clientSaveKpi(token, payload) {
-    if (USE_REMOTE) return callGas('apiClientSaveKpi', token, payload);
-    const db = getLocalDB();
-    const client = db.clients.find(c => c.share_token === token);
-    if (!client) throw new Error('ไม่มีสิทธิ์เข้าถึง');
-    const rec = { ...payload, kpi_id: 'KPI-' + Date.now(), client_id: client.client_id, created_by: 'Client' };
-    db.kpis.push(rec);
-    saveLocalDB(db);
-    return rec;
-  },
-  async clientAddPhoto(token, payload) {
-    if (USE_REMOTE) return callGas('apiClientAddPhoto', token, payload);
-    const db = getLocalDB();
-    const client = db.clients.find(c => c.share_token === token);
-    if (!client) throw new Error('ไม่มีสิทธิ์เข้าถึง');
-    if (!db.photos) db.photos = [];
-    const rec = {
-      photo_id: 'PH-' + Date.now(), client_id: client.client_id,
-      date: payload.date || todayISO(), category: payload.category || 'หน้าตรง',
-      weight_kg: payload.weight_kg || '', caption: payload.caption || '',
-      photo_url: payload.image_data, file_id: '', created_by: 'Client', created_at: todayISO()
-    };
-    db.photos.push(rec);
-    saveLocalDB(db);
-    return rec;
-  },
-  async clientDeletePhoto(token, photoId) {
-    if (USE_REMOTE) return callGas('apiClientDeletePhoto', token, photoId);
-    const db = getLocalDB();
-    db.photos = (db.photos || []).filter(p => !(p.photo_id === photoId && p.created_by === 'Client'));
-    saveLocalDB(db);
-    return { deleted: photoId };
-  },
-  async coachLogin(pin) {
-    if (USE_REMOTE) return callGas('apiCoachLogin', pin);
-    const db = getLocalDB();
-    if (String(pin).trim() !== String(db.settings.coach_pin || '1234').trim()) throw new Error('รหัส PIN โค้ชไม่ถูกต้อง (ค่าเริ่มต้น: 1234)');
-    return this.coachGetAll(pin);
-  },
-  async coachGetAll(pin) {
-    if (USE_REMOTE) return callGas('apiCoachGetAll', pin);
-    const db = getLocalDB();
-    if (String(pin).trim() !== String(db.settings.coach_pin || '1234').trim()) throw new Error('รหัส PIN โค้ชไม่ถูกต้อง');
-    return {
-      settings: { ...db.settings, web_app_url: window.location.href.split('?')[0] },
-      clients: db.clients,
-      packages: enrichLocalPkgs(db.packages, db.logs),
-      logs: db.logs,
-      kpis: db.kpis,
-      photos: db.photos || []
-    };
-  },
-  async coachSaveClient(pin, payload) {
-    if (USE_REMOTE) return callGas('apiCoachSaveClient', pin, payload);
-    const db = getLocalDB();
-    const randTok = () => Math.random().toString(36).substring(2, 14);
-    if (payload.client_id) {
-      const idx = db.clients.findIndex(c => c.client_id === payload.client_id);
-      if (idx >= 0) {
-        db.clients[idx] = { ...db.clients[idx], ...payload, share_token: payload.regenerate_token ? randTok() : db.clients[idx].share_token };
-      }
-    } else {
-      const cid = 'CL-' + String(db.clients.length + 1).padStart(3, '0') + '-' + Math.floor(Math.random()*90+10);
-      db.clients.push({
-        client_id: cid, share_token: randTok(),
-        name: payload.name, nickname: payload.nickname || '',
-        client_types: payload.client_types || 'วิ่ง/มาราธอน',
-        primary_type: payload.primary_type || 'วิ่ง/มาราธอน',
-        goal: payload.goal || '', phone_line: payload.phone_line || '',
-        status: payload.status || 'Active', created_at: todayISO(),
-        private_notes: payload.private_notes || ''
-      });
-      if (payload.initial_hours && Number(payload.initial_hours) > 0) {
-        db.packages.push({
-          package_id: 'PKG-' + Date.now(), client_id: cid,
-          package_name: payload.initial_package_name || `PT Package ${payload.initial_hours} ชม.`,
-          total_hours: Number(payload.initial_hours), used_hours_offset: 0,
-          start_date: todayISO(), expire_date: payload.initial_expire_date || '', status: 'Active', notes: ''
-        });
-      }
-    }
-    saveLocalDB(db);
-    return { ok: true };
-  },
-  async coachDeleteClient(pin, clientId) {
-    if (USE_REMOTE) return callGas('apiCoachDeleteClient', pin, clientId);
-    const db = getLocalDB();
-    db.clients = (db.clients || []).filter(c => c.client_id !== clientId);
-    db.packages = (db.packages || []).filter(p => p.client_id !== clientId);
-    db.logs = (db.logs || []).filter(l => l.client_id !== clientId);
-    db.kpis = (db.kpis || []).filter(k => k.client_id !== clientId);
-    db.photos = (db.photos || []).filter(ph => ph.client_id !== clientId);
-    saveLocalDB(db);
-    return { deleted: clientId };
-  },
-  async coachSavePackage(pin, payload) {
-    if (USE_REMOTE) return callGas('apiCoachSavePackage', pin, payload);
-    const db = getLocalDB();
-    if (payload.package_id) {
-      const idx = db.packages.findIndex(p => p.package_id === payload.package_id);
-      if (idx >= 0) db.packages[idx] = { ...db.packages[idx], ...payload, total_hours: Number(payload.total_hours) };
-    } else {
-      db.packages.push({
-        package_id: 'PKG-' + Date.now(), client_id: payload.client_id,
-        package_name: payload.package_name || `PT Package ${payload.total_hours} ชม.`,
-        total_hours: Number(payload.total_hours), used_hours_offset: Number(payload.used_hours_offset || 0),
-        start_date: payload.start_date || todayISO(), expire_date: payload.expire_date || '',
-        status: payload.status || 'Active', notes: payload.notes || ''
-      });
-    }
-    saveLocalDB(db);
-    return { ok: true };
-  },
-  async coachSaveLog(pin, payload) {
-    if (USE_REMOTE) return callGas('apiCoachSaveLog', pin, payload);
-    const db = getLocalDB();
-    const typeVal = payload.type || 'Personal Trainer';
-    const ptHours = typeVal === 'Personal Trainer' ? Number(payload.pt_hours || 0) : 0;
-    const pkgId = typeVal === 'Personal Trainer' ? (payload.package_id || '') : '';
-    let pkgLabel = (payload.pt_package_label || '').trim();
-    if (typeVal === 'Personal Trainer' && pkgId && ptHours > 0 && !pkgLabel) {
-      const pkg = db.packages.find(p => p.package_id === pkgId);
-      if (pkg) {
-        let usedBefore = Number(pkg.used_hours_offset || 0);
-        db.logs.forEach(l => {
-          if (l.package_id === pkgId && l.type === 'Personal Trainer' && l.log_id !== payload.log_id) {
-            usedBefore += Number(l.pt_hours || 0);
-          }
-        });
-        const end = Math.round((usedBefore + ptHours) * 100) / 100;
-        pkgLabel = (Number.isInteger(usedBefore) && Number.isInteger(ptHours) && ptHours >= 2)
-          ? `${usedBefore + 1}-${usedBefore + ptHours}/${pkg.total_hours}`
-          : `${end}/${pkg.total_hours}`;
-      }
-    }
-    const tot = payload.total_time || fmtSec(parseTimeSec(payload.warmup_time) + parseTimeSec(payload.workout_time));
-    const mergedPhotos = [...parsePhotoUrls(payload.photo_urls), ...(payload.new_photos || [])].slice(0, 3);
-    const rec = {
-      ...payload,
-      log_id: payload.log_id || ('LOG-' + Date.now()),
-      package_id: pkgId,
-      pt_hours: ptHours,
-      pt_package_label: pkgLabel,
-      total_time: tot,
-      range_pace: calcRangePaceLocal(payload.activity, payload.pace_avg),
-      photo_urls: mergedPhotos.length ? JSON.stringify(mergedPhotos) : '',
-      updated_at: todayISO()
-    };
-    delete rec.new_photos;
-    const idx = db.logs.findIndex(l => l.log_id === rec.log_id);
-    if (idx >= 0) db.logs[idx] = { ...db.logs[idx], ...rec };
-    else { rec.created_by = 'Coach'; db.logs.push(rec); }
-    saveLocalDB(db);
-    return rec;
-  },
-  async coachDeleteLog(pin, logId) {
-    if (USE_REMOTE) return callGas('apiCoachDeleteLog', pin, logId);
-    const db = getLocalDB();
-    db.logs = db.logs.filter(l => l.log_id !== logId);
-    saveLocalDB(db);
-    return { deleted: logId };
-  },
-  async coachSaveKpi(pin, payload) {
-    if (USE_REMOTE) return callGas('apiCoachSaveKpi', pin, payload);
-    const db = getLocalDB();
-    if (payload.kpi_id) {
-      const idx = db.kpis.findIndex(k => k.kpi_id === payload.kpi_id);
-      if (idx >= 0) db.kpis[idx] = { ...db.kpis[idx], ...payload };
-    } else {
-      db.kpis.push({ ...payload, kpi_id: 'KPI-' + Date.now(), created_by: 'Coach' });
-    }
-    saveLocalDB(db);
-    return { ok: true };
-  },
-  async coachDeleteKpi(pin, kpiId) {
-    if (USE_REMOTE) return callGas('apiCoachDeleteKpi', pin, kpiId);
-    const db = getLocalDB();
-    db.kpis = db.kpis.filter(k => k.kpi_id !== kpiId);
-    saveLocalDB(db);
-    return { deleted: kpiId };
-  },
-  async coachAddPhoto(pin, payload) {
-    if (USE_REMOTE) return callGas('apiCoachAddPhoto', pin, payload);
-    const db = getLocalDB();
-    if (!db.photos) db.photos = [];
-    const rec = {
-      photo_id: 'PH-' + Date.now(), client_id: payload.client_id,
-      date: payload.date || todayISO(), category: payload.category || 'หน้าตรง',
-      weight_kg: payload.weight_kg || '', caption: payload.caption || '',
-      photo_url: payload.image_data, file_id: '', created_by: 'Coach', created_at: todayISO()
-    };
-    db.photos.push(rec);
-    saveLocalDB(db);
-    return rec;
-  },
-  async coachDeletePhoto(pin, photoId) {
-    if (USE_REMOTE) return callGas('apiCoachDeletePhoto', pin, photoId);
-    const db = getLocalDB();
-    db.photos = (db.photos || []).filter(p => p.photo_id !== photoId);
-    saveLocalDB(db);
-    return { deleted: photoId };
-  },
-  async coachUpdateSettings(pin, payload) {
-    if (USE_REMOTE) return callGas('apiCoachUpdateSettings', pin, payload);
-    const db = getLocalDB();
-    if (payload.coach_name) db.settings.coach_name = payload.coach_name;
-    if (payload.brand_tagline) db.settings.brand_tagline = payload.brand_tagline;
-    if (payload.low_hours_alert !== undefined) db.settings.low_hours_alert = Number(payload.low_hours_alert);
-    if (payload.new_pin && payload.new_pin.length >= 4) db.settings.coach_pin = payload.new_pin;
-    saveLocalDB(db);
-    return { ok: true };
-  }
-};
-
-/* ============================================================================
- * APP STATE
- * ========================================================================== */
-const urlParams = new URLSearchParams(window.location.search);
-const SAVED_COACH_PIN = localStorage.getItem('coachhub_pin_saved') || sessionStorage.getItem('coachhub_pin') || '';
-const URL_TOKEN = window.GAS_INITIAL_TOKEN || urlParams.get('c') || urlParams.get('client') || '';
-const IS_STANDALONE_PWA = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-const INITIAL_TOKEN = URL_TOKEN || (!SAVED_COACH_PIN && IS_STANDALONE_PWA ? (localStorage.getItem('coachhub_last_client_token') || '') : '');
-
-window._deferredInstallPrompt = null;
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  window._deferredInstallPrompt = e;
-});
-
-const STATE = {
-  mode: INITIAL_TOKEN ? 'client' : 'coach_login', // 'coach_login' | 'coach' | 'client'
-  clientToken: INITIAL_TOKEN,
-  previewingClient: false, // true when coach clicks "ดูมุมมองลูกค้า"
-  coachPin: SAVED_COACH_PIN,
-  brand: { coach_name: 'Coach Hub', brand_tagline: 'Personal Training • Running • Weight • Sport Massage', web_app_url: window.GAS_WEB_APP_URL || window.location.href.split('?')[0] },
-  // Coach data
-  settings: { coach_name: 'Coach Hub', brand_tagline: '', low_hours_alert: 3, web_app_url: '' },
-  clients: [],
-  packages: [],
-  logs: [],
-  kpis: [],
-  photos: [],
-  // Navigation & Filters
-  selectedClientId: null, // null = All Clients Dashboard
-  activeTab: 'logs', // 'logs' | 'photos' | 'charts' | 'kpi' | 'packages'
-  groupFilter: 'ALL',
-  clientSearch: '',
-  logFilterMonth: 'ALL',
-  logFilterType: 'ALL',
-  logFilterActivity: 'ALL',
-  logSearch: '',
-  photoFilterCat: 'ALL',
-  compareMode: false,
-  compareLeftId: '',
-  compareRightId: '',
-  chartRange: 'ALL', // '1M' | '3M' | '6M' | '1Y' | 'ALL' | 'CUSTOM'
-  chartStart: '',
-  chartEnd: '',
-  chartGroupBy: 'AUTO', // 'AUTO' | 'SESSION' | 'MONTH'
-  // Client Portal isolated data
-  portalClient: null,
-  portalPackages: [],
-  portalLogs: [],
-  portalKpis: [],
-  portalPhotos: [],
-  charts: []
-};
-
-function getShareUrl(token) {
-  if (!IS_GAS && REMOTE_API_URL) {
-    const cleanHostUrl = window.location.origin + window.location.pathname;
-    return `${cleanHostUrl}?client=${encodeURIComponent(token)}`;
-  }
-  const base = STATE.settings.web_app_url || STATE.brand.web_app_url || window.location.href.split('?')[0];
-  const sep = base.indexOf('?') === -1 ? '?' : '&';
-  return `${base}${sep}client=${encodeURIComponent(token)}`;
-}
-
-function destroyCharts() {
-  STATE.charts.forEach(ch => { try { ch.destroy(); } catch (e) {} });
-  STATE.charts = [];
-}
-
-/* ============================================================================
- * INITIALIZATION
- * ========================================================================== */
-async function init() {
-  setLoading(true, 'กำลังเชื่อมต่อระบบ CoachHub...');
-  try {
-    if (STATE.clientToken) {
-      await loadClientPortal(STATE.clientToken);
-    } else {
-      STATE.brand = await API.getPublicBrand();
-      if (STATE.coachPin) {
-        try {
-          await loadCoachData(STATE.coachPin);
-        } catch (e) {
-          STATE.coachPin = '';
-          sessionStorage.removeItem('coachhub_pin');
-          localStorage.removeItem('coachhub_pin_saved');
-          STATE.mode = 'coach_login';
-        }
-      } else {
-        STATE.mode = 'coach_login';
-      }
-    }
-  } catch (err) {
-    renderError(err.message);
-    setLoading(false);
-    return;
-  }
-  setLoading(false);
-  render();
-}
-
-async function loadClientPortal(token) {
-  const data = await API.getClientPortal(token);
-  STATE.mode = 'client';
-  if (!localStorage.getItem('coachhub_pin_saved')) {
-    try { localStorage.setItem('coachhub_last_client_token', token); } catch (e) {}
-  }
-  STATE.brand = { ...STATE.brand, ...data.brand };
-  STATE.portalClient = data.client;
-  STATE.portalPackages = data.packages || [];
-  STATE.portalLogs = data.logs || [];
-  STATE.portalKpis = data.kpis || [];
-  STATE.portalPhotos = data.photos || [];
-}
-
-async function loadCoachData(pin, rememberDevice) {
-  const data = await API.coachLogin(pin);
-  STATE.coachPin = pin;
-  sessionStorage.setItem('coachhub_pin', pin);
-  if (rememberDevice === true) {
-    localStorage.setItem('coachhub_pin_saved', pin);
-    localStorage.removeItem('coachhub_last_client_token');
-  } else if (rememberDevice === false) {
-    localStorage.removeItem('coachhub_pin_saved');
-  }
-  STATE.mode = 'coach';
-  STATE.settings = data.settings;
-  STATE.brand = { ...STATE.brand, ...data.settings };
-  STATE.clients = data.clients || [];
-  STATE.packages = data.packages || [];
-  STATE.logs = data.logs || [];
-  STATE.kpis = data.kpis || [];
-  STATE.photos = data.photos || [];
-}
-
-async function refreshCurrentData() {
-  setLoading(true, 'กำลังอัปเดตข้อมูล...');
-  try {
-    if (STATE.mode === 'client' && !STATE.previewingClient) {
-      await loadClientPortal(STATE.clientToken);
-    } else {
-      await loadCoachData(STATE.coachPin);
-    }
-  } catch (err) {
-    showToast('เกิดข้อผิดพลาด: ' + err.message);
-  }
-  setLoading(false);
-  render();
-}
-
-/* ============================================================================
- * RENDER ROUTER
- * ========================================================================== */
-function renderError(msg) {
-  document.getElementById('app').innerHTML = `
-    <div class="min-h-screen flex items-center justify-center p-6">
-      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-8 max-w-md w-full text-center">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mb-4">⚠️</div>
-        <h2 class="text-lg font-bold text-slate-900 mb-2">ไม่สามารถเปิดหน้านี้ได้</h2>
-        <p class="text-sm text-slate-500 mb-6">${esc(msg)}</p>
-        <button onclick="window.location.href=window.location.href.split('?')[0]" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold">กลับหน้าหลัก</button>
-      </div>
-    </div>`;
-}
-
-function render() {
-  destroyCharts();
-  const app = document.getElementById('app');
-  if (STATE.mode === 'coach_login') {
-    app.innerHTML = renderCoachLogin();
-  } else if (STATE.mode === 'client') {
-    app.innerHTML = renderClientWorkspace(true);
-    if (STATE.activeTab === 'charts') setTimeout(() => initCharts(true), 30);
-  } else if (STATE.mode === 'coach') {
-    if (!STATE.selectedClientId) {
-      app.innerHTML = renderCoachDashboard();
-    } else if (STATE.previewingClient) {
-      app.innerHTML = renderClientWorkspace(true, true);
-      if (STATE.activeTab === 'charts') setTimeout(() => initCharts(true), 30);
-    } else {
-      app.innerHTML = renderClientWorkspace(false);
-      if (STATE.activeTab === 'charts') setTimeout(() => initCharts(false), 30);
-    }
-  }
-}
-
-/* ============================================================================
- * VIEW 1: COACH PIN LOGIN
- * ========================================================================== */
-function renderCoachLogin() {
-  const demoHint = !USE_REMOTE
-    ? `<div class="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 text-left">
-         <div class="font-semibold mb-1">💡 โหมดทดลองใช้งาน (Local Preview)</div>
-         <div>รหัส PIN โค้ชเริ่มต้นคือ <strong class="num font-bold">1234</strong> — พร้อมข้อมูลตัวอย่างลูกค้าทั้ง 4 กลุ่มสำหรับทดสอบระบบ</div>
-       </div>`
-    : `<p class="mt-4 text-xs text-slate-400">รหัสเริ่มต้นคือ 1234 (เปลี่ยนได้ในเมนูตั้งค่า)</p>`;
-
-  return `
-    <div class="min-h-screen flex items-center justify-center p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950">
-      <div class="bg-white rounded-3xl shadow-2xl p-7 sm:p-9 max-w-sm w-full text-center animate-fade-up">
-        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-white flex items-center justify-center text-3xl shadow-lg shadow-emerald-500/25 mb-4">🏃</div>
-        <h1 class="text-2xl font-extrabold text-slate-900 font-display">${esc(STATE.brand.coach_name || 'CoachHub')}</h1>
-        <p class="text-xs text-slate-500 mt-1 mb-6">${esc(STATE.brand.brand_tagline || 'Personal Training • Running • Weight • Sport Massage')}</p>
-
-        <form onsubmit="handleCoachLogin(event)" class="space-y-4">
-          <div class="text-left">
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">รหัส PIN สำหรับโค้ช</label>
-            <input id="pin-input" type="password" inputmode="numeric" placeholder="กรอกรหัส PIN" autofocus
-              class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50 text-center text-xl tracking-[0.4em] font-bold num focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white" />
-          </div>
-          <label class="flex items-center justify-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
-            <input id="remember-pin" type="checkbox" checked class="rounded text-emerald-600" />
-            <span>จำการเข้าสู่ระบบบนเครื่องนี้ (เปิดแอพแล้วเข้าได้เลย)</span>
-          </label>
-          <button type="submit" class="w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold text-sm transition shadow-lg shadow-slate-900/15">
-            เข้าสู่ระบบจัดการลูกค้า
-          </button>
-        </form>
-        ${!IS_STANDALONE_PWA ? `<button type="button" onclick="openInstallAppModal()" class="mt-4 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">📲 วิธีติดตั้งเป็นแอพบนมือถือ</button>` : ''}
-        ${demoHint}
-      </div>
-    </div>
-  `;
-}
-
-async function handleCoachLogin(e) {
-  e.preventDefault();
-  const pin = document.getElementById('pin-input').value.trim();
-  const remember = document.getElementById('remember-pin') ? document.getElementById('remember-pin').checked : true;
-  if (!pin) return showToast('กรุณากรอกรหัส PIN');
-  setLoading(true, 'กำลังตรวจสอบรหัส PIN...');
-  try {
-    await loadCoachData(pin, remember);
-    setLoading(false);
-    render();
-  } catch (err) {
-    setLoading(false);
-    showToast(err.message);
-  }
-}
-
-function handleCoachLogout() {
-  STATE.coachPin = '';
-  STATE.selectedClientId = null;
-  STATE.previewingClient = false;
-  sessionStorage.removeItem('coachhub_pin');
-  localStorage.removeItem('coachhub_pin_saved');
-  STATE.mode = 'coach_login';
-  render();
-}
-
-/* ============================================================================
- * VIEW 2: COACH ALL-CLIENTS DASHBOARD
- * ========================================================================== */
-function getClientActivePackage(clientId, pkgsList) {
-  const pkgs = pkgsList.filter(p => p.client_id === clientId);
-  const active = pkgs.filter(p => p.status === 'Active');
-  return active[active.length - 1] || pkgs[pkgs.length - 1] || null;
-}
-
-function renderCoachDashboard() {
-  const thisMonth = todayISO().slice(0, 7);
-  const activeClients = STATE.clients.filter(c => c.status !== 'Completed');
-  const monthLogs = STATE.logs.filter(l => String(l.date || '').startsWith(thisMonth));
-  const monthPtHours = monthLogs.filter(l => l.type === 'Personal Trainer').reduce((s, l) => s + (Number(l.pt_hours) || 0), 0);
-  const monthMassage = monthLogs.filter(l => parseActivities(l.activity).includes('Massage')).length;
-  const alertThreshold = Number(STATE.settings.low_hours_alert || 3);
-
-  let lowCount = 0;
-  STATE.clients.forEach(c => {
-    const pkg = getClientActivePackage(c.client_id, STATE.packages);
-    if (pkg && pkg.status === 'Active' && pkg.remaining_hours <= alertThreshold) lowCount++;
-  });
-
-  // Filtered clients
-  const q = STATE.clientSearch.trim().toLowerCase();
-  const filtered = STATE.clients.filter(c => {
-    const types = String(c.client_types || '').split(',').map(s => s.trim());
-    const matchGroup = STATE.groupFilter === 'ALL' || types.includes(STATE.groupFilter) || c.primary_type === STATE.groupFilter;
-    const matchQ = !q || [c.name, c.nickname, c.goal, c.client_types].join(' ').toLowerCase().includes(q);
-    return matchGroup && matchQ;
-  });
-
-  const groupPills = [{ id: 'ALL', label: 'ทั้งหมด', icon: '✨' }, ...CLIENT_GROUPS].map(g => {
-    const active = STATE.groupFilter === g.id;
-    return `<button onclick="STATE.groupFilter='${g.id}';render()"
-      class="shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold border transition ${active ? 'pill-active shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
-      ${g.icon} ${esc(g.label)}
-    </button>`;
-  }).join('');
-
-  const cards = filtered.map(c => {
-    const pkg = getClientActivePackage(c.client_id, STATE.packages);
-    const cLogs = STATE.logs.filter(l => l.client_id === c.client_id).sort((a, b) => String(b.date).localeCompare(String(a.date)));
-    const lastLog = cLogs[0];
-    const groups = String(c.client_types || c.primary_type || '').split(',').map(s => s.trim()).filter(Boolean);
-    const pct = pkg && pkg.total_hours > 0 ? Math.min(100, Math.round((pkg.used_hours / pkg.total_hours) * 100)) : 0;
-    const isLow = pkg && pkg.status === 'Active' && pkg.remaining_hours <= alertThreshold;
-
-    const pkgHtml = pkg ? `
-      <div class="mt-3 p-3 rounded-2xl ${isLow ? 'bg-rose-50/80 border border-rose-200' : 'bg-slate-50 border border-slate-100'}">
-        <div class="flex items-center justify-between text-xs mb-1.5">
-          <span class="font-medium text-slate-600 truncate pr-2">${esc(pkg.package_name)}</span>
-          <span class="font-bold num ${isLow ? 'text-rose-600' : 'text-emerald-700'}">เหลือ ${pkg.remaining_hours} ชม.</span>
-        </div>
-        <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-          <div class="h-full rounded-full ${isLow ? 'bg-rose-500' : 'bg-emerald-500'}" style="width:${pct}%"></div>
-        </div>
-        <div class="flex justify-between text-[11px] text-slate-400 mt-1 num">
-          <span>ใช้ไป ${pkg.used_hours} / ${pkg.total_hours} ชม.</span>
-          <span>${pct}%</span>
-        </div>
-      </div>
-    ` : `<div class="mt-3 p-3 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-xs text-slate-400 text-center">ยังไม่มีแพ็กเกจ PT</div>`;
-
-    const lastHtml = lastLog ? `
-      <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
-        <span class="inline-flex items-center gap-1.5 truncate">
-          <span>${formatActivitiesIcons(lastLog.activity)}</span>
-          <span class="font-medium text-slate-700">${esc(formatActivitiesText(lastLog.activity))}</span>
-          ${lastLog.distance_km ? `<span class="num text-slate-400">• ${lastLog.distance_km} km</span>` : ''}
-        </span>
-        <span class="shrink-0 text-[11px] text-slate-400">${formatThaiDate(lastLog.date)}</span>
-      </div>
-    ` : `<div class="mt-3 text-xs text-slate-400">ยังไม่มีประวัติกิจกรรม</div>`;
-
-    return `
-      <div class="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between animate-fade-up">
-        <div>
-          <div class="flex items-start justify-between gap-2">
-            <div onclick="openClientWorkspace('${esc(c.client_id)}')" class="cursor-pointer group">
-              <div class="flex items-center gap-2">
-                <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-600 transition">${esc(c.name)}</h3>
-                ${c.nickname ? `<span class="text-xs text-slate-400">(${esc(c.nickname)})</span>` : ''}
-              </div>
-              ${c.goal ? `<p class="text-xs text-slate-500 mt-0.5 line-clamp-1">🎯 ${esc(c.goal)}</p>` : ''}
-            </div>
-            <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full ${c.status === 'Active' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${esc(c.status || 'Active')}</span>
-          </div>
-          <div class="flex flex-wrap gap-1.5 mt-2.5">${groups.map(getGroupBadge).join('')}</div>
-          ${pkgHtml}
-          ${lastHtml}
-        </div>
-
-        <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-3 gap-2">
-          <button onclick="openClientWorkspace('${esc(c.client_id)}')" class="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
-            เปิดดูข้อมูล
-          </button>
-          <button onclick="openLogModal('${esc(c.client_id)}', null, false)" class="py-2 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition">
-            + บันทึกวันนี้
-          </button>
-          <button onclick="copyText(getShareUrl('${esc(c.share_token)}'))" class="py-2 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-            🔗 ลิงก์ลูกค้า
-          </button>
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  return `
-    <header class="sticky top-0 z-30 glass-header border-b border-slate-200/80">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-white flex items-center justify-center text-xl shadow-sm shrink-0">🏃</div>
-          <div class="min-w-0">
-            <h1 class="text-base font-extrabold text-slate-900 truncate font-display">${esc(STATE.settings.coach_name || 'CoachHub')}</h1>
-            <p class="text-[11px] text-slate-500 truncate">ศูนย์รวมจัดการลูกค้าทุกประเภท</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="openClientModal(null)" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">
-            + เพิ่มลูกค้า
-          </button>
-          <button onclick="openSettingsModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm" title="ตั้งค่าระบบ">⚙️</button>
-          <button onclick="handleCoachLogout()" class="p-2 rounded-xl bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 text-xs font-semibold" title="ออกจากระบบ">ออก</button>
-        </div>
-      </div>
-    </header>
-
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
-      <!-- Top Summary KPIs -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
-          <div class="text-xs text-slate-500">ลูกค้าดูแลอยู่</div>
-          <div class="text-2xl font-extrabold text-slate-900 num mt-1">${activeClients.length} <span class="text-xs font-normal text-slate-400">คน</span></div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
-          <div class="text-xs text-slate-500">ชั่วโมง PT เดือนนี้</div>
-          <div class="text-2xl font-extrabold text-emerald-600 num mt-1">${monthPtHours} <span class="text-xs font-normal text-slate-400">ชม.</span></div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
-          <div class="text-xs text-slate-500">นวดกีฬาเดือนนี้</div>
-          <div class="text-2xl font-extrabold text-rose-600 num mt-1">${monthMassage} <span class="text-xs font-normal text-slate-400">ครั้ง</span></div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
-          <div class="text-xs text-slate-500">แพ็กเกจใกล้หมด (≤${alertThreshold} ชม.)</div>
-          <div class="text-2xl font-extrabold ${lowCount > 0 ? 'text-amber-600' : 'text-slate-400'} num mt-1">${lowCount} <span class="text-xs font-normal text-slate-400">คน</span></div>
-        </div>
-      </div>
-
-      <!-- Search + Group Filter -->
-      <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">${groupPills}</div>
-        <div class="relative sm:w-64">
-          <input type="text" value="${esc(STATE.clientSearch)}" oninput="STATE.clientSearch=this.value;render()" placeholder="🔍 ค้นหาชื่อลูกค้า / เป้าหมาย..."
-            class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-        </div>
-      </div>
-
-      <!-- Client Cards Grid -->
-      ${filtered.length > 0
-        ? `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${cards}</div>`
-        : `<div class="bg-white rounded-3xl border border-slate-200 p-12 text-center">
-             <div class="text-3xl mb-2">👥</div>
-             <p class="text-sm font-semibold text-slate-700">ยังไม่มีลูกค้าในกลุ่มนี้</p>
-             <button onclick="openClientModal(null)" class="mt-4 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">+ เพิ่มลูกค้าใหม่</button>
-           </div>`}
-    </main>
-
-    <!-- Mobile Bottom App Bar (Coach Dashboard) -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bottom-nav border-t border-slate-200/90 safe-bottom shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
-      <div class="grid grid-cols-3 items-center max-w-md mx-auto px-3 pt-1.5 pb-1">
-        <button onclick="STATE.groupFilter='ALL';STATE.clientSearch='';render();window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center py-1 text-slate-900">
-          <span class="text-lg leading-none">👥</span>
-          <span class="text-[10px] font-bold mt-1">ลูกค้าทั้งหมด</span>
-        </button>
-        <div class="flex justify-center -mt-5">
-          <button onclick="openClientModal(null)" class="flex items-center gap-1 px-4 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-xs font-extrabold shadow-lg shadow-emerald-500/30 border-4 border-white">
-            <span>＋</span><span>เพิ่มลูกค้า</span>
-          </button>
-        </div>
-        <button onclick="${IS_STANDALONE_PWA ? 'openSettingsModal()' : 'openInstallAppModal()'}" class="flex flex-col items-center py-1 text-slate-600">
-          <span class="text-lg leading-none">${IS_STANDALONE_PWA ? '⚙️' : '📲'}</span>
-          <span class="text-[10px] font-semibold mt-1">${IS_STANDALONE_PWA ? 'ตั้งค่า' : 'ติดตั้งแอพ'}</span>
-        </button>
-      </div>
-    </nav>
-  `;
-}
-
-function openClientWorkspace(clientId) {
-  STATE.selectedClientId = clientId;
-  STATE.previewingClient = false;
-  STATE.activeTab = 'logs';
-  STATE.logFilterMonth = 'ALL';
-  STATE.logFilterType = 'ALL';
-  STATE.logFilterActivity = 'ALL';
-  STATE.logSearch = '';
-  render();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-/* ============================================================================
- * VIEW 3: CLIENT WORKSPACE (Used for BOTH Coach Management & Private Client Link)
- * ========================================================================== */
-function getActiveWorkspaceData(isClientView) {
-  if (STATE.mode === 'client') {
-    return { client: STATE.portalClient, packages: STATE.portalPackages, logs: STATE.portalLogs, kpis: STATE.portalKpis, photos: STATE.portalPhotos };
-  }
-  const client = STATE.clients.find(c => c.client_id === STATE.selectedClientId);
-  const packages = STATE.packages.filter(p => p.client_id === STATE.selectedClientId);
-  const logs = STATE.logs.filter(l => l.client_id === STATE.selectedClientId);
-  const kpis = STATE.kpis.filter(k => k.client_id === STATE.selectedClientId);
-  const photos = STATE.photos.filter(ph => ph.client_id === STATE.selectedClientId);
-  return { client, packages, logs, kpis, photos };
-}
-
-function renderClientWorkspace(isClientView, isCoachPreview = false) {
-  const { client, packages, logs, kpis, photos } = getActiveWorkspaceData(isClientView);
-  if (!client) return `<div class="p-8 text-center">ไม่พบข้อมูลลูกค้า</div>`;
-
-  const activePkg = packages.filter(p => p.status === 'Active').slice(-1)[0] || packages.slice(-1)[0] || null;
-  const pct = activePkg && activePkg.total_hours > 0 ? Math.min(100, Math.round((activePkg.used_hours / activePkg.total_hours) * 100)) : 0;
-  const groups = String(client.client_types || client.primary_type || '').split(',').map(s => s.trim()).filter(Boolean);
-
-  // Header
-  const previewBanner = isCoachPreview ? `
-    <div class="bg-amber-500 text-white px-4 py-2 text-xs font-semibold flex items-center justify-between">
-      <span>👁️ คุณกำลังดูตัวอย่างมุมมองที่ลูกค้าจะเห็น (Client View Preview)</span>
-      <button onclick="STATE.previewingClient=false;render()" class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs">กลับโหมดโค้ช</button>
-    </div>` : '';
-
-  const headerHtml = isClientView ? `
-    ${previewBanner}
-    <header class="sticky top-0 z-30 glass-header border-b border-slate-200/80">
-      <div class="max-w-4xl mx-auto px-4 h-15 py-3 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-white flex items-center justify-center text-lg shadow-sm shrink-0">🏃</div>
-          <div class="min-w-0">
-            <div class="text-sm font-extrabold text-slate-900 truncate font-display">${esc(STATE.brand.coach_name || 'CoachHub')}</div>
-            <div class="text-[11px] text-slate-500 truncate">สมุดบันทึกส่วนตัวของ ${esc(client.name)}</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-1.5">
-          ${!IS_STANDALONE_PWA ? `<button onclick="openInstallAppModal()" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">📲 ลงแอพ</button>` : ''}
-          <button onclick="refreshCurrentData()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">🔄 รีเฟรช</button>
-        </div>
-      </div>
-    </header>
-  ` : `
-    <header class="sticky top-0 z-30 glass-header border-b border-slate-200/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <button onclick="STATE.selectedClientId=null;render()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold shrink-0">← ทั้งหมด</button>
-          <select onchange="openClientWorkspace(this.value)" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-900 max-w-[170px] sm:max-w-[240px]">
-            ${STATE.clients.map(c => `<option value="${esc(c.client_id)}" ${c.client_id === client.client_id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
-          </select>
-        </div>
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <button onclick="openClientSummaryLineShare('${esc(client.client_id)}')" class="px-3 py-1.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white text-xs font-bold shadow-sm">💬 ส่งเข้า LINE</button>
-          <button onclick="copyText(getShareUrl('${esc(client.share_token)}'))" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold border border-emerald-200">🔗 คัดลอกลิงก์</button>
-          <button onclick="STATE.previewingClient=true;STATE.activeTab='logs';render()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">👁️ มุมมองลูกค้า</button>
-          <button onclick="openClientModal('${esc(client.client_id)}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">✏️ แก้ไข</button>
-        </div>
-      </div>
-    </header>
-  `;
-
-  // Hero Package & Client Card
-  const heroHtml = `
-    <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-lg relative overflow-hidden">
-      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h2 class="text-xl sm:text-2xl font-extrabold font-display">${isClientView ? 'สวัสดีคุณ ' : ''}${esc(client.name)}</h2>
-            ${client.nickname ? `<span class="text-xs px-2 py-0.5 rounded-full bg-white/15 text-slate-200">${esc(client.nickname)}</span>` : ''}
-          </div>
-          ${client.goal ? `<p class="text-xs sm:text-sm text-emerald-300 mt-1">🎯 เป้าหมาย: ${esc(client.goal)}</p>` : ''}
-          <div class="flex flex-wrap gap-1.5 mt-2.5">
-            ${groups.map(g => `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/10 text-slate-200 border border-white/15">${esc(g)}</span>`).join('')}
-          </div>
-        </div>
-
-        ${activePkg ? `
-          <div class="bg-white/10 backdrop-blur rounded-2xl p-4 min-w-[230px] border border-white/15">
-            <div class="flex items-center justify-between text-xs text-slate-300">
-              <span>${esc(activePkg.package_name)}</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${activePkg.remaining_hours <= 3 ? 'bg-rose-500 text-white' : 'bg-emerald-500/25 text-emerald-300'}">${activePkg.status}</span>
-            </div>
-            <div class="mt-1.5 flex items-baseline gap-2">
-              <span class="text-3xl font-extrabold num text-white">${activePkg.remaining_hours}</span>
-              <span class="text-xs text-slate-300">ชม. คงเหลือ</span>
-              <span class="ml-auto text-xs num text-emerald-300 font-semibold">${activePkg.used_hours}/${activePkg.total_hours}</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-white/15 mt-2 overflow-hidden">
-              <div class="h-full rounded-full ${activePkg.remaining_hours <= 3 ? 'bg-rose-400' : 'bg-emerald-400'}" style="width:${pct}%"></div>
-            </div>
-            ${!isClientView ? `<button onclick="openPackageModal('${esc(client.client_id)}', null)" class="mt-2.5 w-full py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-semibold text-white transition">+ ต่อแพ็กเกจใหม่</button>` : ''}
-          </div>
-        ` : (!isClientView ? `
-          <button onclick="openPackageModal('${esc(client.client_id)}', null)" class="px-4 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-lg">
-            + สร้างแพ็กเกจ PT แรก
-          </button>` : '')}
-      </div>
-
-      <!-- Quick Action Bar -->
-      <div class="relative z-10 mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-2">
-        ${isClientView ? `
-          <button onclick="openLogModal('${esc(client.client_id)}', null, true)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold shadow transition">
-            ${canClientCoEdit(client) ? '+ บันทึกเทรน / หักชั่วโมง / การบ้าน' : '+ ส่งการบ้าน / แนบรูปวิ่ง'}
-          </button>
-          <button onclick="openPhotoUploadModal('${esc(client.client_id)}', true)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
-            📸 อัปโหลดรูปเปลี่ยนแปลง
-          </button>
-          <button onclick="openKpiModal('${esc(client.client_id)}', null, true)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
-            ⚖️ อัปเดตน้ำหนัก
-          </button>
-        ` : `
-          <button onclick="openLogModal('${esc(client.client_id)}', null, false)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold shadow transition">
-            + บันทึกเทรน / วิ่ง / เวท / นวด
-          </button>
-          <button onclick="openPhotoUploadModal('${esc(client.client_id)}', false)" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
-            📸 เพิ่มรูปเปลี่ยนแปลง
-          </button>
-          <button onclick="openKpiModal('${esc(client.client_id)}', null, false)" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
-            ⚖️ น้ำหนัก / KPI
-          </button>
-          <button onclick="openPackageModal('${esc(client.client_id)}', null)" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
-            📦 แพ็กเกจ
-          </button>
-        `}
-      </div>
-    </div>
-  `;
-
-  // Sub-tabs
-  const tabs = [
-    { id: 'logs', label: `📋 ประวัติฝึก & นวด (${logs.length})` },
-    { id: 'photos', label: `📸 รูปการเปลี่ยนแปลง (${photos.length})` },
-    { id: 'charts', label: '📊 กราฟพัฒนาการ' },
-    { id: 'kpi', label: `🎯 น้ำหนัก & KPI (${kpis.length})` }
-  ];
-  if (!isClientView) tabs.push({ id: 'packages', label: `📦 แพ็กเกจ (${packages.length})` });
-
-  const tabBar = `
-    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-      ${tabs.map(t => `
-        <button onclick="STATE.activeTab='${t.id}';render()"
-          class="shrink-0 px-4 py-2.5 rounded-2xl text-xs font-bold border transition ${STATE.activeTab === t.id ? 'pill-active shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
-          ${t.label}
-        </button>
-      `).join('')}
-    </div>
-  `;
-
-  let tabContent = '';
-  if (STATE.activeTab === 'logs') tabContent = renderLogsTab(client, logs, isClientView);
-  else if (STATE.activeTab === 'photos') tabContent = renderPhotosTab(client, photos, isClientView);
-  else if (STATE.activeTab === 'charts') tabContent = renderChartsTab(logs, kpis);
-  else if (STATE.activeTab === 'kpi') tabContent = renderKpiTab(client, kpis, isClientView);
-  else if (STATE.activeTab === 'packages') tabContent = renderPackagesTab(client, packages);
-
-  return `
-    ${headerHtml}
-    <main class="${isClientView ? 'max-w-4xl' : 'max-w-5xl'} mx-auto px-4 sm:px-6 pt-5 space-y-5">
-      ${heroHtml}
-      ${tabBar}
-      ${tabContent}
-    </main>
-
-    <!-- Mobile Bottom App Bar (Thumb-Friendly Navigation + Center Quick-Log FAB) -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bottom-nav border-t border-slate-200/90 safe-bottom shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
-      <div class="grid grid-cols-5 items-center max-w-lg mx-auto px-1 pt-1.5 pb-1">
-        <button onclick="STATE.activeTab='logs';render();window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center py-1 ${STATE.activeTab==='logs'?'text-slate-900 font-extrabold':'text-slate-400'}">
-          <span class="text-lg leading-none">📋</span>
-          <span class="text-[10px] mt-1">ประวัติ</span>
-        </button>
-        <button onclick="STATE.activeTab='photos';render();window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center py-1 ${STATE.activeTab==='photos'?'text-slate-900 font-extrabold':'text-slate-400'}">
-          <span class="text-lg leading-none">📸</span>
-          <span class="text-[10px] mt-1">รูปภาพ</span>
-        </button>
-        <div class="flex justify-center -mt-6">
-          <button onclick="openLogModal('${esc(client.client_id)}', null, ${isClientView})" aria-label="บันทึกกิจกรรม"
-            class="w-13 h-13 px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white text-xl font-extrabold shadow-lg shadow-emerald-500/35 border-4 border-white flex items-center justify-center">
-            ＋
-          </button>
-        </div>
-        <button onclick="STATE.activeTab='charts';render();window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center py-1 ${STATE.activeTab==='charts'?'text-slate-900 font-extrabold':'text-slate-400'}">
-          <span class="text-lg leading-none">📊</span>
-          <span class="text-[10px] mt-1">กราฟ</span>
-        </button>
-        <button onclick="STATE.activeTab='kpi';render();window.scrollTo({top:0,behavior:'smooth'})" class="flex flex-col items-center py-1 ${STATE.activeTab==='kpi'?'text-slate-900 font-extrabold':'text-slate-400'}">
-          <span class="text-lg leading-none">🎯</span>
-          <span class="text-[10px] mt-1">น้ำหนัก</span>
-        </button>
-      </div>
-    </nav>
-  `;
-}
-
-/* ============================================================================
- * TAB 1: ACTIVITY LOGS FEED (Running / Weight / Massage / Sleep)
- * ========================================================================== */
-function renderLogsTab(client, logs, isClientView) {
-  const sorted = [...logs].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.log_id || '').localeCompare(String(a.log_id || '')));
-  const months = [...new Set(sorted.map(l => String(l.date || '').slice(0, 7)).filter(m => m.length === 7))];
-
-  const q = STATE.logSearch.trim().toLowerCase();
-  const filtered = sorted.filter(l => {
-    if (STATE.logFilterMonth !== 'ALL' && !String(l.date || '').startsWith(STATE.logFilterMonth)) return false;
-    if (STATE.logFilterType !== 'ALL' && l.type !== STATE.logFilterType) return false;
-    if (STATE.logFilterActivity !== 'ALL' && !parseActivities(l.activity).includes(STATE.logFilterActivity)) return false;
-    if (q && ![l.detail, l.coach_note, l.activity, l.mode, l.body_focus, l.pt_package_label].join(' ').toLowerCase().includes(q)) return false;
-    return true;
-  });
-
-  // Mini stats for filtered range
-  const totDist = filtered.reduce((s, l) => s + (Number(l.distance_km) || 0), 0);
-  const ptHrs = filtered.filter(l => l.type === 'Personal Trainer').reduce((s, l) => s + (Number(l.pt_hours) || 0), 0);
-  const massageCnt = filtered.filter(l => parseActivities(l.activity).includes('Massage')).length;
-  const weightCnt = filtered.filter(l => parseActivities(l.activity).includes('Weight')).length;
-
-  const cardsHtml = filtered.slice(0, 120).map(l => {
-    const actsList = parseActivities(l.activity);
-    const actBadgesHtml = (actsList.length ? actsList : [l.activity]).map(a => {
-      const m = getActivityMeta(a);
-      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border ${m.badge}">${m.icon} ${esc(m.label)}</span>`;
-    }).join('');
-    const actSummaryText = formatActivitiesText(l.activity);
-    const canEdit = !isClientView || canClientCoEdit(client) || (l.type !== 'Personal Trainer' && l.created_by === 'Client');
-    const metrics = [];
-    if (l.distance_km) metrics.push(`<div class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-100"><div class="text-[10px] text-slate-400">ระยะทาง</div><div class="text-xs font-bold num text-slate-800">${l.distance_km} km</div></div>`);
-    if (l.total_time) metrics.push(`<div class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-100"><div class="text-[10px] text-slate-400">เวลารวม</div><div class="text-xs font-bold num text-slate-800">${esc(l.total_time)}</div></div>`);
-    if (l.pace_avg) metrics.push(`<div class="px-2.5 py-1.5 rounded-xl bg-emerald-50/70 border border-emerald-100"><div class="text-[10px] text-emerald-600">Pace Avg</div><div class="text-xs font-bold num text-emerald-800">${l.pace_avg} <span class="font-normal text-[10px]">(${esc((l.range_pace||'').replace(/^[a-g]_/,''))})</span></div></div>`);
-    if (l.hr_avg) metrics.push(`<div class="px-2.5 py-1.5 rounded-xl bg-rose-50/70 border border-rose-100"><div class="text-[10px] text-rose-600">HR Avg</div><div class="text-xs font-bold num text-rose-800">${l.hr_avg} bpm</div></div>`);
-    if (l.cadence_spm) metrics.push(`<div class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-100"><div class="text-[10px] text-slate-400">Cadence</div><div class="text-xs font-bold num text-slate-800">${l.cadence_spm} spm</div></div>`);
-    if (l.body_focus) metrics.push(`<div class="px-2.5 py-1.5 rounded-xl bg-violet-50/70 border border-violet-100"><div class="text-[10px] text-violet-600">โฟกัสจุด</div><div class="text-xs font-bold text-violet-800">${esc(l.body_focus)}</div></div>`);
-    if (l.sleep_hours) metrics.push(`<div class="px-2.5 py-1.5 rounded-xl bg-indigo-50/70 border border-indigo-100"><div class="text-[10px] text-indigo-600">เวลานอน</div><div class="text-xs font-bold num text-indigo-800">${l.sleep_hours} ชม.</div></div>`);
-    if (l.resting_hr) metrics.push(`<div class="px-2.5 py-1.5 rounded-xl bg-indigo-50/70 border border-indigo-100"><div class="text-[10px] text-indigo-600">Resting HR</div><div class="text-xs font-bold num text-indigo-800">${l.resting_hr} bpm</div></div>`);
-
-    return `
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm hover:border-slate-300 transition">
-        <div class="flex items-start justify-between gap-2 flex-wrap">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-xs font-bold text-slate-900 num mr-1">📅 ${formatThaiDate(l.date)}</span>
-            ${getTypeBadge(l.type)}
-            ${actBadgesHtml}
-            ${l.mode ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600">${esc(l.mode)}</span>` : ''}
-            ${getIntensityBadge(l.intensity)}
-          </div>
-          <div class="flex items-center gap-1.5 flex-wrap">
-            ${l.pt_package_label ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold num bg-emerald-100 text-emerald-800">PT ${esc(l.pt_package_label)} ${Number(l.pt_hours)>0 ? `(-${l.pt_hours} ชม.)` : ''}</span>` : (Number(l.pt_hours)>0 ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold num bg-emerald-100 text-emerald-800">-${l.pt_hours} ชม.</span>` : '')}
-            <button onclick="openLogLineShare('${esc(l.log_id)}', ${isClientView})" class="px-2.5 py-1 rounded-lg bg-[#06C755]/10 hover:bg-[#06C755]/20 text-[#059640] text-[11px] font-bold" title="แชร์สรุปเข้า LINE">📤 LINE</button>
-            ${canEdit ? `<button onclick="openLogModal('${esc(client.client_id)}', '${esc(l.log_id)}', ${isClientView})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold">✏️ แก้ไข</button>` : ''}
-            ${!isClientView ? `<button onclick="handleDeleteLog('${esc(l.log_id)}')" class="px-2 py-1 rounded-lg bg-slate-50 hover:bg-rose-100 text-slate-400 hover:text-rose-600 text-[11px]">🗑️</button>` : ''}
-          </div>
-        </div>
-
-        ${metrics.length > 0 ? `<div class="mt-3 flex flex-wrap gap-2">${metrics.join('')}</div>` : ''}
-
-        ${l.detail ? `<div class="mt-3 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${esc(l.detail)}</div>` : ''}
-
-        ${(() => {
-          const imgs = parsePhotoUrls(l.photo_urls);
-          if (!imgs.length) return '';
-          return `<div class="mt-3 flex flex-wrap gap-2">
-            ${imgs.map(url => `
-              <img src="${esc(url)}" loading="lazy" onclick="openLightbox('${esc(url)}', '${esc(formatThaiDate(l.date) + ' • ' + actSummaryText)}')"
-                class="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-xl border border-slate-200 cursor-zoom-in hover:opacity-90 transition shadow-sm bg-slate-100" />
-            `).join('')}
-          </div>`;
-        })()}
-
-        ${l.coach_note ? `
-          <div class="mt-3 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/80 text-xs sm:text-sm text-emerald-950 leading-relaxed">
-            <div class="text-[11px] font-bold text-emerald-700 mb-1">💬 โน้ตจากโค้ช</div>
-            <div class="whitespace-pre-line">${esc(l.coach_note)}</div>
-          </div>
-        ` : ''}
-      </div>
-    `;
-  }).join('');
-
-  return `
-    <div class="space-y-4 animate-fade-up">
-      <!-- Filter Bar -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-sm space-y-3">
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <select onchange="STATE.logFilterMonth=this.value;render()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium">
-            <option value="ALL">📅 ทุกเดือน (${sorted.length})</option>
-            ${months.map(m => `<option value="${m}" ${STATE.logFilterMonth===m?'selected':''}>${formatMonthYearLabel(m)}</option>`).join('')}
-          </select>
-          <select onchange="STATE.logFilterType=this.value;render()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium">
-            <option value="ALL">🏷️ ทุกประเภท</option>
-            <option value="Personal Trainer" ${STATE.logFilterType==='Personal Trainer'?'selected':''}>Personal Trainer</option>
-            <option value="Home Work" ${STATE.logFilterType==='Home Work'?'selected':''}>Home Work (การบ้าน)</option>
-            <option value="Hr Sleep" ${STATE.logFilterType==='Hr Sleep'?'selected':''}>Hr Sleep (การนอน)</option>
-          </select>
-          <select onchange="STATE.logFilterActivity=this.value;render()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium">
-            <option value="ALL">⚡ ทุกกิจกรรม</option>
-            ${ACTIVITIES.map(a => `<option value="${a.id}" ${STATE.logFilterActivity===a.id?'selected':''}>${a.icon} ${a.label}</option>`).join('')}
-          </select>
-          <input type="text" value="${esc(STATE.logSearch)}" oninput="STATE.logSearch=this.value;render()" placeholder="🔍 ค้นหารายละเอียด/โน้ต..."
-            class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-        </div>
-        <div class="flex flex-wrap gap-3 text-[11px] text-slate-500 pt-1 border-t border-slate-100">
-          <span>พบ <strong class="text-slate-900 num">${filtered.length}</strong> รายการ</span>
-          <span>• ระยะทางรวม <strong class="text-emerald-700 num">${totDist.toFixed(1)} km</strong></span>
-          <span>• ชั่วโมง PT <strong class="text-slate-900 num">${ptHrs} ชม.</strong></span>
-          <span>• นวด <strong class="text-rose-600 num">${massageCnt}</strong> ครั้ง</span>
-          <span>• เวท <strong class="text-violet-600 num">${weightCnt}</strong> ครั้ง</span>
-        </div>
-      </div>
-
-      ${filtered.length > 0 ? `<div class="space-y-3">${cardsHtml}</div>` : `
-        <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-400 text-sm">
-          ไม่พบรายการที่ตรงกับตัวกรอง
-        </div>
-      `}
-      ${filtered.length > 120 ? `<p class="text-center text-xs text-slate-400">แสดง 120 รายการล่าสุด (ใช้ตัวกรองเดือนด้านบนเพื่อดูย้อนหลังทั้งหมด)</p>` : ''}
-    </div>
-  `;
-}
-
-/* ============================================================================
- * TAB 1.5: PROGRESS PHOTOS (Before/After Transformation Gallery)
- * ========================================================================== */
-function renderPhotosTab(client, photos, isClientView) {
-  const sorted = [...photos].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.photo_id || '').localeCompare(String(a.photo_id || '')));
-  const filtered = STATE.photoFilterCat === 'ALL' ? sorted : sorted.filter(p => p.category === STATE.photoFilterCat);
-
-  const catPills = [{ id: 'ALL', label: 'ทั้งหมด', icon: '✨' }, ...PHOTO_CATEGORIES].map(c => {
-    const active = STATE.photoFilterCat === c.id;
-    return `<button onclick="STATE.photoFilterCat='${c.id}';render()"
-      class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${active ? 'pill-active shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
-      ${c.icon} ${c.label}
-    </button>`;
-  }).join('');
-
-  // Before / After Comparison Panel
-  let compareHtml = '';
-  if (STATE.compareMode && sorted.length >= 2) {
-    const oldestFirst = [...sorted].reverse();
-    const leftId = STATE.compareLeftId || oldestFirst[0].photo_id;
-    const rightId = STATE.compareRightId || sorted[0].photo_id;
-    const leftP = sorted.find(p => p.photo_id === leftId) || oldestFirst[0];
-    const rightP = sorted.find(p => p.photo_id === rightId) || sorted[0];
-    const daysDiff = daysBetweenISO(leftP.date, rightP.date);
-    const wDiff = (Number(leftP.weight_kg) > 0 && Number(rightP.weight_kg) > 0)
-      ? (Number(rightP.weight_kg) - Number(leftP.weight_kg)).toFixed(2)
-      : null;
-
-    compareHtml = `
-      <div class="bg-slate-900 text-white rounded-3xl p-4 sm:p-5 shadow-lg space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h4 class="text-sm font-extrabold">🔄 เปรียบเทียบ Before vs After</h4>
-            <p class="text-[11px] text-slate-300">
-              ${daysDiff !== null ? `ระยะห่าง ${Math.abs(daysDiff)} วัน` : ''}
-              ${wDiff !== null ? ` • น้ำหนักเปลี่ยน <strong class="${Number(wDiff)<=0?'text-emerald-400':'text-amber-400'} num">${Number(wDiff)>0?'+':''}${wDiff} kg</strong>` : ''}
-            </p>
-          </div>
-          <button onclick="STATE.compareMode=false;render()" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold">ปิดโหมดเทียบ</button>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div class="space-y-2">
-            <select onchange="STATE.compareLeftId=this.value;render()" class="w-full px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs text-white">
-              ${oldestFirst.map(p => `<option value="${esc(p.photo_id)}" class="text-slate-900" ${p.photo_id===leftP.photo_id?'selected':''}>Before: ${formatThaiDate(p.date)} (${esc(p.category)}${p.weight_kg ? ' ' + p.weight_kg + 'kg' : ''})</option>`).join('')}
-            </select>
-            <div class="relative rounded-2xl overflow-hidden bg-slate-800 aspect-[3/4]">
-              <img src="${esc(leftP.photo_url)}" onclick="openLightbox('${esc(leftP.photo_url)}', 'Before • ${esc(formatThaiDate(leftP.date))}')" class="w-full h-full object-cover cursor-zoom-in" />
-              <div class="absolute bottom-2 left-2 right-2 px-2.5 py-1.5 rounded-xl bg-black/65 backdrop-blur text-[11px]">
-                <div class="font-bold text-emerald-300">BEFORE • ${formatThaiDate(leftP.date)}</div>
-                ${leftP.weight_kg ? `<div class="num text-white">⚖️ ${leftP.weight_kg} kg</div>` : ''}
-              </div>
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            <select onchange="STATE.compareRightId=this.value;render()" class="w-full px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs text-white">
-              ${sorted.map(p => `<option value="${esc(p.photo_id)}" class="text-slate-900" ${p.photo_id===rightP.photo_id?'selected':''}>After: ${formatThaiDate(p.date)} (${esc(p.category)}${p.weight_kg ? ' ' + p.weight_kg + 'kg' : ''})</option>`).join('')}
-            </select>
-            <div class="relative rounded-2xl overflow-hidden bg-slate-800 aspect-[3/4]">
-              <img src="${esc(rightP.photo_url)}" onclick="openLightbox('${esc(rightP.photo_url)}', 'After • ${esc(formatThaiDate(rightP.date))}')" class="w-full h-full object-cover cursor-zoom-in" />
-              <div class="absolute bottom-2 left-2 right-2 px-2.5 py-1.5 rounded-xl bg-black/65 backdrop-blur text-[11px]">
-                <div class="font-bold text-amber-300">AFTER • ${formatThaiDate(rightP.date)}</div>
-                ${rightP.weight_kg ? `<div class="num text-white">⚖️ ${rightP.weight_kg} kg</div>` : ''}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  return `
-    <div class="space-y-4 animate-fade-up">
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h3 class="text-sm font-extrabold text-slate-900">📸 แกลเลอรีรูปการเปลี่ยนแปลง & ผลตรวจ</h3>
-          <p class="text-[11px] text-slate-500">เก็บรูปหุ่น Before/After, ผล InBody หรือภาพความประทับใจ (เก็บแยกโฟลเดอร์บน Google Drive)</p>
-        </div>
-        <div class="flex items-center gap-2">
-          ${sorted.length >= 2 ? `
-            <button onclick="STATE.compareMode=!STATE.compareMode;render()" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${STATE.compareMode ? 'bg-slate-900 text-white border-slate-900' : 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100'}">
-              🔄 เทียบ Before / After
-            </button>
-          ` : ''}
-          <button onclick="openPhotoUploadModal('${esc(client.client_id)}', ${isClientView})" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
-            + เพิ่มรูปใหม่
-          </button>
-        </div>
-      </div>
-
-      ${compareHtml}
-
-      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">${catPills}</div>
-
-      ${filtered.length > 0 ? `
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          ${filtered.map(p => {
-            const canDel = !isClientView || p.created_by === 'Client';
-            return `
-              <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm flex flex-col">
-                <div class="relative aspect-[3/4] bg-slate-100">
-                  <img src="${esc(p.photo_url)}" loading="lazy" onclick="openLightbox('${esc(p.photo_url)}', '${esc(formatThaiDate(p.date) + ' • ' + p.category + (p.weight_kg ? ' • ' + p.weight_kg + ' kg' : ''))}')"
-                    class="w-full h-full object-cover cursor-zoom-in hover:opacity-95 transition" />
-                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/60 text-white backdrop-blur">${esc(p.category || 'รูปถ่าย')}</span>
-                  ${canDel ? `<button onclick="handleDeletePhoto('${esc(p.photo_id)}', ${isClientView})" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/55 hover:bg-rose-600 text-white text-xs flex items-center justify-center">🗑️</button>` : ''}
-                </div>
-                <div class="p-3 space-y-1">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="font-bold text-slate-900 num">${formatThaiDate(p.date)}</span>
-                    ${p.weight_kg ? `<span class="font-bold text-amber-600 num">${p.weight_kg} kg</span>` : ''}
-                  </div>
-                  ${p.caption ? `<p class="text-[11px] text-slate-600 line-clamp-2">${esc(p.caption)}</p>` : ''}
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      ` : `
-        <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center space-y-2">
-          <div class="text-3xl">📸</div>
-          <p class="text-sm font-bold text-slate-700">ยังไม่มีรูปการเปลี่ยนแปลงในหมวดนี้</p>
-          <p class="text-xs text-slate-400">เริ่มอัปโหลดรูปตั้งต้น (Before) หรือผล InBody เพื่อให้เห็นพัฒนาการชัดๆ กันครับ</p>
-          <button onclick="openPhotoUploadModal('${esc(client.client_id)}', ${isClientView})" class="mt-2 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">+ เพิ่มรูปแรกเลย</button>
-        </div>
-      `}
-    </div>
-  `;
-}
-
-/* ============================================================================
- * TAB 2: CHARTS & ANALYTICS (With 1M / 3M / 6M / 1Y / All / Custom Date Range!)
- * ========================================================================== */
-function getChartFilteredData(logs, kpis) {
-  const allDates = [...logs.map(l => String(l.date || '')), ...kpis.map(k => String(k.date || ''))]
-    .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
-  const latestDate = allDates[allDates.length - 1] || todayISO();
-  const anchor = latestDate > todayISO() ? latestDate : todayISO();
-
-  let start = '';
-  let end = '';
-  if (STATE.chartRange === '1M') { start = shiftDateISO(anchor, -30); end = anchor; }
-  else if (STATE.chartRange === '3M') { start = shiftDateISO(anchor, -90); end = anchor; }
-  else if (STATE.chartRange === '6M') { start = shiftDateISO(anchor, -180); end = anchor; }
-  else if (STATE.chartRange === '1Y') { start = shiftDateISO(anchor, -365); end = anchor; }
-  else if (STATE.chartRange === 'CUSTOM') { start = STATE.chartStart || ''; end = STATE.chartEnd || ''; }
-
-  const inRange = (d) => {
-    const s = String(d || '').slice(0, 10);
-    if (!s) return false;
-    if (start && s < start) return false;
-    if (end && s > end) return false;
-    return true;
-  };
-
-  const fLogs = (STATE.chartRange === 'ALL') ? logs : logs.filter(l => inRange(l.date));
-  const fKpis = (STATE.chartRange === 'ALL') ? kpis : kpis.filter(k => inRange(k.date));
-  return { fLogs, fKpis, start, end };
-}
-
-function selectChartRange(rangeId) {
-  STATE.chartRange = rangeId;
-  if (rangeId === 'CUSTOM' && !STATE.chartStart && !STATE.chartEnd) {
-    STATE.chartEnd = todayISO();
-    STATE.chartStart = shiftDateISO(todayISO(), -30);
-  }
-  render();
-}
-
-function renderChartsTab(logs, kpis) {
-  const { fLogs, fKpis, start, end } = getChartFilteredData(logs, kpis);
-  const runLogs = fLogs.filter(l => Number(l.distance_km) > 0 || Number(l.pace_avg) > 0);
-  const totDist = runLogs.reduce((s, l) => s + (Number(l.distance_km) || 0), 0);
-  const validPace = runLogs.filter(l => Number(l.pace_avg) > 0);
-  const avgPace = validPace.length ? (validPace.reduce((s, l) => s + Number(l.pace_avg), 0) / validPace.length).toFixed(2) : '-';
-  const validHr = runLogs.filter(l => Number(l.hr_avg) > 0);
-  const avgHr = validHr.length ? Math.round(validHr.reduce((s, l) => s + Number(l.hr_avg), 0) / validHr.length) : '-';
-  const totalSessions = fLogs.filter(l => l.type !== 'Hr Sleep').length;
-
-  const presets = [
-    { id: '1M', label: '1 เดือน' },
-    { id: '3M', label: '3 เดือน' },
-    { id: '6M', label: '6 เดือน' },
-    { id: '1Y', label: '1 ปี' },
-    { id: 'ALL', label: 'ทั้งหมด' },
-    { id: 'CUSTOM', label: '📅 กำหนดวันเอง' }
-  ];
-
-  const rangeSubtitle = STATE.chartRange === 'ALL'
-    ? `แสดงข้อมูลทั้งหมด (${fLogs.length} รายการ)`
-    : `ช่วงวันที่ ${start ? formatThaiDate(start) : 'เริ่มต้น'} – ${end ? formatThaiDate(end) : 'ปัจจุบัน'} (${fLogs.length} รายการ)`;
-
-  return `
-    <div class="space-y-4 animate-fade-up">
-      <!-- Date Range & Granularity Filter Bar -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap gap-1.5">
-            ${presets.map(r => `
-              <button onclick="selectChartRange('${r.id}')"
-                class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${STATE.chartRange===r.id?'pill-active shadow-sm':'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">${r.label}</button>
-            `).join('')}
-          </div>
-          <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-            ${[{id:'AUTO',label:'อัตโนมัติ'},{id:'SESSION',label:'รายครั้ง'},{id:'MONTH',label:'รายเดือน'}].map(g => `
-              <button onclick="STATE.chartGroupBy='${g.id}';render()"
-                class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${STATE.chartGroupBy===g.id?'bg-white text-slate-900 shadow-sm':'text-slate-500 hover:text-slate-800'}">${g.label}</button>
-            `).join('')}
-          </div>
-        </div>
-
-        ${STATE.chartRange === 'CUSTOM' ? `
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-100 items-end">
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-500 mb-1">ตั้งแต่วันที่</label>
-              <input type="date" value="${esc(STATE.chartStart)}" onchange="STATE.chartStart=this.value;render()"
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs num" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-500 mb-1">ถึงวันที่</label>
-              <input type="date" value="${esc(STATE.chartEnd)}" onchange="STATE.chartEnd=this.value;render()"
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs num" />
-            </div>
-            <div class="col-span-2 sm:col-span-1 text-[11px] text-slate-500 pb-2">${rangeSubtitle}</div>
-          </div>
-        ` : `<div class="text-[11px] text-slate-500">${rangeSubtitle}</div>`}
-      </div>
-
-      <!-- Summary KPI Strip for Selected Date Range -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4">
-          <div class="text-xs text-slate-500">ระยะทางสะสม</div>
-          <div class="text-xl font-extrabold text-emerald-600 num mt-1">${totDist.toFixed(1)} <span class="text-xs font-normal text-slate-400">km</span></div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4">
-          <div class="text-xs text-slate-500">Pace เฉลี่ย</div>
-          <div class="text-xl font-extrabold text-slate-900 num mt-1">${avgPace} <span class="text-xs font-normal text-slate-400">min/km</span></div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4">
-          <div class="text-xs text-slate-500">HR เฉลี่ย</div>
-          <div class="text-xl font-extrabold text-rose-600 num mt-1">${avgHr} <span class="text-xs font-normal text-slate-400">bpm</span></div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4">
-          <div class="text-xs text-slate-500">จำนวนครั้งที่ฝึก/นวด</div>
-          <div class="text-xl font-extrabold text-indigo-600 num mt-1">${totalSessions} <span class="text-xs font-normal text-slate-400">ครั้ง</span></div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-800 mb-3">🏃 พัฒนาการระยะทาง (Km) & Pace Avg</h3>
-          <div class="h-64"><canvas id="chart-pace-dist"></canvas></div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-800 mb-3">📊 สัดส่วนช่วงความเร็ว (Range Pace)</h3>
-          <div class="h-64"><canvas id="chart-range-pace"></canvas></div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-800 mb-3">⚡ สัดส่วนกิจกรรม (วิ่ง / เวท / นวด)</h3>
-          <div class="h-64"><canvas id="chart-activity"></canvas></div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-800 mb-3">⚖️ แนวโน้มน้ำหนัก (Kg) & Resting HR</h3>
-          <div class="h-64"><canvas id="chart-weight-rhr"></canvas></div>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function initCharts(isClientView) {
-  const { logs, kpis } = getActiveWorkspaceData(isClientView);
-  const { fLogs, fKpis } = getChartFilteredData(logs, kpis);
-  const sorted = [...fLogs].sort((a, b) => String(a.date).localeCompare(String(b.date)));
-
-  // 1. Distance & Pace Trend
-  const runLogs = sorted.filter(l => Number(l.distance_km) > 0 && Number(l.pace_avg) > 0);
-  const useMonthly = STATE.chartGroupBy === 'MONTH' || (STATE.chartGroupBy === 'AUTO' && runLogs.length > 45);
-  let labels1 = [], distData = [], paceData = [];
-  if (useMonthly) {
-    const byM = {};
-    runLogs.forEach(l => {
-      const m = String(l.date).slice(0, 7);
-      if (!byM[m]) byM[m] = { d: 0, pSum: 0, cnt: 0 };
-      byM[m].d += Number(l.distance_km);
-      byM[m].pSum += Number(l.pace_avg);
-      byM[m].cnt += 1;
-    });
-    const keys = Object.keys(byM).sort();
-    labels1 = keys.map(formatMonthYearLabel);
-    distData = keys.map(k => Math.round(byM[k].d * 10) / 10);
-    paceData = keys.map(k => Math.round((byM[k].pSum / byM[k].cnt) * 100) / 100);
-  } else {
-    labels1 = runLogs.map(l => String(l.date).slice(5));
-    distData = runLogs.map(l => Number(l.distance_km));
-    paceData = runLogs.map(l => Number(l.pace_avg));
-  }
-
-  const c1 = document.getElementById('chart-pace-dist');
-  if (c1) {
-    STATE.charts.push(new Chart(c1, {
-      data: {
-        labels: labels1,
-        datasets: [
-          { type: 'bar', label: useMonthly ? 'ระยะรวม/เดือน (km)' : 'ระยะทาง (km)', data: distData, backgroundColor: 'rgba(16, 185, 129, 0.35)', borderColor: '#10b981', borderWidth: 1.5, borderRadius: 6, yAxisID: 'y' },
-          { type: 'line', label: 'Pace Avg (min/km)', data: paceData, borderColor: '#0f172a', backgroundColor: '#0f172a', tension: 0.3, pointRadius: 2.5, yAxisID: 'y1' }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        scales: {
-          y: { position: 'left', title: { display: true, text: 'Km' }, grid: { color: '#f1f5f9' } },
-          y1: { position: 'right', reverse: true, title: { display: true, text: 'Pace (ต่ำ=เร็ว)' }, grid: { drawOnChartArea: false } }
-        }
-      }
-    }));
-  }
-
-  // 2. Range Pace Distribution
-  const rpCounts = RANGE_PACE_ORDER.map(r => fLogs.filter(l => l.range_pace === r.key).length);
-  const c2 = document.getElementById('chart-range-pace');
-  if (c2) {
-    STATE.charts.push(new Chart(c2, {
-      type: 'bar',
-      data: {
-        labels: RANGE_PACE_ORDER.map(r => r.label),
-        datasets: [{
-          label: 'จำนวนครั้ง',
-          data: rpCounts,
-          backgroundColor: ['#94a3b8','#64748b','#38bdf8','#0ea5e9','#10b981','#059669','#047857'],
-          borderRadius: 8
-        }]
-      },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
-    }));
-  }
-
-  // 3. Activity Breakdown
-  const actMap = {};
-  fLogs.forEach(l => {
-    parseActivities(l.activity).forEach(a => {
-      if (a === 'Hr Sleep') return;
-      const lbl = getActivityMeta(a).label;
-      actMap[lbl] = (actMap[lbl] || 0) + 1;
-    });
-  });
-  const c3 = document.getElementById('chart-activity');
-  if (c3) {
-    STATE.charts.push(new Chart(c3, {
-      type: 'doughnut',
-      data: {
-        labels: Object.keys(actMap),
-        datasets: [{ data: Object.values(actMap), backgroundColor: ['#10b981','#14b8a6','#8b5cf6','#f43f5e','#f59e0b','#6366f1'] }]
-      },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' } } }
-    }));
-  }
-
-  // 4. Weight KPI & Resting HR
-  const kSorted = [...fKpis].filter(k => Number(k.weight_kg) > 0).sort((a, b) => String(a.date).localeCompare(String(b.date)));
-  const rhrLogs = sorted.filter(l => Number(l.resting_hr) > 0);
-  const c4 = document.getElementById('chart-weight-rhr');
-  if (c4) {
-    const useWeight = kSorted.length > 0;
-    STATE.charts.push(new Chart(c4, {
-      type: 'line',
-      data: {
-        labels: useWeight ? kSorted.map(k => String(k.date).slice(5)) : rhrLogs.map(l => String(l.date).slice(5)),
-        datasets: useWeight
-          ? [{ label: 'น้ำหนัก (Kg)', data: kSorted.map(k => Number(k.weight_kg)), borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.15)', fill: true, tension: 0.3 }]
-          : [{ label: 'Resting HR (Bpm)', data: rhrLogs.map(l => Number(l.resting_hr)), borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,0.15)', fill: true, tension: 0.3 }]
-      },
-      options: { responsive: true, maintainAspectRatio: false }
-    }));
-  }
-}
-
-/* ============================================================================
- * TAB 3: KPI & WEIGHT TRACKING
- * ========================================================================== */
-function renderKpiTab(client, kpis, isClientView) {
-  const sorted = [...kpis].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-  const weights = sorted.filter(k => Number(k.weight_kg) > 0);
-  const latest = weights[0];
-  const oldest = weights[weights.length - 1];
-  const delta = (latest && oldest && weights.length > 1) ? (Number(latest.weight_kg) - Number(oldest.weight_kg)).toFixed(2) : null;
-
-  return `
-    <div class="space-y-4 animate-fade-up">
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-        <div class="flex items-center gap-4">
-          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl">⚖️</div>
-          <div>
-            <div class="text-xs text-slate-500">น้ำหนักล่าสุด</div>
-            <div class="flex items-baseline gap-2">
-              <span class="text-2xl font-extrabold text-slate-900 num">${latest ? latest.weight_kg + ' kg' : '-'}</span>
-              ${delta !== null ? `<span class="text-xs font-bold num ${Number(delta) <= 0 ? 'text-emerald-600' : 'text-rose-600'}">(${Number(delta) > 0 ? '+' : ''}${delta} kg)</span>` : ''}
-            </div>
-          </div>
-        </div>
-        <button onclick="openKpiModal('${esc(client.client_id)}', null, ${isClientView})" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">+ บันทึกน้ำหนัก / เป้าหมาย</button>
-      </div>
-
-      ${sorted.length > 0 ? `
-        <div class="space-y-2.5">
-          ${sorted.map(k => `
-            <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-xs font-bold num text-slate-900">📅 ${formatThaiDate(k.date)}</span>
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-100 text-amber-800">${esc(k.priority || 'KPI')}</span>
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${k.status==='Completed'?'bg-emerald-100 text-emerald-800':'bg-sky-100 text-sky-800'}">${esc(k.status || 'In progress')}</span>
-                </div>
-                <div class="text-sm font-bold text-slate-800 mt-1">${esc(k.milestone || k.task)}</div>
-                ${k.notes ? `<p class="text-xs text-slate-500 mt-1">${esc(k.notes)}</p>` : ''}
-              </div>
-              <div class="flex items-center gap-3 shrink-0">
-                ${k.weight_kg ? `<div class="text-right"><div class="text-[10px] text-slate-400">น้ำหนัก</div><div class="text-lg font-extrabold num text-slate-900">${k.weight_kg} kg</div></div>` : ''}
-                ${k.body_fat_pct ? `<div class="text-right"><div class="text-[10px] text-slate-400">ไขมัน</div><div class="text-sm font-bold num text-amber-600">${k.body_fat_pct}%</div></div>` : ''}
-                ${!isClientView ? `
-                  <button onclick="openKpiModal('${esc(client.client_id)}', '${esc(k.kpi_id)}', false)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-xs">✏️</button>
-                  <button onclick="handleDeleteKpi('${esc(k.kpi_id)}')" class="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-rose-100 text-xs">🗑️</button>
-                ` : ''}
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      ` : `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-400 text-sm">ยังไม่มีบันทึก KPI / น้ำหนัก</div>`}
-    </div>
-  `;
-}
-
-/* ============================================================================
- * TAB 4: PACKAGES MANAGEMENT (Coach Only)
- * ========================================================================== */
-function renderPackagesTab(client, packages) {
-  return `
-    <div class="space-y-4 animate-fade-up">
-      <div class="flex justify-between items-center">
-        <h3 class="text-sm font-bold text-slate-800">ประวัติแพ็กเกจทั้งหมดของ ${esc(client.name)}</h3>
-        <button onclick="openPackageModal('${esc(client.client_id)}', null)" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">+ เพิ่มแพ็กเกจใหม่</button>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        ${packages.map(p => {
-          const pct = p.total_hours > 0 ? Math.min(100, Math.round((p.used_hours / p.total_hours) * 100)) : 0;
-          return `
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-              <div class="flex justify-between items-start">
-                <div>
-                  <div class="text-sm font-bold text-slate-900">${esc(p.package_name)}</div>
-                  <div class="text-[11px] text-slate-400 mt-0.5">เริ่ม: ${formatThaiDate(p.start_date)} ${p.expire_date ? `• หมดอายุ: ${formatThaiDate(p.expire_date)}` : ''}</div>
-                </div>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${p.status === 'Active' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${esc(p.status)}</span>
-              </div>
-              <div class="mt-3 flex items-baseline justify-between num">
-                <span class="text-xs text-slate-500">ใช้ไป <strong>${p.used_hours}</strong> / ${p.total_hours} ชม.</span>
-                <span class="text-sm font-extrabold text-emerald-700">เหลือ ${p.remaining_hours} ชม.</span>
-              </div>
-              <div class="w-full h-2 rounded-full bg-slate-100 mt-1.5 overflow-hidden">
-                <div class="h-full rounded-full bg-emerald-500" style="width:${pct}%"></div>
-              </div>
-              ${p.notes ? `<p class="text-xs text-slate-500 mt-2">${esc(p.notes)}</p>` : ''}
-              <button onclick="openPackageModal('${esc(client.client_id)}', '${esc(p.package_id)}')" class="mt-3 text-xs font-semibold text-slate-600 hover:text-slate-900">✏️ แก้ไขแพ็กเกจ</button>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    </div>
-  `;
-}
-
-/* ============================================================================
- * MODALS: 1) LOG / EDIT SESSION (Training / Running / Weight / Massage / Sleep)
- * ========================================================================== */
-function closeModal() {
-  document.getElementById('modal-root').innerHTML = '';
-}
-
-function openLogModal(clientId, logId, isClientView) {
-  const { client, packages, logs } = isClientView && STATE.mode === 'client'
-    ? { client: STATE.portalClient, packages: STATE.portalPackages, logs: STATE.portalLogs }
-    : { client: STATE.clients.find(c => c.client_id === clientId), packages: STATE.packages.filter(p => p.client_id === clientId), logs: STATE.logs.filter(l => l.client_id === clientId) };
-
-  const canManagePt = !isClientView || canClientCoEdit(client);
-  const existing = logId ? logs.find(l => l.log_id === logId) : null;
-  const activePkg = packages.filter(p => p.status === 'Active').slice(-1)[0] || packages.slice(-1)[0] || null;
-
-  const init = existing ? { ...existing } : {
-    log_id: '',
-    client_id: clientId,
-    package_id: (canManagePt && activePkg) ? activePkg.package_id : '',
-    date: todayISO(),
-    type: (!isClientView ? 'Personal Trainer' : (canManagePt ? 'Personal Trainer' : 'Home Work')),
-    activity: 'Running Outdoor',
-    mode: 'Run',
-    intensity: 'ปานกลาง',
-    pt_hours: canManagePt ? 1 : 0,
-    pt_package_label: '',
-    detail: '',
-    distance_km: '',
-    warmup_time: '',
-    workout_time: '',
-    total_time: '',
-    cadence_spm: '',
-    pace_avg: '',
-    hr_avg: '',
-    sleep_hours: '',
-    resting_hr: '',
-    body_focus: '',
-    coach_note: '',
-    photo_urls: ''
-  };
-
-  const initActs = parseActivities(init.activity);
-  window._logForm = {
-    ...init,
-    activities: initActs.length ? initActs : ['Running Outdoor'],
-    isClientView,
-    canManagePt,
-    packages,
-    keptPhotos: parsePhotoUrls(init.photo_urls),
-    newPhotos: []
-  };
-
-  document.getElementById('modal-root').innerHTML = `
-    <div class="fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto" onclick="if(event.target===this)closeModal()">
-      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-xl max-h-[92vh] overflow-y-auto shadow-2xl animate-fade-up">
-        <div class="sticky top-0 z-10 bg-white border-b border-slate-100 px-5 py-4 flex items-center justify-between">
-          <div>
-            <h3 class="text-base font-extrabold text-slate-900">${existing ? '✏️ แก้ไขบันทึกกิจกรรม' : (canManagePt ? '+ บันทึกเทรน / หักชั่วโมง / การบ้าน' : '+ ส่งการบ้าน / บันทึกการนอน')}</h3>
-            <p class="text-[11px] text-slate-500">เลือกประเภทกิจกรรมด้านล่าง ฟอร์มจะปรับช่องกรอกให้เหมาะสมอัตโนมัติ</p>
-          </div>
-          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
-        </div>
-
-        <form id="log-form" onsubmit="submitLogForm(event)" class="p-5 space-y-4">
-          <!-- Date + Session Type -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">วันที่</label>
-              <input name="date" type="date" required value="${esc(init.date)}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm num" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">ประเภทการบันทึก</label>
-              <select name="type" onchange="onLogTypeChange(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold bg-slate-50">
-                ${canManagePt ? `<option value="Personal Trainer" ${init.type==='Personal Trainer'?'selected':''}>👨‍🏫 Personal Trainer (หักชั่วโมง)</option>` : ''}
-                <option value="Home Work" ${init.type==='Home Work'?'selected':''}>🏠 Home Work (การบ้าน)</option>
-                <option value="Hr Sleep" ${init.type==='Hr Sleep'?'selected':''}>😴 Hr Sleep (การนอน / RHR)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Multi-Select Activity Picker (Can combine e.g. Running + Weight, Running + Massage!) -->
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label class="block text-xs font-semibold text-slate-600">วันนี้ทำกิจกรรมอะไรบ้าง?</label>
-              <span class="text-[11px] font-medium text-emerald-700">✨ กดเลือกหลายอย่างรวมกันได้ (เช่น วิ่ง + เวท)</span>
-            </div>
-            <div id="activity-pills" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              ${ACTIVITIES.map(a => `
-                <button type="button" data-act="${a.id}" onclick="toggleLogActivity('${a.id}')"
-                  class="act-btn px-3 py-2.5 rounded-xl border text-xs font-semibold text-left flex items-center gap-2 transition ${window._logForm.activities.includes(a.id) ? 'pill-active shadow-sm' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">
-                  <span class="text-base">${a.icon}</span><span>${a.label}</span>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- PT Package Hour Deduction (Coach & Co-Edit Clients when type = Personal Trainer) -->
-          <div id="pt-hours-section" class="${(canManagePt && init.type === 'Personal Trainer') ? '' : 'hidden'} p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <label class="text-xs font-bold text-emerald-900">⏱️ หักชั่วโมงแพ็กเกจ (PT Hours)</label>
-              <span class="text-[11px] text-emerald-700">รองรับ 1 ชม. / 2 ชม. เช่น 34-35/100</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <select name="package_id" class="px-3 py-2 rounded-xl border border-emerald-200 bg-white text-xs font-semibold">
-                <option value="">-- ไม่ผูกแพ็กเกจ --</option>
-                ${packages.map(p => `<option value="${esc(p.package_id)}" ${init.package_id===p.package_id?'selected':''}>${esc(p.package_name)} (เหลือ ${p.remaining_hours} ชม.)</option>`).join('')}
-              </select>
-              <div class="flex items-center gap-1.5">
-                ${[0.5, 1, 1.5, 2].map(h => `
-                  <button type="button" onclick="setPtHours(${h})" class="pt-hr-btn flex-1 py-2 rounded-xl border text-xs font-bold num ${Number(init.pt_hours)===h?'bg-emerald-600 text-white border-emerald-600':'bg-white text-emerald-800 border-emerald-200'}">${h}</button>
-                `).join('')}
-                <input name="pt_hours" type="number" step="0.5" min="0" value="${init.pt_hours}" class="w-16 px-2 py-2 rounded-xl border border-emerald-200 bg-white text-xs font-bold text-center num" />
-              </div>
-            </div>
-            <input name="pt_package_label" type="text" value="${esc(init.pt_package_label)}" placeholder="ป้ายเลขแพ็กเกจ (เว้นว่างให้ระบบรันให้อัตโนมัติ เช่น 36/100)"
-              class="w-full px-3 py-1.5 rounded-xl border border-emerald-200/80 bg-white text-xs" />
-          </div>
-
-          <!-- Running Specific Fields -->
-          <div id="running-fields" class="space-y-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-700">🏃 ข้อมูลการวิ่ง / คาร์ดิโอ</span>
-              <select name="mode" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-xs font-medium">
-                <option value="">รูปแบบ (เลือก)</option>
-                ${['Run','Run+Walk','Walk'].map(m => `<option value="${m}" ${init.mode===m?'selected':''}>${m}</option>`).join('')}
-              </select>
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-              <div>
-                <label class="block text-[11px] text-slate-500 mb-0.5">Distance (Km)</label>
-                <input name="distance_km" type="number" step="0.01" value="${esc(init.distance_km)}" placeholder="เช่น 5.01" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs num" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-500 mb-0.5">Warm Up (เช่น 00:10:00)</label>
-                <input name="warmup_time" type="text" value="${esc(init.warmup_time)}" placeholder="00:10:00" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs num" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-500 mb-0.5">Work Out (เช่น 00:45:00)</label>
-                <input name="workout_time" type="text" value="${esc(init.workout_time)}" placeholder="00:45:00" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs num" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-500 mb-0.5">Pace Avg (เช่น 8.56)</label>
-                <input name="pace_avg" type="number" step="0.01" value="${esc(init.pace_avg)}" placeholder="8.56" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs num" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-500 mb-0.5">HR Avg (Bpm)</label>
-                <input name="hr_avg" type="number" value="${esc(init.hr_avg)}" placeholder="155" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs num" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-500 mb-0.5">Cadence (Spm)</label>
-                <input name="cadence_spm" type="number" value="${esc(init.cadence_spm)}" placeholder="160" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs num" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Weight / Massage Specific Fields -->
-          <div id="body-fields" class="hidden space-y-2.5 p-3.5 rounded-2xl bg-violet-50/60 border border-violet-200">
-            <div class="text-xs font-bold text-violet-900" id="body-fields-title">🏋️ โฟกัสกล้ามเนื้อ / บริเวณที่นวด</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[11px] text-slate-600 mb-0.5">บริเวณ / โฟกัส (Body Focus)</label>
-                <input name="body_focus" type="text" value="${esc(init.body_focus)}" placeholder="เช่น Lower Body / ขา+ไหล่ / ทั่วตัว" class="w-full px-3 py-2 rounded-xl border border-violet-200 bg-white text-xs" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-600 mb-0.5">ระยะเวลา (เช่น 01:00:00)</label>
-                <input name="body_duration" type="text" value="${esc(init.workout_time)}" placeholder="01:00:00" class="w-full px-3 py-2 rounded-xl border border-violet-200 bg-white text-xs num" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Sleep Specific Fields -->
-          <div id="sleep-fields" class="hidden space-y-2.5 p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200">
-            <div class="text-xs font-bold text-indigo-900">😴 ข้อมูลการนอน & Resting HR</div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[11px] text-slate-600 mb-0.5">ชั่วโมงนอนเฉลี่ย (ชม.)</label>
-                <input name="sleep_hours" type="number" step="0.1" value="${esc(init.sleep_hours)}" placeholder="เช่น 6.5" class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs num" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-600 mb-0.5">Resting HR (Bpm)</label>
-                <input name="resting_hr" type="number" value="${esc(init.resting_hr)}" placeholder="เช่น 64" class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs num" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Intensity -->
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">ความหนัก (Intensity)</label>
-            <div class="grid grid-cols-3 gap-2">
-              ${['เบา','ปานกลาง','หนัก'].map(iv => `
-                <button type="button" data-int="${iv}" onclick="selectLogIntensity('${iv}')"
-                  class="int-btn py-2 rounded-xl border text-xs font-semibold ${init.intensity===iv ? 'pill-active' : 'bg-white border-slate-200 text-slate-600'}">${iv}</button>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- Detail -->
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">รายละเอียดกิจกรรม (Detail)</label>
-            <textarea name="detail" rows="3" placeholder="เช่น วิ่ง 7 KM คุมโซน / Squat 4x10 / Sport Massage คลายน่อง+หลัง..."
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">${esc(init.detail)}</textarea>
-          </div>
-
-          <!-- Attach Photos (Running Screenshots / Garmin / Strava / Workout) -->
-          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <label class="text-xs font-bold text-slate-700">📷 แนบรูปภาพประกอบ (เช่น แคปหน้าจอวิ่ง Garmin / Strava)</label>
-              <span class="text-[11px] text-slate-400">สูงสุด 3 รูป</span>
-            </div>
-            <div id="log-photo-previews" class="flex flex-wrap gap-2"></div>
-            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-semibold text-slate-700 cursor-pointer transition">
-              <span>➕ เลือกรูปภาพจากเครื่อง / มือถือ</span>
-              <input type="file" accept="image/*" multiple onchange="handleLogPhotoSelect(event)" class="hidden" />
-            </label>
-          </div>
-
-          <!-- Coach Note (Coach Only) -->
-          ${!isClientView ? `
-            <div>
-              <label class="block text-xs font-semibold text-emerald-700 mb-1">💬 โน้ต / ฟีดแบ็กจากโค้ช (ลูกค้าจะเห็นในกล่องพิเศษ)</label>
-              <textarea name="coach_note" rows="3" placeholder="วิเคราะห์ผลซ้อม ให้กำลังใจ หรือแนะนำแผนรอบถัดไป..."
-                class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">${esc(init.coach_note)}</textarea>
-            </div>
-          ` : ''}
-
-          <div class="flex gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">ยกเลิก</button>
-            <button type="submit" class="flex-[2] py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-lg">💾 บันทึกข้อมูล</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  `;
-  updateLogFormSections();
-  renderLogPhotoPreviews();
-}
-
-function renderLogPhotoPreviews() {
-  const wrap = document.getElementById('log-photo-previews');
-  if (!wrap || !window._logForm) return;
-  const kept = window._logForm.keptPhotos || [];
-  const added = window._logForm.newPhotos || [];
-  const items = [
-    ...kept.map((u, i) => ({ url: u, kind: 'kept', idx: i })),
-    ...added.map((u, i) => ({ url: u, kind: 'new', idx: i }))
-  ];
-  if (!items.length) { wrap.innerHTML = ''; return; }
-  wrap.innerHTML = items.map(it => `
-    <div class="relative w-20 h-20 rounded-xl overflow-hidden border border-slate-200 bg-white">
-      <img src="${esc(it.url)}" class="w-full h-full object-cover" />
-      <button type="button" onclick="removeLogPhoto('${it.kind}', ${it.idx})"
-        class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/70 text-white text-[10px] font-bold flex items-center justify-center">✕</button>
-    </div>
-  `).join('');
-}
-
-async function handleLogPhotoSelect(e) {
-  const files = [...(e.target.files || [])];
-  if (!files.length) return;
-  const totalNow = (window._logForm.keptPhotos?.length || 0) + (window._logForm.newPhotos?.length || 0);
-  const remain = 3 - totalNow;
-  if (remain <= 0) { showToast('แนบได้สูงสุด 3 รูปต่อรายการครับ'); e.target.value = ''; return; }
-  setLoading(true, 'กำลังย่อขนาดรูปภาพให้โหลดไว...');
-  try {
-    for (const file of files.slice(0, remain)) {
-      const dataUrl = await compressImageFile(file, 1200, 0.8);
-      window._logForm.newPhotos.push(dataUrl);
-    }
-    renderLogPhotoPreviews();
-  } catch (err) {
-    showToast(err.message);
-  }
-  setLoading(false);
-  e.target.value = '';
-}
-
-function removeLogPhoto(kind, idx) {
-  if (kind === 'kept') window._logForm.keptPhotos.splice(idx, 1);
-  else window._logForm.newPhotos.splice(idx, 1);
-  renderLogPhotoPreviews();
-}
-
-function toggleLogActivity(actId) {
-  let list = [...(window._logForm.activities || [])];
-  if (actId === 'Hr Sleep') {
-    list = ['Hr Sleep'];
-    const typeSel = document.querySelector('#log-form select[name="type"]');
-    if (typeSel) { typeSel.value = 'Hr Sleep'; onLogTypeChange('Hr Sleep'); }
-  } else {
-    list = list.filter(a => a !== 'Hr Sleep');
-    if (list.includes(actId)) {
-      if (list.length > 1) list = list.filter(a => a !== actId);
-    } else {
-      list.push(actId);
-    }
-  }
-  window._logForm.activities = list;
-  window._logForm.activity = list.join(', ');
-  refreshActivityPillStyles();
-  updateLogFormSections();
-}
-
-function refreshActivityPillStyles() {
-  const list = window._logForm.activities || [];
-  document.querySelectorAll('.act-btn').forEach(btn => {
-    const active = list.includes(btn.dataset.act);
-    btn.className = `act-btn px-3 py-2.5 rounded-xl border text-xs font-semibold text-left flex items-center gap-2 transition ${active ? 'pill-active shadow-sm' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}`;
-  });
-}
-
-function onLogTypeChange(typeVal) {
-  window._logForm.type = typeVal;
-  const ptSec = document.getElementById('pt-hours-section');
-  if (ptSec) ptSec.classList.toggle('hidden', !window._logForm.canManagePt || typeVal !== 'Personal Trainer');
-  if (typeVal === 'Hr Sleep' && !(window._logForm.activities || []).includes('Hr Sleep')) {
-    window._logForm.activities = ['Hr Sleep'];
-    window._logForm.activity = 'Hr Sleep';
-    refreshActivityPillStyles();
-    updateLogFormSections();
-  }
-  if (typeVal === 'Personal Trainer' && window._logForm.canManagePt) {
-    const hrIn = document.querySelector('#log-form input[name="pt_hours"]');
-    if (hrIn && Number(hrIn.value) === 0) setPtHours(1);
-  }
-}
-
-function setPtHours(h) {
-  const hrIn = document.querySelector('#log-form input[name="pt_hours"]');
-  if (hrIn) hrIn.value = h;
-  document.querySelectorAll('.pt-hr-btn').forEach(btn => {
-    const active = Number(btn.textContent) === h;
-    btn.className = `pt-hr-btn flex-1 py-2 rounded-xl border text-xs font-bold num ${active ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-emerald-800 border-emerald-200'}`;
-  });
-}
-
-function selectLogIntensity(iv) {
-  window._logForm.intensity = iv;
-  document.querySelectorAll('.int-btn').forEach(btn => {
-    const active = btn.dataset.int === iv;
-    btn.className = `int-btn py-2 rounded-xl border text-xs font-semibold ${active ? 'pill-active' : 'bg-white border-slate-200 text-slate-600'}`;
-  });
-}
-
-function updateLogFormSections() {
-  const acts = window._logForm.activities || parseActivities(window._logForm.activity);
-  const isRun = acts.some(a => ['Running Outdoor', 'Running Indoor', 'Cardio/Other'].includes(a));
-  const isBody = acts.some(a => ['Weight', 'Massage'].includes(a));
-  const isSleep = acts.includes('Hr Sleep');
-  document.getElementById('running-fields')?.classList.toggle('hidden', !isRun);
-  document.getElementById('body-fields')?.classList.toggle('hidden', !isBody);
-  document.getElementById('sleep-fields')?.classList.toggle('hidden', !isSleep);
-  const titleEl = document.getElementById('body-fields-title');
-  if (titleEl) {
-    if (acts.includes('Weight') && acts.includes('Massage')) titleEl.textContent = '🏋️💆 รายละเอียดเวทเทรนนิ่ง & นวดกีฬา';
-    else if (acts.includes('Massage')) titleEl.textContent = '💆 รายละเอียดการนวดกีฬา / ฟื้นฟู';
-    else titleEl.textContent = '🏋️ รายละเอียดเวทเทรนนิ่ง';
-  }
-}
-
-async function submitLogForm(e) {
-  e.preventDefault();
-  const f = e.target;
-  const acts = window._logForm.activities || parseActivities(window._logForm.activity);
-  const hasRun = acts.some(a => ['Running Outdoor', 'Running Indoor', 'Cardio/Other'].includes(a));
-  const hasBody = acts.some(a => ['Weight', 'Massage'].includes(a));
-  const runDur = f.workout_time ? f.workout_time.value.trim() : '';
-  const bodyDur = f.body_duration ? f.body_duration.value.trim() : '';
-  const chosenWorkoutTime = (hasRun && runDur) ? runDur : (hasBody ? bodyDur : runDur);
-  const payload = {
-    log_id: window._logForm.log_id || '',
-    client_id: window._logForm.client_id,
-    date: f.date.value,
-    type: f.type.value,
-    activity: acts.join(', ') || 'Running Outdoor',
-    mode: f.mode ? f.mode.value : '',
-    intensity: window._logForm.intensity || '',
-    package_id: f.package_id ? f.package_id.value : '',
-    pt_hours: f.pt_hours ? f.pt_hours.value : 0,
-    pt_package_label: f.pt_package_label ? f.pt_package_label.value : '',
-    detail: f.detail.value.trim(),
-    distance_km: f.distance_km ? f.distance_km.value : '',
-    warmup_time: f.warmup_time ? f.warmup_time.value.trim() : '',
-    workout_time: chosenWorkoutTime,
-    cadence_spm: f.cadence_spm ? f.cadence_spm.value : '',
-    pace_avg: f.pace_avg ? f.pace_avg.value : '',
-    hr_avg: f.hr_avg ? f.hr_avg.value : '',
-    sleep_hours: f.sleep_hours ? f.sleep_hours.value : '',
-    resting_hr: f.resting_hr ? f.resting_hr.value : '',
-    body_focus: f.body_focus ? f.body_focus.value.trim() : '',
-    coach_note: f.coach_note ? f.coach_note.value.trim() : '',
-    photo_urls: window._logForm.keptPhotos || [],
-    new_photos: window._logForm.newPhotos || []
-  };
-
-  setLoading(true, payload.new_photos.length ? 'กำลังอัปโหลดรูปภาพและบันทึกข้อมูล...' : 'กำลังบันทึกข้อมูล...');
-  try {
-    if (window._logForm.isClientView && STATE.mode === 'client') {
-      await API.clientSaveLog(STATE.clientToken, payload);
-    } else if (window._logForm.isClientView && STATE.previewingClient) {
-      // Coach testing client preview
-      if (!window._logForm.canManagePt) {
-        payload.type = payload.type === 'Hr Sleep' ? 'Hr Sleep' : 'Home Work';
-        payload.pt_hours = 0;
-      }
-      payload.created_by = 'Client';
-      await API.coachSaveLog(STATE.coachPin, payload);
-    } else {
-      await API.coachSaveLog(STATE.coachPin, payload);
-    }
-    closeModal();
-    await refreshCurrentData();
-    showToast('บันทึกกิจกรรมเรียบร้อยแล้ว! ✅');
-  } catch (err) {
-    setLoading(false);
-    showToast('บันทึกไม่สำเร็จ: ' + err.message);
-  }
-}
-
-async function handleDeleteLog(logId) {
-  if (!confirm('ยืนยันลบรายการนี้ใช่ไหมครับ?')) return;
-  setLoading(true, 'กำลังลบรายการ...');
-  try {
-    await API.coachDeleteLog(STATE.coachPin, logId);
-    await refreshCurrentData();
-    showToast('ลบรายการเรียบร้อย');
-  } catch (err) {
-    setLoading(false);
-    showToast(err.message);
-  }
-}
-
-/* ============================================================================
- * MODAL 2: ADD / EDIT CLIENT
- * ========================================================================== */
-function openClientModal(clientId) {
-  const existing = clientId ? STATE.clients.find(c => c.client_id === clientId) : null;
-  const selectedTypes = existing ? String(existing.client_types || '').split(',').map(s => s.trim()) : ['วิ่ง/มาราธอน'];
-
-  document.getElementById('modal-root').innerHTML = `
-    <div class="fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto" onclick="if(event.target===this)closeModal()">
-      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl animate-fade-up">
-        <div class="sticky top-0 bg-white border-b border-slate-100 px-5 py-4 flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-slate-900">${existing ? '✏️ แก้ไขข้อมูลลูกค้า' : '👤 เพิ่มลูกค้าใหม่'}</h3>
-          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
-        </div>
-        <form onsubmit="submitClientForm(event, '${esc(clientId || '')}')" class="p-5 space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อลูกค้า *</label>
-              <input name="name" required value="${esc(existing?.name || '')}" placeholder="เช่น คุณฟ้า" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อเล่น</label>
-              <input name="nickname" value="${esc(existing?.nickname || '')}" placeholder="เช่น Fah" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">กลุ่มประเภทลูกค้า (เลือกได้มากกว่า 1 กลุ่ม)</label>
-            <div class="grid grid-cols-2 gap-2">
-              ${CLIENT_GROUPS.map(g => `
-                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer text-xs font-medium">
-                  <input type="checkbox" name="groups" value="${g.id}" ${selectedTypes.includes(g.id)?'checked':''} class="rounded text-emerald-600" />
-                  <span>${g.icon} ${g.label}</span>
-                </label>
-              `).join('')}
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">เป้าหมายหลัก (Goal)</label>
-            <input name="goal" value="${esc(existing?.goal || '')}" placeholder="เช่น ลดน้ำหนัก 2 กก. / วิ่ง 10K ต่ำกว่า 1 ชม." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">เบอร์โทร / LINE ID</label>
-              <input name="phone_line" value="${esc(existing?.phone_line || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">สถานะ</label>
-              <select name="status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
-                ${['Active','Paused','Completed'].map(s => `<option value="${s}" ${(existing?.status||'Active')===s?'selected':''}>${s}</option>`).join('')}
-              </select>
-            </div>
-          </div>
-
-          ${!existing ? `
-            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
-              <div class="text-xs font-bold text-emerald-900">📦 แพ็กเกจเริ่มต้น (ถ้ามี)</div>
-              <div class="grid grid-cols-2 gap-2">
-                <input name="initial_package_name" placeholder="ชื่อแพ็กเกจ เช่น PT 20 ชม." class="px-3 py-2 rounded-xl border border-emerald-200 bg-white text-xs" />
-                <input name="initial_hours" type="number" step="0.5" min="0" placeholder="จำนวนชั่วโมง เช่น 20" class="px-3 py-2 rounded-xl border border-emerald-200 bg-white text-xs num" />
-              </div>
-            </div>
-          ` : `
-            <label class="flex items-center gap-2 text-xs text-rose-600 font-medium">
-              <input type="checkbox" name="regenerate_token" /> สร้างลิงก์ส่วนตัวใหม่ (ลิงก์เดิมจะใช้งานไม่ได้ทันที)
-            </label>
-          `}
-
-          <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200">
-            <label class="flex items-start gap-2.5 cursor-pointer">
-              <input type="checkbox" name="allow_pt_edit" ${canClientCoEdit(existing) ? 'checked' : ''} class="mt-0.5 rounded text-indigo-600" />
-              <div>
-                <div class="text-xs font-bold text-indigo-950">⚡ อนุญาตให้ลูกค้าคนนี้บันทึก/หักชั่วโมง PT เองได้ (Co-Edit)</div>
-                <div class="text-[11px] text-indigo-700 mt-0.5">ลูกค้าจะสามารถเพิ่ม/แก้รายการ Personal Trainer และหักชั่วโมงแพ็กเกจของตัวเองได้ (แต่ช่องโน้ตโค้ชยังเป็นของโค้ชคนเดียว)</div>
-              </div>
-            </label>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">บันทึกส่วนตัวของโค้ช (ลูกค้าไม่เห็น)</label>
-            <textarea name="private_notes" rows="2" placeholder="อาการบาดเจ็บเดิม โรคประจำตัว หรือโน้ตส่วนตัว..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">${esc(existing?.private_notes || '')}</textarea>
-          </div>
-
-          <div class="flex gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">ยกเลิก</button>
-            <button type="submit" class="flex-[2] py-3 rounded-xl bg-slate-900 text-white text-sm font-bold">💾 บันทึกลูกค้า</button>
-          </div>
-
-          ${existing ? `
-            <div class="pt-3 mt-2 border-t border-slate-100">
-              <button type="button" onclick="handleDeleteClient('${esc(existing.client_id)}', '${esc(existing.name)}')"
-                class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold transition">
-                🗑️ ลบลูกค้าคนนี้ออกจากระบบถาวร (รวมแพ็กเกจ ประวัติ และรูปทั้งหมด)
-              </button>
-            </div>
-          ` : ''}
-        </form>
-      </div>
-    </div>
-  `;
-}
-
-async function submitClientForm(e, clientId) {
-  e.preventDefault();
-  const f = e.target;
-  const checked = [...f.querySelectorAll('input[name="groups"]:checked')].map(el => el.value);
-  const payload = {
-    client_id: clientId || '',
-    name: f.name.value.trim(),
-    nickname: f.nickname.value.trim(),
-    client_types: checked.length ? checked.join(', ') : 'วิ่ง/มาราธอน',
-    primary_type: checked[0] || 'วิ่ง/มาราธอน',
-    goal: f.goal.value.trim(),
-    phone_line: f.phone_line.value.trim(),
-    status: f.status.value,
-    private_notes: f.private_notes.value.trim(),
-    allow_pt_edit: f.allow_pt_edit ? f.allow_pt_edit.checked : false,
-    regenerate_token: f.regenerate_token ? f.regenerate_token.checked : false,
-    initial_package_name: f.initial_package_name ? f.initial_package_name.value.trim() : '',
-    initial_hours: f.initial_hours ? f.initial_hours.value : ''
-  };
-  setLoading(true, 'กำลังบันทึกข้อมูลลูกค้า...');
-  try {
-    await API.coachSaveClient(STATE.coachPin, payload);
-    closeModal();
-    await refreshCurrentData();
-    showToast('บันทึกข้อมูลลูกค้าเรียบร้อย! ✅');
-  } catch (err) {
-    setLoading(false);
-    showToast(err.message);
-  }
-}
-
-async function handleDeleteClient(clientId, clientName) {
-  if (!confirm(`ยืนยันลบลูกค้า "${clientName}" ถาวรใช่ไหมครับ?\n\n(แพ็กเกจ ประวัติซ้อม KPI และรูปภาพทั้งหมดของลูกค้าคนนี้จะถูกลบออกด้วย และไม่สามารถกู้คืนได้)`)) return;
-  setLoading(true, `กำลังลบข้อมูลคุณ ${clientName}...`);
-  try {
-    await API.coachDeleteClient(STATE.coachPin, clientId);
-    closeModal();
-    if (STATE.selectedClientId === clientId) {
-      STATE.selectedClientId = null;
-      STATE.previewingClient = false;
-    }
-    await refreshCurrentData();
-    showToast(`ลบลูกค้า "${clientName}" เรียบร้อยแล้ว 🗑️`);
-  } catch (err) {
-    setLoading(false);
-    showToast('ลบไม่สำเร็จ: ' + err.message);
-  }
-}
-
-/* ============================================================================
- * MODAL 3: PACKAGE & MODAL 4: KPI & MODAL 5: SETTINGS
- * ========================================================================== */
-function openPackageModal(clientId, pkgId) {
-  const existing = pkgId ? STATE.packages.find(p => p.package_id === pkgId) : null;
-  document.getElementById('modal-root').innerHTML = `
-    <div class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="if(event.target===this)closeModal()">
-      <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl animate-fade-up overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
-          <h3 class="text-base font-extrabold text-slate-900">${existing ? '✏️ แก้ไขแพ็กเกจ' : '📦 เพิ่มแพ็กเกจ PT ใหม่'}</h3>
-          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 font-bold">✕</button>
-        </div>
-        <form onsubmit="submitPackageForm(event, '${esc(clientId)}', '${esc(pkgId || '')}')" class="p-5 space-y-3.5">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อแพ็กเกจ</label>
-            <input name="package_name" required value="${esc(existing?.package_name || 'PT Package 20 ชม.')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">จำนวนชั่วโมงทั้งหมด</label>
-              <input name="total_hours" type="number" step="0.5" required value="${existing?.total_hours || 20}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm num" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">สถานะ</label>
-              <select name="status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
-                <option value="Active" ${(existing?.status||'Active')==='Active'?'selected':''}>Active (ใช้งานอยู่)</option>
-                <option value="Completed" ${existing?.status==='Completed'?'selected':''}>Completed (ครบแล้ว)</option>
-              </select>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">วันเริ่มแพ็กเกจ</label>
-              <input name="start_date" type="date" value="${esc(existing?.start_date || todayISO())}" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs num" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">วันหมดอายุ (ถ้ามี)</label>
-              <input name="expire_date" type="date" value="${esc(existing?.expire_date || '')}" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs num" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">หมายเหตุ</label>
-            <input name="notes" value="${esc(existing?.notes || '')}" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
-          </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 text-white text-sm font-bold">💾 บันทึกแพ็กเกจ</button>
-        </form>
-      </div>
-    </div>
-  `;
-}
-
-async function submitPackageForm(e, clientId, pkgId) {
-  e.preventDefault();
-  const f = e.target;
-  setLoading(true, 'กำลังบันทึกแพ็กเกจ...');
-  try {
-    await API.coachSavePackage(STATE.coachPin, {
-      package_id: pkgId || '', client_id: clientId,
-      package_name: f.package_name.value.trim(), total_hours: f.total_hours.value,
-      status: f.status.value, start_date: f.start_date.value, expire_date: f.expire_date.value, notes: f.notes.value.trim()
-    });
-    closeModal();
-    await refreshCurrentData();
-    showToast('บันทึกแพ็กเกจเรียบร้อย! ✅');
-  } catch (err) {
-    setLoading(false); showToast(err.message);
-  }
-}
-
-function openKpiModal(clientId, kpiId, isClientView) {
-  const list = isClientView && STATE.mode === 'client' ? STATE.portalKpis : STATE.kpis;
-  const existing = kpiId ? list.find(k => k.kpi_id === kpiId) : null;
-  document.getElementById('modal-root').innerHTML = `
-    <div class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="if(event.target===this)closeModal()">
-      <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl animate-fade-up overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
-          <h3 class="text-base font-extrabold text-slate-900">⚖️ ${existing ? 'แก้ไข' : 'บันทึก'}น้ำหนัก / เป้าหมาย KPI</h3>
-          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 font-bold">✕</button>
-        </div>
-        <form onsubmit="submitKpiForm(event, '${esc(clientId)}', '${esc(kpiId || '')}', ${isClientView})" class="p-5 space-y-3.5">
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">วันที่</label>
-              <input name="date" type="date" required value="${esc(existing?.date || todayISO())}" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs num" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">น้ำหนัก (Kg)</label>
-              <input name="weight_kg" type="number" step="0.05" value="${esc(existing?.weight_kg || '')}" placeholder="เช่น 53.50" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold num" />
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">% ไขมัน (ถ้ามี)</label>
-              <input name="body_fat_pct" type="number" step="0.1" value="${esc(existing?.body_fat_pct || '')}" placeholder="เช่น 24.5" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs num" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Priority</label>
-              <select name="priority" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white">
-                ${['P0-ลดน้ำหนัก','P1-ลดไขมัน','P2-สร้างกล้ามเนื้อ','P3-ฟื้นฟู/วิ่ง'].map(p => `<option value="${p}" ${(existing?.priority||'P0-ลดน้ำหนัก')===p?'selected':''}>${p}</option>`).join('')}
-              </select>
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">เป้าหมาย (Milestone)</label>
-            <input name="milestone" value="${esc(existing?.milestone || 'ติดตามน้ำหนัก / เป้าหมาย')}" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">โน้ตเพิ่มเติม</label>
-            <textarea name="notes" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">${esc(existing?.notes || '')}</textarea>
-          </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 text-white text-sm font-bold">💾 บันทึก</button>
-        </form>
-      </div>
-    </div>
-  `;
-}
-
-async function submitKpiForm(e, clientId, kpiId, isClientView) {
-  e.preventDefault();
-  const f = e.target;
-  const payload = {
-    kpi_id: kpiId || '', client_id: clientId, date: f.date.value,
-    weight_kg: f.weight_kg.value, body_fat_pct: f.body_fat_pct.value,
-    priority: f.priority.value, milestone: f.milestone.value.trim(),
-    status: 'In progress', task: 'ชั่งน้ำหนักบนตาชั่ง', notes: f.notes.value.trim()
-  };
-  setLoading(true, 'กำลังบันทึก KPI...');
-  try {
-    if (isClientView && STATE.mode === 'client') await API.clientSaveKpi(STATE.clientToken, payload);
-    else await API.coachSaveKpi(STATE.coachPin, payload);
-    closeModal();
-    await refreshCurrentData();
-    showToast('บันทึกน้ำหนัก / KPI เรียบร้อย! ✅');
-  } catch (err) {
-    setLoading(false); showToast(err.message);
-  }
-}
-
-async function handleDeleteKpi(kpiId) {
-  if (!confirm('ยืนยันลบรายการ KPI นี้?')) return;
-  setLoading(true, 'กำลังลบ...');
-  try {
-    await API.coachDeleteKpi(STATE.coachPin, kpiId);
-    await refreshCurrentData();
-    showToast('ลบรายการเรียบร้อย');
-  } catch (err) { setLoading(false); showToast(err.message); }
-}
-
-function openSettingsModal() {
-  document.getElementById('modal-root').innerHTML = `
-    <div class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="if(event.target===this)closeModal()">
-      <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl animate-fade-up overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
-          <h3 class="text-base font-extrabold text-slate-900">⚙️ ตั้งค่าระบบโค้ช</h3>
-          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 font-bold">✕</button>
-        </div>
-        <form onsubmit="submitSettingsForm(event)" class="p-5 space-y-3.5">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อโค้ช / ชื่อแบรนด์ (แสดงบนหัวเว็บลูกค้า)</label>
-            <input name="coach_name" value="${esc(STATE.settings.coach_name || 'CoachHub')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">คำโปรย / บริการ</label>
-            <input name="brand_tagline" value="${esc(STATE.settings.brand_tagline || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">แจ้งเตือนเมื่อชั่วโมงคงเหลือไม่เกิน (ชม.)</label>
-            <input name="low_hours_alert" type="number" value="${STATE.settings.low_hours_alert || 3}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm num" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">ลิงก์เว็บแอปหลัก (สำหรับสร้างลิงก์แชร์ลูกค้า)</label>
-            <input name="web_app_url" value="${esc(STATE.settings.web_app_url || '')}" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">เปลี่ยนรหัส PIN โค้ชใหม่ (เว้นว่างหากไม่เปลี่ยน)</label>
-            <input name="new_pin" type="password" inputmode="numeric" placeholder="อย่างน้อย 4 ตัวเลข" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm num" />
-          </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 text-white text-sm font-bold">💾 บันทึกการตั้งค่า</button>
-        </form>
-      </div>
-    </div>
-  `;
-}
-
-async function submitSettingsForm(e) {
-  e.preventDefault();
-  const f = e.target;
-  const newPin = f.new_pin.value.trim();
-  setLoading(true, 'กำลังบันทึกการตั้งค่า...');
-  try {
-    await API.coachUpdateSettings(STATE.coachPin, {
-      coach_name: f.coach_name.value.trim(),
-      brand_tagline: f.brand_tagline.value.trim(),
-      low_hours_alert: f.low_hours_alert.value,
-      web_app_url: f.web_app_url ? f.web_app_url.value.trim() : '',
-      new_pin: newPin
-    });
-    if (newPin && newPin.length >= 4) {
-      STATE.coachPin = newPin;
-      sessionStorage.setItem('coachhub_pin', newPin);
-      if (localStorage.getItem('coachhub_pin_saved')) localStorage.setItem('coachhub_pin_saved', newPin);
-    }
-    closeModal();
-    await refreshCurrentData();
-    showToast('บันทึกการตั้งค่าเรียบร้อย! ✅');
-  } catch (err) { setLoading(false); showToast(err.message); }
-}
-
-/* ============================================================================
- * PROGRESS PHOTO UPLOAD, LIGHTBOX & 1-CLICK LINE SHARE MODALS
- * ========================================================================== */
-function openPhotoUploadModal(clientId, isClientView) {
-  window._uploadPhotoData = '';
-  document.getElementById('modal-root').innerHTML = `
-    <div class="fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto" onclick="if(event.target===this)closeModal()">
-      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-md max-h-[92vh] overflow-y-auto shadow-2xl animate-fade-up">
-        <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
-          <h3 class="text-base font-extrabold text-slate-900">📸 เพิ่มรูปการเปลี่ยนแปลง</h3>
-          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 font-bold">✕</button>
-        </div>
-        <form onsubmit="submitPhotoUpload(event, '${esc(clientId)}', ${isClientView})" class="p-5 space-y-3.5">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">เลือกรูปภาพ *</label>
-            <div id="progress-photo-preview" class="mb-2 hidden"></div>
-            <label class="flex flex-col items-center justify-center w-full py-5 px-4 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100 cursor-pointer text-center transition">
-              <span class="text-2xl mb-1">📷</span>
-              <span class="text-xs font-bold text-slate-700">แตะเพื่อเลือกรูป หรือถ่ายรูป</span>
-              <span class="text-[11px] text-slate-400 mt-0.5">ย่อขนาดอัตโนมัติ เก็บลง Google Drive</span>
-              <input type="file" accept="image/*" required onchange="handleProgressPhotoPick(event)" class="hidden" />
-            </label>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">วันที่ถ่าย</label>
-              <input name="date" type="date" required value="${todayISO()}" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs num" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">น้ำหนักวันนั้น (Kg)</label>
-              <input name="weight_kg" type="number" step="0.05" placeholder="เช่น 53.5" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs num" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">หมวดหมู่</label>
-            <select name="category" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold bg-white">
-              ${PHOTO_CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.label}</option>`).join('')}
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">คำอธิบาย / ความรู้สึก</label>
-            <textarea name="caption" rows="2" placeholder="เช่น ครบ 1 เดือน เอวลดลง / ผล InBody รอบที่ 2..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
-          </div>
-
-          <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-lg">☁️ อัปโหลดและบันทึก</button>
-        </form>
-      </div>
-    </div>
-  `;
-}
-
-async function handleProgressPhotoPick(e) {
-  const file = e.target.files && e.target.files[0];
-  if (!file) return;
-  setLoading(true, 'กำลังย่อขนาดรูปภาพ...');
-  try {
-    const dataUrl = await compressImageFile(file, 1200, 0.82);
-    window._uploadPhotoData = dataUrl;
-    const prev = document.getElementById('progress-photo-preview');
-    if (prev) {
-      prev.classList.remove('hidden');
-      prev.innerHTML = `<img src="${dataUrl}" class="w-full max-h-60 object-contain rounded-2xl border border-slate-200 bg-slate-900" />`;
-    }
-  } catch (err) { showToast(err.message); }
-  setLoading(false);
-}
-
-async function submitPhotoUpload(e, clientId, isClientView) {
-  e.preventDefault();
-  if (!window._uploadPhotoData) return showToast('กรุณาเลือกรูปภาพก่อนบันทึกครับ');
-  const f = e.target;
-  const payload = {
-    client_id: clientId,
-    date: f.date.value,
-    category: f.category.value,
-    weight_kg: f.weight_kg.value,
-    caption: f.caption.value.trim(),
-    image_data: window._uploadPhotoData
-  };
-  setLoading(true, 'กำลังอัปโหลดรูปขึ้น Google Drive...');
-  try {
-    if (isClientView && STATE.mode === 'client') await API.clientAddPhoto(STATE.clientToken, payload);
-    else await API.coachAddPhoto(STATE.coachPin, payload);
-    closeModal();
-    STATE.activeTab = 'photos';
-    await refreshCurrentData();
-    showToast('อัปโหลดรูปการเปลี่ยนแปลงเรียบร้อย! 📸');
-  } catch (err) {
-    setLoading(false);
-    showToast('อัปโหลดไม่สำเร็จ: ' + err.message);
-  }
-}
-
-async function handleDeletePhoto(photoId, isClientView) {
-  if (!confirm('ยืนยันลบรูปภาพนี้ใช่ไหมครับ?')) return;
-  setLoading(true, 'กำลังลบรูปภาพ...');
-  try {
-    if (isClientView && STATE.mode === 'client') await API.clientDeletePhoto(STATE.clientToken, photoId);
-    else await API.coachDeletePhoto(STATE.coachPin, photoId);
-    await refreshCurrentData();
-    showToast('ลบรูปภาพเรียบร้อย');
-  } catch (err) { setLoading(false); showToast(err.message); }
-}
-
-function openLightbox(url, caption) {
-  document.getElementById('modal-root').innerHTML = `
-    <div class="fixed inset-0 z-[80] bg-black/90 flex flex-col items-center justify-center p-4 animate-fade-up" onclick="closeModal()">
-      <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold">✕</button>
-      <img src="${esc(url)}" onclick="event.stopPropagation()" class="max-w-full max-h-[82vh] rounded-2xl shadow-2xl object-contain" />
-      ${caption ? `<p class="mt-3 text-xs sm:text-sm text-slate-200 font-medium text-center">${esc(caption)}</p>` : ''}
-    </div>
-  `;
-}
-
-function openLogLineShare(logId, isClientView) {
-  const { client, packages, logs } = getActiveWorkspaceData(isClientView);
-  const l = logs.find(x => x.log_id === logId);
-  if (!l || !client) return;
-  const meta = getActivityMeta(l.activity);
-  const activePkg = packages.filter(p => p.status === 'Active').slice(-1)[0] || null;
-  const shareToken = client.share_token || STATE.clientToken || '';
-  const link = shareToken ? getShareUrl(shareToken) : '';
-
-  const lines = [];
-  if (isClientView) {
-    lines.push(`📩 ส่งการบ้าน / อัปเดตผลซ้อม (${client.name})`);
-  } else {
-    lines.push(`🏋️ สรุปการฝึกซ้อมคุณ ${client.name}`);
-  }
-  lines.push(`📅 วันที่: ${formatThaiDate(l.date)}`);
-  lines.push(`${formatActivitiesIcons(l.activity)} กิจกรรม: ${formatActivitiesText(l.activity)} (${l.type})${l.intensity ? ' • ' + l.intensity : ''}`);
-  if (l.pt_package_label) lines.push(`⏱️ PT Package: ${l.pt_package_label}${Number(l.pt_hours)>0 ? ` (-${l.pt_hours} ชม.)` : ''}`);
-  if (activePkg) lines.push(`📦 ชั่วโมงคงเหลือ: ${activePkg.remaining_hours} / ${activePkg.total_hours} ชม.`);
-
-  const stats = [];
-  if (l.distance_km) stats.push(`ระยะทาง ${l.distance_km} km`);
-  if (l.total_time) stats.push(`เวลา ${l.total_time}`);
-  if (l.pace_avg) stats.push(`Pace ${l.pace_avg}`);
-  if (l.hr_avg) stats.push(`HR ${l.hr_avg} bpm`);
-  if (l.cadence_spm) stats.push(`Cadence ${l.cadence_spm}`);
-  if (l.body_focus) stats.push(`โฟกัส ${l.body_focus}`);
-  if (l.sleep_hours) stats.push(`นอน ${l.sleep_hours} ชม.`);
-  if (l.resting_hr) stats.push(`RHR ${l.resting_hr} bpm`);
-  if (stats.length) lines.push(`📊 สถิติ: ${stats.join(' | ')}`);
-
-  if (l.detail) lines.push(`📝 รายละเอียด: ${l.detail}`);
-  if (l.coach_note) lines.push(`💬 โน้ตโค้ช: ${l.coach_note}`);
-  if (parsePhotoUrls(l.photo_urls).length) lines.push(`📷 แนบรูปภาพไว้แล้ว ${parsePhotoUrls(l.photo_urls).length} รูปในระบบ`);
-  if (link) lines.push(`🔗 ดูข้อมูล & กราฟทั้งหมด:\n${link}`);
-
-  openLineShareModal(lines.join('\n'), isClientView ? 'ส่งสรุปการบ้านเข้า LINE โค้ช' : 'ส่งสรุปผลซ้อมเข้า LINE ลูกค้า');
-}
-
-function openClientSummaryLineShare(clientId) {
-  const client = STATE.clients.find(c => c.client_id === clientId);
-  if (!client) return;
-  const activePkg = getClientActivePackage(clientId, STATE.packages);
-  const link = getShareUrl(client.share_token);
-  const lines = [
-    `สวัสดีคุณ ${client.name} 👋`,
-    `อัปเดตสมุดบันทึกการเทรนจาก ${STATE.settings.coach_name || 'CoachHub'} ครับ`
-  ];
-  if (activePkg) {
-    lines.push(`📦 ${activePkg.package_name}: ใช้ไป ${activePkg.used_hours}/${activePkg.total_hours} ชม. (คงเหลือ ${activePkg.remaining_hours} ชม.)`);
-  }
-  lines.push(`สามารถกดดูประวัติซ้อม กราฟ รูปการเปลี่ยนแปลง และส่งการบ้านได้ที่ลิงก์ส่วนตัวนี้เลยครับ 👇`);
-  lines.push(link);
-  openLineShareModal(lines.join('\n'), `ส่งลิงก์ส่วนตัวให้คุณ ${client.name} ทาง LINE`);
-}
-
-function openLineShareModal(defaultText, title) {
-  document.getElementById('modal-root').innerHTML = `
-    <div class="fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this)closeModal()">
-      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-md shadow-2xl animate-fade-up overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center bg-[#06C755]/10">
-          <h3 class="text-sm font-extrabold text-[#047835]">💬 ${esc(title)}</h3>
-          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white text-slate-600 font-bold">✕</button>
-        </div>
-        <div class="p-5 space-y-3.5">
-          <p class="text-[11px] text-slate-500">ตรวจสอบหรือพิมพ์ข้อความเพิ่มเติมก่อนกดส่งเข้าแชท LINE ได้เลยครับ:</p>
-          <textarea id="line-share-text" rows="9" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#06C755]">${esc(defaultText)}</textarea>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="copyText(document.getElementById('line-share-text').value, 'คัดลอกข้อความแล้ว! นำไปวางใน LINE ได้เลย')" class="py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
-              📋 คัดลอกข้อความ
-            </button>
-            <button type="button" onclick="launchLineShare()" class="py-3 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white text-xs font-bold shadow-md">
-              💬 เปิด LINE ส่งเลย
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function launchLineShare() {
-  const txt = document.getElementById('line-share-text')?.value || '';
-  const url = 'https://line.me/R/share?text=' + encodeURIComponent(txt);
-  window.open(url, '_blank');
-  closeModal();
-}
-
-function openInstallAppModal() {
-  if (window._deferredInstallPrompt) {
-    window._deferredInstallPrompt.prompt();
-    window._deferredInstallPrompt.userChoice.then(() => { window._deferredInstallPrompt = null; });
-    return;
-  }
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-  document.getElementById('modal-root').innerHTML = `
-    <div class="fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this)closeModal()">
-      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-sm shadow-2xl animate-fade-up overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
-          <h3 class="text-sm font-extrabold text-slate-900">📲 ติดตั้งเป็นแอพบนมือถือ</h3>
-          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 font-bold">✕</button>
-        </div>
-        <div class="p-5 space-y-3 text-xs text-slate-600 leading-relaxed">
-          ${isIOS ? `
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <div class="font-bold text-slate-900">🍎 สำหรับ iPhone / iPad (เปิดใน Safari)</div>
-              <p>1. แตะปุ่ม <strong>แชร์ (สี่เหลี่ยมมีลูกศรชี้ขึ้น ⬆️)</strong> ด้านล่างจอ</p>
-              <p>2. เลื่อนลงมาแตะ <strong>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</strong></p>
-              <p>3. กด <strong>"เพิ่ม"</strong> → จะได้ไอคอน <strong>Coach BAY</strong> บนหน้าจอเปิดเต็มจอทันทีครับ!</p>
-            </div>
-          ` : `
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <div class="font-bold text-slate-900">🤖 สำหรับ Android (เปิดใน Chrome)</div>
-              <p>1. แตะจุด 3 จุด <strong>⋮</strong> มุมขวาบน</p>
-              <p>2. เลือก <strong>"ติดตั้งแอป" (Install app)</strong> หรือ <strong>"เพิ่มลงในหน้าจอหลัก"</strong></p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <div class="font-bold text-slate-900">🍎 สำหรับ iPhone (เปิดใน Safari)</div>
-              <p>แตะปุ่ม <strong>แชร์ ⬆️</strong> ด้านล่าง → เลือก <strong>"เพิ่มไปยังหน้าจอโฮม"</strong></p>
-            </div>
-          `}
-          <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold">เข้าใจแล้ว</button>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-init();
-</script>
+  <script type="module" src="./js/app.js?v=3"></script>
 </body>
 </html>
