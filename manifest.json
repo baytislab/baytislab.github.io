@@ -1,16 +1,25 @@
 {
-  "name": "BAYTIS LAB — Train · Recover · Learn",
-  "short_name": "BAYTIS LAB",
-  "description": "Sport Science & Human Performance — Personal Training, Mobile Sports Massage, E-Books & Mini Guides",
-  "start_url": "./index.html",
+  "name": "CoachHub — BAYTIS LAB",
+  "short_name": "Coach BAY",
+  "description": "ระบบบันทึกการเทรน วิ่ง เวทเทรนนิ่ง นวดกีฬา และติดตามผลลูกค้า",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#0B1F3A",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "./assets/brand-avatar.jpg",
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
