@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>BAYTIS LAB — Owner Order Approval</title>
+  <title>BAYTIS LAB — Owner Order &amp; Member Admin</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,17 +27,39 @@
     @media (min-width: 680px) {
       .order-card { grid-template-columns: 170px 1fr; align-items: start; }
     }
+    .buyer-card {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px 18px; margin-bottom: 12px; box-shadow: var(--shadow-xs);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .code-chip {
+      display: inline-block; padding: 3px 10px; border-radius: 8px;
+      background: #EFF6FF; color: #0B4DA2; border: 1px solid #BFDBFE;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem; font-weight: 800; letter-spacing: 0.04em;
+    }
     .slip-thumb {
       width: 100%; max-height: 240px; object-fit: contain; border-radius: 12px;
       border: 1px solid var(--border); background: #F8FAFC; cursor: zoom-in;
     }
     .status-pill {
       display: inline-block; padding: 3px 10px; border-radius: 999px;
-      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em;
     }
     .status-pill.pending { background: #FEF3C7; color: #B45309; }
     .status-pill.approved { background: #DCFCE7; color: #15803D; }
     .status-pill.rejected { background: #FEE2E2; color: #DC2626; }
+    .status-pill.member { background: #EBF4FF; color: #0D7DF2; }
+    .pill-count {
+      display: inline-block; margin-left: 5px; padding: 1px 7px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800; background: rgba(15, 23, 42, 0.08);
+    }
+    .filter-pill.active .pill-count {
+      background: rgba(255, 255, 255, 0.24); color: #FFFFFF;
+    }
+    .search-bar-wrap {
+      margin-bottom: 14px;
+    }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -48,7 +70,7 @@
         <img src="./assets/brand-avatar.jpg" alt="BAYTIS LAB" />
         <span class="brand-mark-text">
           <span class="brand-mark-title">BAYTIS LAB ADMIN</span>
-          <span class="brand-mark-sub">1-CLICK ORDER &amp; SLIP APPROVAL</span>
+          <span class="brand-mark-sub">ORDERS &amp; MEMBER ACCESS</span>
         </span>
       </div>
       <div class="topbar-actions">
@@ -79,12 +101,13 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
         <div>
           <span class="eyebrow">ORDERS &amp; BUYER ACCESS</span>
-          <h1 style="margin:6px 0 0;font-size:1.55rem;">รายการแจ้งโอน &amp; เปิดสิทธิ์ 1 คลิก</h1>
+          <h1 style="margin:6px 0 0;font-size:1.55rem;">รายการแจ้งโอน &amp; ประวัติเปิดสิทธิ์</h1>
         </div>
         <div class="filter-pills" id="orderFilterPills">
-          <button class="filter-pill active" data-status="pending">รอตรวจสลิป</button>
-          <button class="filter-pill" data-status="approved">อนุมัติแล้ว</button>
-          <button class="filter-pill" data-status="all">ทั้งหมด</button>
+          <button class="filter-pill active" data-tab="pending">รอตรวจสลิป<span class="pill-count" id="countPending">0</span></button>
+          <button class="filter-pill" data-tab="buyers">ประวัติเปิดสิทธิ์<span class="pill-count" id="countBuyers">0</span></button>
+          <button class="filter-pill" data-tab="approved">อนุมัติแล้ว<span class="pill-count" id="countApproved">0</span></button>
+          <button class="filter-pill" data-tab="all">ออเดอร์ทั้งหมด<span class="pill-count" id="countAll">0</span></button>
         </div>
       </div>
 
@@ -93,12 +116,18 @@
         <form id="manualGrantForm" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
           <strong style="font-size:0.86rem;">เปิดสิทธิ์ด่วน:</strong>
           <input id="manualEmail" class="input" type="email" placeholder="อีเมลลูกค้า (Gmail)" required style="flex:1;min-width:180px;background:#fff;" />
-          <input id="manualCode" class="input" type="text" placeholder="รหัสปลดล็อก (ว่างไว้สุ่มให้)" style="width:180px;background:#fff;text-transform:uppercase;" />
+          <input id="manualCode" class="input" type="text" placeholder="รหัสปลดล็อก (ว่างไว้สุ่มให้)" style="width:170px;background:#fff;text-transform:uppercase;" />
+          <input id="manualNote" class="input" type="text" placeholder="ชื่อ/หมายเหตุ (ไม่บังคับ)" style="width:160px;background:#fff;" />
           <select id="manualSlug" class="select" style="width:auto;background:#fff;">
             <option value="fatloss">เล่ม 1: ลดไขมัน (fatloss)</option>
           </select>
           <button type="submit" class="btn btn-primary btn-sm">+ เปิดสิทธิ์ &amp; คัดลอกรหัส</button>
         </form>
+      </div>
+
+      <!-- Search bar (shown on ประวัติเปิดสิทธิ์ tab) -->
+      <div id="buyerSearchWrap" class="search-bar-wrap hidden">
+        <input id="buyerSearchInput" class="input" type="search" placeholder="ค้นหาประวัติด้วย อีเมล, รหัสปลดล็อก หรือ หมายเหตุ..." style="background:#FFFFFF;" />
       </div>
 
       <div id="ordersList"></div>
@@ -115,6 +144,10 @@
       "sb_publishable_bcQWCul4ML4yiRN_pXyqbQ_cYDdFYAj"
     );
 
+    const BOOK_LABELS = {
+      fatloss: "ลดไขมันฉบับคนไม่มีเวลา"
+    };
+
     const loginView = document.getElementById("adminLoginView");
     const dashView = document.getElementById("adminDashView");
     const refreshBtn = document.getElementById("refreshBtn");
@@ -122,11 +155,22 @@
     const adminLoginForm = document.getElementById("adminLoginForm");
     const loginStatus = document.getElementById("adminLoginStatus");
     const ordersList = document.getElementById("ordersList");
+    const buyerSearchWrap = document.getElementById("buyerSearchWrap");
+    const buyerSearchInput = document.getElementById("buyerSearchInput");
     const toastEl = document.getElementById("toast");
 
-    let activeFilter = "pending";
+    let activeTab = "pending";
     let allOrders = [];
+    let allBuyers = [];
     let toastTimer = null;
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
     function showToast(msg) {
       toastEl.textContent = msg;
@@ -138,7 +182,25 @@
     function fmtDate(iso) {
       try {
         return new Date(iso).toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" });
-      } catch { return iso; }
+      } catch { return iso || "-"; }
+    }
+
+    function setActiveTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll("#orderFilterPills .filter-pill").forEach((p) => {
+        p.classList.toggle("active", p.dataset.tab === tab);
+      });
+      buyerSearchWrap.classList.toggle("hidden", tab !== "buyers");
+      renderCurrentTab();
+    }
+
+    function updateCounts() {
+      const pendingCount = allOrders.filter((o) => o.status === "pending").length;
+      const approvedCount = allOrders.filter((o) => o.status === "approved").length;
+      document.getElementById("countPending").textContent = pendingCount;
+      document.getElementById("countBuyers").textContent = allBuyers.length;
+      document.getElementById("countApproved").textContent = approvedCount;
+      document.getElementById("countAll").textContent = allOrders.length;
     }
 
     function showDashboard() {
@@ -146,7 +208,7 @@
       dashView.classList.remove("hidden");
       refreshBtn.classList.remove("hidden");
       logoutBtn.classList.remove("hidden");
-      loadOrders();
+      loadAllData();
     }
 
     function showLogin() {
@@ -164,31 +226,94 @@
       return anon.session;
     }
 
-    async function loadOrders() {
-      ordersList.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">กำลังโหลดรายการคำสั่งซื้อ...</div>`;
+    async function loadAllData() {
+      ordersList.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">กำลังโหลดข้อมูล...</div>`;
 
-      const { data, error } = await supabase
-        .from("orders")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(100);
+      const [ordersRes, buyersRes] = await Promise.all([
+        supabase.from("orders").select("*").order("created_at", { ascending: false }).limit(150),
+        supabase.from("allowed_buyers").select("*").order("created_at", { ascending: false }).limit(300)
+      ]);
 
-      if (error) {
+      if (ordersRes.error || buyersRes.error) {
         showLogin();
         return;
       }
 
-      allOrders = data || [];
-      await renderOrders();
+      allOrders = ordersRes.data || [];
+      allBuyers = buyersRes.data || [];
+      updateCounts();
+
+      // If no pending orders on first open, stay on current tab; counts clearly show buyers count
+      await renderCurrentTab();
+    }
+
+    async function renderCurrentTab() {
+      if (activeTab === "buyers") {
+        renderBuyers();
+      } else {
+        await renderOrders();
+      }
+    }
+
+    function renderBuyers() {
+      const q = (buyerSearchInput.value || "").trim().toLowerCase();
+      const list = q
+        ? allBuyers.filter((b) =>
+            (b.email || "").toLowerCase().includes(q) ||
+            (b.access_code || "").toLowerCase().includes(q) ||
+            (b.customer_name || "").toLowerCase().includes(q) ||
+            (b.note || "").toLowerCase().includes(q)
+          )
+        : allBuyers;
+
+      if (!list.length) {
+        ordersList.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:36px;">${q ? "ไม่พบรายชื่อที่ค้นหาครับ" : "ยังไม่มีรายชื่อผู้มีสิทธิ์เข้าอ่านครับ"}</div>`;
+        return;
+      }
+
+      ordersList.innerHTML = list.map((b) => {
+        const bookName = BOOK_LABELS[b.book_slug] || b.book_slug;
+        const metaParts = [b.customer_name, b.note].filter(Boolean).join(" · ");
+        return `
+          <div class="buyer-card">
+            <div style="display:flex;flex-direction:column;gap:5px;min-width:220px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="status-pill member">มีสิทธิ์เข้าอ่าน ✓</span>
+                <span style="font-size:0.78rem;color:var(--muted);">${esc(fmtDate(b.created_at))}</span>
+              </div>
+              <div style="font-size:1rem;font-weight:800;color:var(--accent);word-break:break-all;">${esc(b.email)}</div>
+              <div style="font-size:0.84rem;color:var(--ink);">
+                หนังสือ: <strong>${esc(bookName)}</strong>
+                ${metaParts ? ` · <span style="color:var(--muted);">${esc(metaParts)}</span>` : ""}
+              </div>
+              <div style="margin-top:2px;">
+                <span style="font-size:0.8rem;color:var(--muted);">รหัสปลดล็อก: </span>
+                <span class="code-chip">${esc(b.access_code || "BAYTIS99")}</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <button class="btn btn-primary btn-sm" data-copy-reply="${esc(b.email)}" data-copy-code="${esc(b.access_code || "BAYTIS99")}">
+                คัดลอกรหัสส่งลูกค้า
+              </button>
+              <button class="btn btn-outline btn-sm" data-revoke-id="${esc(b.id)}" data-revoke-email="${esc(b.email)}" style="color:#DC2626;">
+                ลบสิทธิ์
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     async function renderOrders() {
-      const list = activeFilter === "all"
+      const list = activeTab === "all"
         ? allOrders
-        : allOrders.filter((o) => o.status === activeFilter);
+        : allOrders.filter((o) => o.status === activeTab);
 
       if (!list.length) {
-        ordersList.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:36px;">ยังไม่มีรายการในหมวดนี้ครับ</div>`;
+        const hint = activeTab === "pending" && allBuyers.length > 0
+          ? `<div style="margin-top:8px;font-size:0.84rem;">รายการที่เปิดสิทธิ์ไว้แล้วดูได้ที่แท็บ <strong>ประวัติเปิดสิทธิ์ (${allBuyers.length})</strong> ด้านบนครับ</div>`
+          : "";
+        ordersList.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:36px;">ยังไม่มีรายการในหมวดนี้ครับ${hint}</div>`;
         return;
       }
 
@@ -212,28 +337,28 @@
           <div class="order-card">
             <div>
               ${slipUrl
-                ? `<a href="${slipUrl}" target="_blank" rel="noopener"><img src="${slipUrl}" class="slip-thumb" alt="สลิป ${o.order_code}" /></a>`
+                ? `<a href="${esc(slipUrl)}" target="_blank" rel="noopener"><img src="${esc(slipUrl)}" class="slip-thumb" alt="สลิป ${esc(o.order_code)}" /></a>`
                 : `<div class="slip-thumb" style="height:140px;display:grid;place-items:center;font-size:0.8rem;color:var(--muted);">ไม่มีรูปสลิป</div>`
               }
             </div>
             <div style="display:flex;flex-direction:column;gap:8px;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span class="status-pill ${o.status}">${statusText}</span>
-                <span style="font-size:0.78rem;color:var(--muted);">${fmtDate(o.created_at)}</span>
+                <span class="status-pill ${esc(o.status)}">${statusText}</span>
+                <span style="font-size:0.78rem;color:var(--muted);">${esc(fmtDate(o.created_at))}</span>
               </div>
-              <div style="font-size:1.05rem;font-weight:800;">${o.book_title} · <span style="color:var(--accent);">฿${o.amount}</span></div>
+              <div style="font-size:1.05rem;font-weight:800;">${esc(o.book_title)} · <span style="color:var(--accent);">฿${esc(o.amount)}</span></div>
               <div style="font-size:0.9rem;">
-                <strong>อีเมล:</strong> <span style="color:var(--accent);font-weight:700;">${o.buyer_email}</span><br/>
-                <strong>รหัสปลดล็อก:</strong> <code>${o.order_code}</code>
+                <strong>อีเมล:</strong> <span style="color:var(--accent);font-weight:700;">${esc(o.buyer_email)}</span><br/>
+                <strong>รหัสปลดล็อก:</strong> <span class="code-chip">${esc(o.order_code)}</span>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">
                 ${o.status !== "approved" ? `
-                  <button class="btn btn-line btn-sm" data-approve-id="${o.id}" data-email="${o.buyer_email}" data-code="${o.order_code}" data-slug="${o.book_slug}">
+                  <button class="btn btn-line btn-sm" data-approve-id="${esc(o.id)}" data-email="${esc(o.buyer_email)}" data-code="${esc(o.order_code)}" data-slug="${esc(o.book_slug)}">
                     ✓ อนุมัติ &amp; เปิดสิทธิ์ทันที
                   </button>
-                  <button class="btn btn-outline btn-sm" data-reject-id="${o.id}" style="color:#DC2626;">ปฏิเสธ</button>
+                  <button class="btn btn-outline btn-sm" data-reject-id="${esc(o.id)}" style="color:#DC2626;">ปฏิเสธ</button>
                 ` : `
-                  <button class="btn btn-outline btn-sm" data-copy-reply="${o.buyer_email}" data-copy-code="${o.order_code}">คัดลอกรหัสส่งให้ลูกค้า</button>
+                  <button class="btn btn-outline btn-sm" data-copy-reply="${esc(o.buyer_email)}" data-copy-code="${esc(o.order_code)}">คัดลอกรหัสส่งให้ลูกค้า</button>
                 `}
               </div>
             </div>
@@ -265,7 +390,7 @@
 
         await supabase.from("orders").update({ status: "approved" }).eq("id", id);
         showToast(`เปิดสิทธิ์ ${email} (รหัส ${code}) เรียบร้อย!`);
-        loadOrders();
+        await loadAllData();
         return;
       }
 
@@ -273,7 +398,22 @@
       if (rejectBtn) {
         await supabase.from("orders").update({ status: "rejected" }).eq("id", rejectBtn.dataset.rejectId);
         showToast("เปลี่ยนสถานะเป็นปฏิเสธแล้ว");
-        loadOrders();
+        await loadAllData();
+        return;
+      }
+
+      const revokeBtn = e.target.closest("[data-revoke-id]");
+      if (revokeBtn) {
+        const id = revokeBtn.dataset.revokeId;
+        const email = revokeBtn.dataset.revokeEmail;
+        if (!confirm(`ต้องการลบสิทธิ์เข้าอ่านของ ${email} ใช่หรือไม่?`)) return;
+        const { error } = await supabase.from("allowed_buyers").delete().eq("id", id);
+        if (error) {
+          showToast(`ลบไม่สำเร็จ: ${error.message}`);
+          return;
+        }
+        showToast(`ลบสิทธิ์ของ ${email} เรียบร้อยแล้ว`);
+        await loadAllData();
         return;
       }
 
@@ -282,8 +422,12 @@
         const email = copyBtn.dataset.copyReply;
         const code = copyBtn.dataset.copyCode;
         const msg = `เปิดสิทธิ์ E-Book "ลดไขมันฉบับคนไม่มีเวลา" ให้เรียบร้อยแล้วครับ!\nเข้าอ่านได้ที่: https://baytislab.github.io/ebooks/fatloss/\nอีเมล: ${email}\nรหัสปลดล็อก: ${code} 💛`;
-        await navigator.clipboard.writeText(msg);
-        showToast("คัดลอกข้อความ+รหัสปลดล็อกแล้ว!");
+        try {
+          await navigator.clipboard.writeText(msg);
+          showToast("คัดลอกข้อความ+รหัสปลดล็อกแล้ว!");
+        } catch {
+          prompt("คัดลอกข้อความนี้ส่งลูกค้าได้เลยครับ:", msg);
+        }
       }
     });
 
@@ -291,12 +435,13 @@
       e.preventDefault();
       const email = document.getElementById("manualEmail").value.trim().toLowerCase();
       const rawCode = document.getElementById("manualCode").value.trim().toUpperCase();
+      const note = document.getElementById("manualNote").value.trim() || "เปิดสิทธิ์ด่วน";
       const code = rawCode || `BL-${String(Date.now()).slice(-6)}`;
       const slug = document.getElementById("manualSlug").value;
 
       const { error } = await supabase
         .from("allowed_buyers")
-        .upsert({ email, book_slug: slug, access_code: code, note: "Manual grant" }, { onConflict: "email,book_slug" });
+        .upsert({ email, book_slug: slug, access_code: code, note }, { onConflict: "email,book_slug" });
 
       if (error) {
         showToast(`ผิดพลาด: ${error.message}`);
@@ -307,17 +452,22 @@
       try { await navigator.clipboard.writeText(msg); } catch {}
       document.getElementById("manualEmail").value = "";
       document.getElementById("manualCode").value = "";
+      document.getElementById("manualNote").value = "";
       showToast(`เปิดสิทธิ์แล้ว! คัดลอกรหัส ${code} ให้แล้ว`);
+
+      // Reload & jump straight to ประวัติเปิดสิทธิ์ so the new buyer appears right away!
+      await loadAllData();
+      setActiveTab("buyers");
     });
 
     document.getElementById("orderFilterPills").addEventListener("click", (e) => {
       const pill = e.target.closest(".filter-pill");
       if (!pill) return;
-      activeFilter = pill.dataset.status;
-      document.querySelectorAll("#orderFilterPills .filter-pill").forEach((p) => {
-        p.classList.toggle("active", p === pill);
-      });
-      renderOrders();
+      setActiveTab(pill.dataset.tab);
+    });
+
+    buyerSearchInput.addEventListener("input", () => {
+      if (activeTab === "buyers") renderBuyers();
     });
 
     adminLoginForm.addEventListener("submit", async (e) => {
@@ -337,7 +487,7 @@
       }
     });
 
-    refreshBtn.addEventListener("click", loadOrders);
+    refreshBtn.addEventListener("click", loadAllData);
     logoutBtn.addEventListener("click", async () => {
       await supabase.auth.signOut();
       showLogin();
