@@ -205,36 +205,44 @@ export const PRODUCTS = [
   },
   {
     id: "ig-office-recovery-mini",
+    bookSlug: "office-recovery",
     category: "mini",
-    badge: "COMING SOON",
+    badge: "POCKET GUIDE · พร้อมอ่าน",
     featured: true,
     bestseller: false,
-    comingSoon: true,
+    comingSoon: false,
+    readerUrl: "./ebooks/office-recovery/",
+    qrImage: "./assets/qr-office-recovery-79.jpg",
+    qrFixedAmount: true,
     title: "7 ท่าคลายคอ บ่า ไหล่ สำหรับชาวออฟฟิศ",
-    subtitle: "ฉบับย่อทำตามได้ทันทีหน้าโต๊ะทำงาน ใช้เวลาแค่วันละ 8 นาที",
+    subtitle: "คู่มือพกพา 12 หน้า อ่านง่ายบนมือถือ สูตร 8 นาทีหน้าโต๊ะและก่อนนอน + วิธีใช้บอลนวด + เช็กโต๊ะทำงาน + เช็กลิสต์ 4 สัปดาห์ติ๊กได้จริง",
     price: 79,
     originalPrice: 129,
-    pages: "12 หน้า · PDF มือถือ",
+    pages: "12 หน้า · Member Web Reader + เช็กลิสต์ 4 สัปดาห์",
     format: "9:16 Mobile Ready",
-    coverImage: "./assets/cover-ig-office-recovery-mini.jpg",
+    coverImage: "./assets/cover-ig-office-recovery-mini.jpg?v=2",
     accent: "#0B6E99",
     coverTag: "POCKET GUIDE 02",
     coverLine1: "OFFICE",
     coverLine2: "MOBILITY RESET",
     checkoutUrl: "",
     highlights: [
-      "7 ท่ายืดและเปิดข้อต่อที่แก้ต้นเหตุอาการตึงคอ-บ่า-สะบัก",
-      "วิธีใช้ลูกบอลนวด / Foam Roller อย่างถูกตำแหน่งและปลอดภัย",
-      "รูทีน 8 นาที ก่อนนอนและระหว่างพักเบรก"
+      "7 ท่าคลาย-ขยับ-ฝึกพยุงครบระบบ พร้อมภาพประกอบแตะซูมได้และลิงก์ข้ามหน้าดูท่าได้ทันที",
+      "วิธีใช้ลูกบอลนวด & Foam Roller อย่างปลอดภัย + เช็กโต๊ะทำงาน 5 จุดใน 60 วินาที",
+      "แผนทำจริงวันละ 8 นาที (กลางวัน 3 นาที + ก่อนนอน 5 นาที) + เช็กลิสต์ 4 สัปดาห์ติ๊กเก็บประวัติได้จริง"
     ],
     sampleChapters: [
       {
-        title: "หน้า 01 · แค่นวดอย่างเดียว ทำไมถึงกลับมาตึงซ้ำ?",
-        body: "การนั่งห่อไหล่และยื่นคอไปด้านหน้า (Forward Head Posture) ทำให้กล้ามเนื้ออกตึงสั้น ในขณะที่กล้ามเนื้อหลังส่วนบนอ่อนแรง การแก้ระยะยาวต้องทำคู่กัน 2 อย่าง: คลายจุดตึง (Release) + กระตุ้นกล้ามเนื้อที่อ่อนแรง (Activate)"
+        title: "หน้า 02 · ทำไมนวดอย่างเดียวถึงกลับมาตึงซ้ำใน 2 วัน?",
+        body: "นั่งจ้องจอนาน ๆ อาจทำให้คอยื่นและไหล่ห่อ (Upper Crossed Pattern) นวดแล้วอาจสบายขึ้นชั่วคราว แต่ถ้ากลับไปนั่งนิ่งนาน ๆ ก็อาจตึงอีก ลองคลายจุดตึง ขยับหลังส่วนอก และฝึกกล้ามเนื้อพยุงสะบักร่วมกัน"
       },
       {
-        title: "หน้า 02 · ท่าที่ 1: Thoracic Open Book (เปิดหลังส่วนบน)",
-        body: "นอนตะแคง งอเข่า 90 องศา กางแขนด้านบนเปิดออกช้าๆ พร้อมหายใจออกยาว 6–8 ครั้งต่อข้าง ช่วยลดแรงดึงรั้งที่คอและบ่าได้ทันที"
+        title: "หน้า 03 · สูตรรีเซ็ตร่างกาย 8 นาที (Release · Mobilize · Activate)",
+        body: "1) ท่า 1–2 คลายอกและบ่า ลดแรงดึงรั้งก่อนเริ่มขยับไหล่\n2) ท่า 3–4 ขยับหลังส่วนอก (Open Book & Cat-Cow) อย่างนุ่มนวล\n3) ท่า 5–7 ฝึกกล้ามเนื้อคอชั้นลึกและสะบัก แล้วจบด้วยการยืดสีข้างพร้อมหายใจเข้า 4 วิ ออก 6 วิ"
+      },
+      {
+        title: "หน้า 10 · แบ่งวันละ 2 ช่วง รวมแค่ 8 นาที",
+        body: "หลังมื้อกลางวัน (3 นาที ข้างโต๊ะทำงาน): Doorway Pec Stretch + Upper Trap & Levator + Chin Tuck\nหลังอาบน้ำก่อนนอน (5 นาที เสื่อและผนัง): Open Book + Cat-Cow + Wall Slide + Child’s Pose Side Reach"
       }
     ]
   },

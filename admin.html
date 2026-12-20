@@ -120,6 +120,7 @@
           <input id="manualNote" class="input" type="text" placeholder="ชื่อ/หมายเหตุ (ไม่บังคับ)" style="width:160px;background:#fff;" />
           <select id="manualSlug" class="select" style="width:auto;background:#fff;">
             <option value="fatloss">เล่ม 1: ลดไขมัน (fatloss)</option>
+            <option value="office-recovery">เล่ม 2: คลายคอ บ่า ไหล่ (office-recovery)</option>
           </select>
           <button type="submit" class="btn btn-primary btn-sm">+ เปิดสิทธิ์ &amp; คัดลอกรหัส</button>
         </form>
@@ -145,8 +146,22 @@
     );
 
     const BOOK_LABELS = {
-      fatloss: "ลดไขมันฉบับคนไม่มีเวลา"
+      fatloss: "ลดไขมันฉบับคนไม่มีเวลา",
+      "office-recovery": "7 ท่าคลายคอ บ่า ไหล่ สำหรับชาวออฟฟิศ"
     };
+
+    const BOOK_URLS = {
+      fatloss: "https://baytislab.github.io/ebooks/fatloss/",
+      "office-recovery": "https://baytislab.github.io/ebooks/office-recovery/"
+    };
+
+    function getBookMeta(slug) {
+      const key = slug || "fatloss";
+      return {
+        title: BOOK_LABELS[key] || key,
+        url: BOOK_URLS[key] || `https://baytislab.github.io/ebooks/${key}/`
+      };
+    }
 
     const loginView = document.getElementById("adminLoginView");
     const dashView = document.getElementById("adminDashView");
@@ -292,7 +307,7 @@
               </div>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-              <button class="btn btn-primary btn-sm" data-copy-reply="${esc(b.email)}" data-copy-code="${esc(b.access_code || "BAYTIS99")}">
+              <button class="btn btn-primary btn-sm" data-copy-reply="${esc(b.email)}" data-copy-code="${esc(b.access_code || "BAYTIS99")}" data-copy-slug="${esc(b.book_slug || "fatloss")}">
                 คัดลอกรหัสส่งลูกค้า
               </button>
               <button class="btn btn-outline btn-sm" data-revoke-id="${esc(b.id)}" data-revoke-email="${esc(b.email)}" style="color:#DC2626;">
@@ -358,7 +373,7 @@
                   </button>
                   <button class="btn btn-outline btn-sm" data-reject-id="${esc(o.id)}" style="color:#DC2626;">ปฏิเสธ</button>
                 ` : `
-                  <button class="btn btn-outline btn-sm" data-copy-reply="${esc(o.buyer_email)}" data-copy-code="${esc(o.order_code)}">คัดลอกรหัสส่งให้ลูกค้า</button>
+                  <button class="btn btn-outline btn-sm" data-copy-reply="${esc(o.buyer_email)}" data-copy-code="${esc(o.order_code)}" data-copy-slug="${esc(o.book_slug || "fatloss")}">คัดลอกรหัสส่งให้ลูกค้า</button>
                 `}
               </div>
             </div>
@@ -421,7 +436,8 @@
       if (copyBtn) {
         const email = copyBtn.dataset.copyReply;
         const code = copyBtn.dataset.copyCode;
-        const msg = `เปิดสิทธิ์ E-Book "ลดไขมันฉบับคนไม่มีเวลา" ให้เรียบร้อยแล้วครับ!\nเข้าอ่านได้ที่: https://baytislab.github.io/ebooks/fatloss/\nอีเมล: ${email}\nรหัสปลดล็อก: ${code} 💛`;
+        const book = getBookMeta(copyBtn.dataset.copySlug);
+        const msg = `เปิดสิทธิ์ E-Book "${book.title}" ให้เรียบร้อยแล้วครับ!\nเข้าอ่านได้ที่: ${book.url}\nอีเมล: ${email}\nรหัสปลดล็อก: ${code} 💛`;
         try {
           await navigator.clipboard.writeText(msg);
           showToast("คัดลอกข้อความ+รหัสปลดล็อกแล้ว!");
@@ -448,7 +464,8 @@
         return;
       }
 
-      const msg = `เปิดสิทธิ์ E-Book "ลดไขมันฉบับคนไม่มีเวลา" ให้แล้วครับ!\nเข้าอ่านที่: https://baytislab.github.io/ebooks/fatloss/\nอีเมล: ${email}\nรหัสปลดล็อก: ${code}`;
+      const book = getBookMeta(slug);
+      const msg = `เปิดสิทธิ์ E-Book "${book.title}" ให้แล้วครับ!\nเข้าอ่านที่: ${book.url}\nอีเมล: ${email}\nรหัสปลดล็อก: ${code}`;
       try { await navigator.clipboard.writeText(msg); } catch {}
       document.getElementById("manualEmail").value = "";
       document.getElementById("manualCode").value = "";

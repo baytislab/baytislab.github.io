@@ -5,7 +5,7 @@ import {
   RECOVER_SERVICE,
   PRODUCTS,
   ARTICLES
-} from "./data.js?v=7";
+} from "./data.js?v=8";
 
 const supabase = BRAND.supabase?.url
   ? createClient(BRAND.supabase.url, BRAND.supabase.publishableKey)
