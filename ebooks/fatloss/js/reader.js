@@ -1,14 +1,11 @@
 /**
  * ============================================================
- * BAYTIS LAB — Supabase Buyer-Only E-Book Web Reader
+ * BAYTIS LAB — Access-Code Buyer-Only E-Book Web Reader
  * ------------------------------------------------------------
- * Security Architecture:
- *  - Zero book content or paid images live in public HTML/GitHub
- *  - Email OTP / Magic Link authentication via Supabase Auth
- *  - Server-side Postgres RLS checks allowed_buyers table
- *  - Private Storage Signed URLs (2-hour expiry) for all 8 artworks
- *  - Dynamic per-buyer email watermark on every page
- *  - 4-Week Checklist (W1–W4) + last-read page synced to Cloud + localStorage
+ * - Zero Email OTP needed -> NEVER hits email rate limits!
+ * - Uses Supabase Anonymous Session + Server-Side RPC claim_book_access(email, code)
+ * - Enforced 100% by Postgres RLS + Private Storage Signed URLs
+ * - Auto-remembers buyer login on device & syncs 4-Week Checklist to Cloud
  * ============================================================
  */
 
@@ -33,29 +30,20 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 const STORAGE_PAGE_KEY = "baytislab_fatloss_last_page";
 const STORAGE_MODE_KEY = "baytislab_fatloss_read_mode";
 const STORAGE_WEEK_KEY = "baytislab_fatloss_active_week";
+const STORAGE_SAVED_EMAIL = "baytislab_fatloss_buyer_email";
+const STORAGE_SAVED_CODE = "baytislab_fatloss_access_code";
 const CHECKLIST_PREFIX = "baytis11check";
 
 /* ---------------- DOM References ---------------- */
 const authGate = document.getElementById("authGate");
 const stepLoading = document.getElementById("stepLoading");
 const stepEmail = document.getElementById("stepEmail");
-const stepOtp = document.getElementById("stepOtp");
-const stepDenied = document.getElementById("stepDenied");
 
-const emailForm = document.getElementById("emailForm");
+const unlockForm = document.getElementById("unlockForm");
 const buyerEmailInput = document.getElementById("buyerEmailInput");
-const emailStatus = document.getElementById("emailStatus");
-const sendOtpBtn = document.getElementById("sendOtpBtn");
-
-const otpForm = document.getElementById("otpForm");
-const otpInput = document.getElementById("otpInput");
-const otpStatus = document.getElementById("otpStatus");
-const verifyOtpBtn = document.getElementById("verifyOtpBtn");
-const sentEmailDisplay = document.getElementById("sentEmailDisplay");
-const backToEmailBtn = document.getElementById("backToEmailBtn");
-
-const deniedEmailBadge = document.getElementById("deniedEmailBadge");
-const deniedSignOutBtn = document.getElementById("deniedSignOutBtn");
+const accessCodeInput = document.getElementById("accessCodeInput");
+const unlockStatus = document.getElementById("unlockStatus");
+const unlockBtn = document.getElementById("unlockBtn");
 
 const stage = document.getElementById("readerStage");
 const topbarProgressLabel = document.getElementById("topbarProgressLabel");
@@ -93,7 +81,7 @@ let checklistButtons = [];
 let checklistTotals = [];
 let weekTabs = [];
 let currentUser = null;
-let pendingEmail = "";
+let currentBuyerEmail = "";
 let readerInitialized = false;
 let cloudSyncTimer = null;
 let toastTimer = null;
@@ -121,10 +109,16 @@ function safeSet(key, val) {
   } catch {}
 }
 
+function safeRemove(key) {
+  try {
+    localStorage.removeItem(key);
+  } catch {}
+}
+
 function showAuthStep(stepEl) {
   authGate.classList.remove("hidden");
   document.body.classList.add("reader-locked");
-  [stepLoading, stepEmail, stepOtp, stepDenied].forEach((el) => {
+  [stepLoading, stepEmail].forEach((el) => {
     el.classList.toggle("hidden", el !== stepEl);
   });
 }
@@ -134,23 +128,27 @@ function hideAuthGate() {
   document.body.classList.remove("reader-locked");
 }
 
-/* ---------------- Anti-casual-copy Deterrents ---------------- */
 document.addEventListener("contextmenu", (e) => {
   if (e.target.closest("#readerStage")) e.preventDefault();
 });
 
-/* ---------------- Supabase Unlock & Asset Hydration ---------------- */
-async function attemptUnlockBook(session) {
-  if (!session || !session.user) {
-    showAuthStep(stepEmail);
-    return;
+/* ---------------- Ensure Authenticated Session (Anonymous = Zero Emails!) ---------------- */
+async function ensureAuthSession() {
+  const { data } = await supabase.auth.getSession();
+  if (data && data.session) return data.session;
+
+  const { data: anonData, error } = await supabase.auth.signInAnonymously();
+  if (error || !anonData?.session) {
+    throw new Error("กรุณาเปิด Allow anonymous sign-ins ใน Supabase Authentication ก่อนครับ");
   }
+  return anonData.session;
+}
 
+/* ---------------- Hydrate Protected Book Content & Signed Private Images ---------------- */
+async function loadUnlockedBook(session, emailLabel) {
   currentUser = session.user;
-  const email = currentUser.email || "";
-  showAuthStep(stepLoading);
+  currentBuyerEmail = emailLabel || session.user.email || safeGet(STORAGE_SAVED_EMAIL, "");
 
-  // 1. Fetch protected book content (Postgres RLS enforces allowed_buyers)
   const { data: book, error: bookErr } = await supabase
     .from("ebook_contents")
     .select("title, pages_html")
@@ -158,72 +156,60 @@ async function attemptUnlockBook(session) {
     .maybeSingle();
 
   if (bookErr || !book) {
-    deniedEmailBadge.textContent = email;
-    showAuthStep(stepDenied);
-    return;
+    return false;
   }
 
-  // 2. Request private signed URLs (valid 2 hours) for all 8 original artworks
+  // Signed Private Storage URLs (2-hour expiry)
   const paths = ASSET_FILES.map((f) => `${BOOK_SLUG}/${f}`);
-  const { data: signedList, error: signErr } = await supabase.storage
+  const { data: signedList } = await supabase.storage
     .from("ebook-assets")
     .createSignedUrls(paths, 7200);
 
   const assetMap = {};
-  if (!signErr && Array.isArray(signedList)) {
+  if (Array.isArray(signedList)) {
     signedList.forEach((item, i) => {
-      if (item && item.signedUrl) {
-        assetMap[ASSET_FILES[i]] = item.signedUrl;
-      }
+      if (item && item.signedUrl) assetMap[ASSET_FILES[i]] = item.signedUrl;
     });
   }
 
-  // 3. Inject protected HTML into stage
   stage.innerHTML = book.pages_html;
 
-  // Bind signed image URLs to <img data-asset="..."> and Page 08 sprite CSS variable
   stage.querySelectorAll("img[data-asset]").forEach((img) => {
     const file = img.getAttribute("data-asset");
-    if (assetMap[file]) {
-      img.src = assetMap[file];
-    }
+    if (assetMap[file]) img.src = assetMap[file];
   });
   if (assetMap["page08.jpg"]) {
     document.documentElement.style.setProperty("--p08-sprite", `url("${assetMap["page08.jpg"]}")`);
   }
 
-  // 4. Overlay subtle per-buyer email watermark on every page
+  // Subtle per-buyer watermark
+  const wmEmail = currentBuyerEmail || "BAYTIS LAB Member";
   stage.querySelectorAll(".sheet .paper").forEach((paper) => {
     const wmFoot = document.createElement("div");
     wmFoot.className = "reader-watermark";
-    wmFoot.textContent = `Licensed to ${email} · Personal Use Only`;
+    wmFoot.textContent = `Licensed to ${wmEmail} · Personal Use Only`;
     paper.appendChild(wmFoot);
 
     const wmDiag = document.createElement("div");
     wmDiag.className = "reader-watermark-diag";
-    wmDiag.textContent = `${email} · BAYTIS LAB`;
+    wmDiag.textContent = `${wmEmail} · BAYTIS LAB`;
     paper.appendChild(wmDiag);
   });
 
-  tocBuyerInfo.textContent = `ผู้ถือสิทธิ์: ${email}`;
-
-  // 5. Load cloud progress (last_page & 4-week checklist) if available
+  tocBuyerInfo.textContent = `ผู้ถือสิทธิ์: ${wmEmail}`;
   await loadCloudProgress();
-
-  // 6. Initialize interactive reader
   hideAuthGate();
   initReaderRuntime();
+  return true;
 }
 
-/* ---------------- Cloud Progress Sync (Supabase reader_progress) ---------------- */
+/* ---------------- Cloud Progress Sync ---------------- */
 function collectAllChecklistData() {
   const obj = {};
   for (let w = 1; w <= 4; w++) {
     for (let i = 0; i < 35; i++) {
       const k = weekCellKey(w, i);
-      if (safeGet(k, "false") === "true") {
-        obj[k] = true;
-      }
+      if (safeGet(k, "false") === "true") obj[k] = true;
     }
   }
   return obj;
@@ -240,9 +226,7 @@ async function loadCloudProgress() {
       .maybeSingle();
 
     if (data) {
-      if (typeof data.last_page === "number") {
-        safeSet(STORAGE_PAGE_KEY, data.last_page);
-      }
+      if (typeof data.last_page === "number") safeSet(STORAGE_PAGE_KEY, data.last_page);
       if (data.checklist_json && typeof data.checklist_json === "object") {
         Object.entries(data.checklist_json).forEach(([k, v]) => {
           if (v === true) safeSet(k, "true");
@@ -298,7 +282,7 @@ function resizeSheets() {
   }
 }
 
-/* ---------------- Navigation UI & Page Switching ---------------- */
+/* ---------------- Navigation UI ---------------- */
 function buildNavigationUI() {
   pageDots.innerHTML = sheets
     .map((_, i) => `<span class="page-dot ${i === 0 ? "active" : ""}" data-dot="${i}"></span>`)
@@ -342,12 +326,8 @@ function updateUI(index, direction = 0) {
   pageCounter.textContent = `${pageNum} / ${totalPages}`;
   tocPercentText.textContent = `ความคืบหน้า: ${pct}%`;
 
-  pageDots.querySelectorAll(".page-dot").forEach((d, i) => {
-    d.classList.toggle("active", i === currentIndex);
-  });
-  tocList.querySelectorAll(".toc-item").forEach((item, i) => {
-    item.classList.toggle("active", i === currentIndex);
-  });
+  pageDots.querySelectorAll(".page-dot").forEach((d, i) => d.classList.toggle("active", i === currentIndex));
+  tocList.querySelectorAll(".toc-item").forEach((item, i) => item.classList.toggle("active", i === currentIndex));
 
   const atStart = currentIndex === 0;
   const atEnd = currentIndex === totalPages - 1;
@@ -360,9 +340,7 @@ function updateUI(index, direction = 0) {
   scheduleCloudSync();
 
   const targetHash = `#${sheets[currentIndex].id}`;
-  if (window.location.hash !== targetHash) {
-    history.replaceState(null, "", targetHash);
-  }
+  if (window.location.hash !== targetHash) history.replaceState(null, "", targetHash);
 
   requestAnimationFrame(resizeSheets);
 }
@@ -371,12 +349,8 @@ function goToPage(index, opts = {}) {
   const clamped = Math.max(0, Math.min(totalPages - 1, index));
   const dir = clamped >= currentIndex ? 1 : -1;
   updateUI(clamped, dir);
-
   if (readMode === "scroll" && sheets[clamped]) {
-    sheets[clamped].scrollIntoView({
-      behavior: opts.smoothScroll ? "smooth" : "auto",
-      block: "start"
-    });
+    sheets[clamped].scrollIntoView({ behavior: opts.smoothScroll ? "smooth" : "auto", block: "start" });
   }
 }
 
@@ -394,12 +368,9 @@ function setReadMode(mode, notify = false) {
     }
   });
 
-  if (notify) {
-    showToast(readMode === "page" ? "โหมดพลิกหน้า (ปัดซ้าย-ขวาได้)" : "โหมดเลื่อนอ่านต่อเนื่อง");
-  }
+  if (notify) showToast(readMode === "page" ? "โหมดพลิกหน้า (ปัดซ้าย-ขวาได้)" : "โหมดเลื่อนอ่านต่อเนื่อง");
 }
 
-/* ---------------- TOC Drawer ---------------- */
 function openToc() {
   tocBackdrop.classList.add("open");
   tocDrawer.classList.add("open");
@@ -416,7 +387,7 @@ function closeToc() {
   tocOpenBtn.setAttribute("aria-expanded", "false");
 }
 
-/* ---------------- 4-Week Interactive Checklist (Page 11) ---------------- */
+/* ---------------- 4-Week Checklist (Page 11) ---------------- */
 function weekCellKey(week, idx) {
   return week === 1 ? `${CHECKLIST_PREFIX}${idx}` : `${CHECKLIST_PREFIX}_w${week}_${idx}`;
 }
@@ -426,9 +397,7 @@ function countPassedDaysForWeek(week) {
   for (let d = 0; d < 7; d++) {
     let dayCount = 0;
     for (let r = 0; r < 5; r++) {
-      if (safeGet(weekCellKey(week, r * 7 + d), "false") === "true") {
-        dayCount++;
-      }
+      if (safeGet(weekCellKey(week, r * 7 + d), "false") === "true") dayCount++;
     }
     if (dayCount >= 4) passedDays++;
   }
@@ -440,9 +409,7 @@ function updateChecklistCounts() {
     let dayCount = 0;
     for (let r = 0; r < 5; r++) {
       const btn = checklistButtons[r * 7 + d];
-      if (btn && btn.getAttribute("aria-pressed") === "true") {
-        dayCount++;
-      }
+      if (btn && btn.getAttribute("aria-pressed") === "true") dayCount++;
     }
     const cell = checklistTotals[d + 1];
     if (cell) {
@@ -505,23 +472,21 @@ function initChecklist() {
   loadWeekChecklist(activeWeek);
 }
 
-/* ---------------- Initialize Reader After Unlock ---------------- */
+/* ---------------- Initialize Reader Runtime ---------------- */
 function initReaderRuntime() {
   sheets = Array.from(stage.querySelectorAll(".sheet"));
   totalPages = sheets.length;
   buildNavigationUI();
   initChecklist();
 
-  const savedMode = safeGet(STORAGE_MODE_KEY, "page");
-  setReadMode(savedMode, false);
+  setReadMode(safeGet(STORAGE_MODE_KEY, "page"), false);
 
   const hashId = window.location.hash.replace(/^#/, "");
   const hashIdx = sheets.findIndex((s) => s.id === hashId);
   const savedIdx = Number(safeGet(STORAGE_PAGE_KEY, "0"));
 
-  if (hashIdx >= 0) {
-    goToPage(hashIdx);
-  } else if (Number.isInteger(savedIdx) && savedIdx > 0 && savedIdx < totalPages) {
+  if (hashIdx >= 0) goToPage(hashIdx);
+  else if (Number.isInteger(savedIdx) && savedIdx > 0 && savedIdx < totalPages) {
     goToPage(savedIdx);
     showToast(`อ่านต่อจากหน้า ${savedIdx + 1} ล่าสุด`);
   } else {
@@ -570,11 +535,7 @@ function bindGlobalReaderEvents() {
     showToast(`รีเซ็ตเช็กลิสต์สัปดาห์ที่ ${activeWeek} เรียบร้อยแล้ว`);
   });
 
-  // Touch Swipe Left/Right
-  let touchStartX = 0;
-  let touchStartY = 0;
-  let touchActive = false;
-
+  let touchStartX = 0, touchStartY = 0, touchActive = false;
   stage.addEventListener("touchstart", (e) => {
     if (readMode !== "page" || e.touches.length !== 1) return;
     if (e.target.closest("button, a, input")) return;
@@ -594,7 +555,6 @@ function bindGlobalReaderEvents() {
     }
   }, { passive: true });
 
-  // Scroll Sync
   let scrollTicking = false;
   window.addEventListener("scroll", () => {
     if (readMode !== "scroll" || scrollTicking || !sheets.length) return;
@@ -609,12 +569,8 @@ function bindGlobalReaderEvents() {
     });
   }, { passive: true });
 
-  // Keyboard Navigation
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      closeToc();
-      return;
-    }
+    if (e.key === "Escape") { closeToc(); return; }
     if (tocDrawer.classList.contains("open") || !authGate.classList.contains("hidden")) return;
     if (e.key === "ArrowRight" || e.key === "PageDown") {
       e.preventDefault();
@@ -629,100 +585,73 @@ function bindGlobalReaderEvents() {
   window.addEventListener("orientationchange", () => setTimeout(resizeSheets, 120));
 }
 
-/* ---------------- Auth Form Handlers ---------------- */
-emailForm.addEventListener("submit", async (e) => {
+/* ---------------- Unlock Form Handler (Email + Access Code) ---------------- */
+unlockForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const email = buyerEmailInput.value.trim().toLowerCase();
-  if (!email) return;
+  const code = accessCodeInput.value.trim().toUpperCase();
+  if (!email || !code) return;
 
-  pendingEmail = email;
-  emailStatus.className = "auth-status";
-  emailStatus.textContent = "กำลังส่งอีเมลยืนยัน...";
-  sendOtpBtn.disabled = true;
+  unlockStatus.className = "auth-status";
+  unlockStatus.textContent = "กำลังตรวจสอบสิทธิ์...";
+  unlockBtn.disabled = true;
 
-  const redirectTo = window.location.href.split("#")[0].split("?")[0];
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: {
-      shouldCreateUser: true,
-      emailRedirectTo: redirectTo
+  try {
+    const session = await ensureAuthSession();
+    const { data: res, error } = await supabase.rpc("claim_book_access", {
+      p_email: email,
+      p_code: code,
+      p_book_slug: BOOK_SLUG
+    });
+
+    if (error) throw new Error(error.message);
+    if (!res || !res.ok) {
+      throw new Error(res?.error || "อีเมลหรือรหัสปลดล็อกไม่ถูกต้องครับ");
     }
-  });
 
-  sendOtpBtn.disabled = false;
-  if (error) {
-    emailStatus.className = "auth-status error";
-    emailStatus.textContent = `ส่งไม่สำเร็จ: ${error.message}`;
-    return;
-  }
-
-  sentEmailDisplay.textContent = email;
-  otpInput.value = "";
-  otpStatus.textContent = "";
-  showAuthStep(stepOtp);
-});
-
-otpForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const token = otpInput.value.trim();
-  if (!token || !pendingEmail) return;
-
-  otpStatus.className = "auth-status";
-  otpStatus.textContent = "กำลังตรวจสอบรหัส...";
-  verifyOtpBtn.disabled = true;
-
-  const { data, error } = await supabase.auth.verifyOtp({
-    email: pendingEmail,
-    token,
-    type: "email"
-  });
-
-  verifyOtpBtn.disabled = false;
-  if (error) {
-    otpStatus.className = "auth-status error";
-    otpStatus.textContent = "รหัสไม่ถูกต้องหรือหมดอายุ กรุณาลองใหม่หรือคลิกลิงก์ในอีเมลครับ";
-    return;
-  }
-
-  if (data && data.session) {
-    attemptUnlockBook(data.session);
+    safeSet(STORAGE_SAVED_EMAIL, email);
+    safeSet(STORAGE_SAVED_CODE, code);
+    const loaded = await loadUnlockedBook(session, email);
+    if (!loaded) throw new Error("ไม่พบเนื้อหาหนังสือ กรุณาลองใหม่อีกครั้ง");
+  } catch (err) {
+    unlockStatus.className = "auth-status error";
+    unlockStatus.textContent = err.message || "ไม่สามารถปลดล็อกได้ กรุณาลองใหม่";
+  } finally {
+    unlockBtn.disabled = false;
   }
 });
 
-backToEmailBtn.addEventListener("click", () => {
-  emailStatus.textContent = "";
-  showAuthStep(stepEmail);
-});
-
-async function handleSignOut() {
+signOutBtn.addEventListener("click", async () => {
   closeToc();
   await supabase.auth.signOut();
+  safeRemove(STORAGE_SAVED_CODE);
   currentUser = null;
   stage.innerHTML = "";
   sheets = [];
   totalPages = 0;
+  accessCodeInput.value = "";
+  unlockStatus.textContent = "";
   showAuthStep(stepEmail);
   showToast("ออกจากระบบเรียบร้อยแล้ว");
-}
-
-signOutBtn.addEventListener("click", handleSignOut);
-deniedSignOutBtn.addEventListener("click", handleSignOut);
-
-/* ---------------- Boot Auth Lifecycle ---------------- */
-supabase.auth.onAuthStateChange((event, session) => {
-  if ((event === "SIGNED_IN" || event === "TOKEN_REFRESHED") && session) {
-    attemptUnlockBook(session);
-  } else if (event === "SIGNED_OUT") {
-    showAuthStep(stepEmail);
-  }
 });
 
+/* ---------------- Boot: Auto-Unlock if Already Verified ---------------- */
 (async function boot() {
   showAuthStep(stepLoading);
-  const { data } = await supabase.auth.getSession();
-  if (data && data.session) {
-    await attemptUnlockBook(data.session);
-  } else {
-    showAuthStep(stepEmail);
-  }
+
+  // Pre-fill saved email/code from checkout or previous visit
+  const preEmail = safeGet(STORAGE_SAVED_EMAIL, "");
+  const preCode = safeGet(STORAGE_SAVED_CODE, "");
+  if (preEmail) buyerEmailInput.value = preEmail;
+  if (preCode) accessCodeInput.value = preCode;
+
+  try {
+    const { data } = await supabase.auth.getSession();
+    if (data && data.session) {
+      const ok = await loadUnlockedBook(data.session, preEmail || data.session.user.email);
+      if (ok) return;
+    }
+  } catch {}
+
+  showAuthStep(stepEmail);
 })();
