@@ -1,10 +1,15 @@
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 import {
   BRAND,
   TRAIN_SERVICES,
   RECOVER_SERVICE,
   PRODUCTS,
   ARTICLES
-} from "./data.js?v=6";
+} from "./data.js?v=7";
+
+const supabase = BRAND.supabase?.url
+  ? createClient(BRAND.supabase.url, BRAND.supabase.publishableKey)
+  : null;
 
 /* ============================================================
    State
@@ -412,90 +417,221 @@ function openWaitlistModal(product) {
 }
 
 /* ============================================================
-   Interactive Modal 2: Checkout / Order E-Book (0% Fee Flow)
+   Helper: Resize/Compress Slip Photo Client-Side (Fast Mobile Upload)
+   ============================================================ */
+async function compressSlipImage(file) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 1280;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          const scale = maxDim / Math.max(width, height);
+          width = Math.round(width * scale);
+          height = Math.round(height * scale);
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+        canvas.toBlob(
+          (blob) => resolve(blob || file),
+          "image/jpeg",
+          0.82
+        );
+      };
+      img.onerror = () => resolve(file);
+      img.src = reader.result;
+    };
+    reader.onerror = () => resolve(file);
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ============================================================
+   Interactive Modal 2: 1-Screen Frictionless Checkout (Auto-Amount QR + Email + Slip)
    ============================================================ */
 function openCheckoutModal(product) {
-  const orderCode = `BL-${product.id.slice(0, 4).toUpperCase()}-${String(Date.now()).slice(-4)}`;
-  const orderMsg = [
-    `สวัสดีครับ BAYTIS LAB`,
-    `ต้องการสั่งซื้อ: ${product.title}`,
-    `ราคา: ${formatBaht(product.price)}`,
-    `รหัสออเดอร์: ${orderCode}`,
-    `อีเมลสำหรับเปิดสิทธิ์เข้าอ่าน: [พิมพ์อีเมล Gmail ของคุณที่นี่]`,
-    `แนบสลิปโอนเงินให้ครับ`
-  ].join("\n");
-
-  const directUrl = getShareUrl(`#product/${product.id}`);
+  const orderCode = `BL-${String(Date.now()).slice(-6)}`;
+  const qrSrc = product.qrImage || BRAND.payment.qrImage;
+  const bookSlug = product.bookSlug || product.id;
 
   const html = `
-    <div class="summary-box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+    <div class="summary-box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:0;">
       <div>
         <div style="font-weight:800;font-size:0.96rem;">${product.title}</div>
-        <div style="font-size:0.8rem;color:var(--muted);">${product.pages} · ${product.format}</div>
+        <div style="font-size:0.78rem;color:var(--muted);">${product.pages}</div>
       </div>
-      <div style="text-align:right;">
-        <div style="font-size:1.3rem;font-weight:800;color:var(--accent);">${formatBaht(product.price)}</div>
-      </div>
+      <div style="font-size:1.35rem;font-weight:800;color:var(--accent);">${formatBaht(product.price)}</div>
     </div>
 
     ${product.checkoutUrl ? `
-      <a href="${product.checkoutUrl}" target="_blank" rel="noopener" class="btn btn-accent btn-block" style="margin-bottom:12px;">
-        ชำระเงินและดาวน์โหลดทันที →
+      <a href="${product.checkoutUrl}" target="_blank" rel="noopener" class="btn btn-accent btn-block">
+        ชำระเงินและเข้าอ่านทันที →
       </a>
     ` : `
-      <div style="margin:14px 0 6px;font-size:0.84rem;font-weight:700;">1. สแกนจ่ายด้วย Thai QR Payment (ทุกธนาคาร)</div>
-      <div class="qr-pay-box">
-        <span class="qr-amount-pill">ระบุยอดโอน ${formatBaht(product.price)}</span>
-        <div class="qr-frame">
-          <img src="${BRAND.payment.qrImage}" alt="BAYTIS LAB Thai QR Payment PromptPay" />
+      <!-- Step 1: Scan Fixed-Amount QR -->
+      <div class="checkout-step-box" style="margin-top:10px;">
+        <div class="checkout-step-title">
+          <span class="step-num-dot">1</span>
+          <span>สแกนจ่าย ${formatBaht(product.price)} ${product.qrFixedAmount ? "(ล็อกยอดเงินอัตโนมัติ)" : "(ระบุยอดตามราคา)"}</span>
         </div>
-        <div style="font-size:0.78rem;color:var(--ink-2);font-weight:600;">
-          ${BRAND.payment.bankLabel} · ${BRAND.payment.promptPayMasked}
-        </div>
-        <a href="${BRAND.payment.qrImage}" download="BAYTISLAB-PromptPay-QR.jpg" class="btn btn-outline btn-sm">
-          บันทึกรูป QR Code (สำหรับสแกนจากมือถือ)
-        </a>
-        <div style="font-size:0.76rem;color:var(--muted);max-width:40ch;">
-          ${BRAND.payment.bankNote}
+        <div class="qr-pay-box" style="margin:0;padding:12px;background:#FFFFFF;">
+          <div class="qr-frame" style="max-width:210px;padding:6px;">
+            <img src="${qrSrc}" alt="Thai QR Payment ${formatBaht(product.price)}" />
+          </div>
+          <a href="${qrSrc}" download="BAYTISLAB-QR-${product.price}.jpg" class="btn btn-outline btn-sm">
+            บันทึกรูป QR Code ลงมือถือ
+          </a>
         </div>
       </div>
+
+      <!-- Step 2: Enter Email + Attach Slip + 1-Tap Submit -->
+      <form id="quickOrderForm" class="checkout-step-box">
+        <div class="checkout-step-title">
+          <span class="step-num-dot">2</span>
+          <span>กรอกอีเมล &amp; แนบสลิป (ไม่ต้องก๊อปข้อความส่งแชท!)</span>
+        </div>
+
+        <div class="field" style="margin-bottom:10px;">
+          <label for="orderEmailInput">อีเมลสำหรับเปิดสิทธิ์เข้าอ่าน (Gmail)</label>
+          <input id="orderEmailInput" class="input" type="email" placeholder="yourname@gmail.com" autocomplete="email" required style="background:#FFFFFF;" />
+        </div>
+
+        <div class="field" style="margin-bottom:12px;">
+          <label>แนบรูปสลิปโอนเงิน</label>
+          <div class="slip-dropzone" id="slipDropzone">
+            <input id="slipFileInput" type="file" accept="image/*" required />
+            <div id="slipDropLabel" style="font-size:0.84rem;font-weight:700;color:var(--accent);">
+              📷 แตะเพื่อเลือกรูปสลิปจากมือถือ
+            </div>
+            <div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">รองรับ JPG / PNG / รูปแคปหน้าจอ</div>
+            <img id="slipPreviewImg" class="slip-preview-img" alt="ตัวอย่างสลิป" />
+          </div>
+        </div>
+
+        <div id="orderFormStatus" style="font-size:0.82rem;font-weight:600;color:#DC2626;margin-bottom:8px;min-height:1.1em;"></div>
+
+        <button id="submitOrderBtn" type="submit" class="btn btn-accent btn-block">
+          ยืนยันการโอน &amp; ขอเปิดสิทธิ์ทันที (${formatBaht(product.price)})
+        </button>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          ${product.readerUrl ? `
+            <a href="${product.readerUrl}" style="font-size:0.78rem;font-weight:700;color:var(--accent);">
+              เคยซื้อแล้ว? เข้าอ่านเลย →
+            </a>
+          ` : `<span></span>`}
+          <a href="${BRAND.links.instagramDm}" target="_blank" rel="noopener" style="font-size:0.76rem;color:var(--muted);">
+            ติดปัญหา? ทัก IG @baytislab
+          </a>
+        </div>
+      </form>
     `}
-
-    <div style="font-size:0.84rem;font-weight:700;margin-top:14px;">2. กดส่งข้อความออเดอร์ + อีเมลของคุณ + สลิป เพื่อเปิดสิทธิ์อ่านทันที</div>
-    <div class="order-preview">${orderMsg}</div>
-
-    <div style="display:grid;grid-template-columns:1fr;gap:8px;">
-      <button class="btn btn-accent btn-block" id="orderViaIgBtn">คัดลอกออเดอร์ &amp; ส่งสลิปทางแชท IG (@baytislab)</button>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button class="btn btn-line btn-sm" id="orderViaLineBtn">หรือส่งทาง LINE OA</button>
-        <button class="btn btn-outline btn-sm" id="copyDirectBookLinkBtn">คัดลอกลิงก์หนังสือนี้</button>
-      </div>
-      ${product.readerUrl ? `
-        <a href="${product.readerUrl}" class="btn btn-ghost btn-sm btn-block" style="color:var(--accent);">
-          ได้รับสิทธิ์แล้ว? เข้าสู่ระบบเปิดอ่านหนังสือ →
-        </a>
-      ` : ""}
-    </div>
   `;
 
   openModal({
-    eyebrow: `ORDER · ${product.badge}`,
-    title: "สั่งซื้อและรับไฟล์ดิจิทัล",
+    eyebrow: `QUICK CHECKOUT · ${orderCode}`,
+    title: "สั่งซื้อใน 2 ขั้นตอนง่ายๆ",
     html
   });
 
-  $("#orderViaIgBtn")?.addEventListener("click", async () => {
-    await copyText(orderMsg, "คัดลอกออเดอร์แล้ว! กำลังเปิดแชท IG กดวางส่งได้เลย");
-    window.open(BRAND.links.instagramDm, "_blank", "noopener");
+  const slipInput = $("#slipFileInput");
+  const slipPreview = $("#slipPreviewImg");
+  const slipLabel = $("#slipDropLabel");
+  const form = $("#quickOrderForm");
+  const statusEl = $("#orderFormStatus");
+  const submitBtn = $("#submitOrderBtn");
+
+  slipInput?.addEventListener("change", () => {
+    const file = slipInput.files?.[0];
+    if (!file) return;
+    slipLabel.textContent = `✓ เลือกรูปแล้ว: ${file.name.slice(0, 26)}`;
+    const url = URL.createObjectURL(file);
+    slipPreview.src = url;
+    slipPreview.style.display = "block";
   });
 
-  $("#orderViaLineBtn")?.addEventListener("click", async () => {
-    await copyText(orderMsg, "คัดลอกออเดอร์แล้ว กำลังเปิด LINE OA...");
-    window.open(BRAND.links.lineGeneral, "_blank", "noopener");
-  });
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("#orderEmailInput").value.trim().toLowerCase();
+    const file = slipInput.files?.[0];
+    if (!email || !file) {
+      statusEl.textContent = "กรุณากรอกอีเมลและแนบรูปสลิปก่อนกดส่งครับ";
+      return;
+    }
 
-  $("#copyDirectBookLinkBtn")?.addEventListener("click", () => {
-    copyText(directUrl, "คัดลอกลิงก์ตรงของหนังสือเล่มนี้แล้ว!");
+    if (!supabase) {
+      statusEl.textContent = "ระบบหลังบ้านยังไม่พร้อมใช้งาน กรุณาทักแชท IG @baytislab ครับ";
+      return;
+    }
+
+    statusEl.textContent = "";
+    submitBtn.disabled = true;
+    submitBtn.textContent = "กำลังส่งสลิปและแจ้งเปิดสิทธิ์...";
+
+    try {
+      const compressed = await compressSlipImage(file);
+      const slipPath = `${bookSlug}/${orderCode}-${Date.now()}.jpg`;
+
+      const { error: upErr } = await supabase.storage
+        .from("payment-slips")
+        .upload(slipPath, compressed, { contentType: "image/jpeg", upsert: false });
+
+      if (upErr) throw new Error(`อัปโหลดสลิปไม่สำเร็จ: ${upErr.message}`);
+
+      const { error: insErr } = await supabase.from("orders").insert({
+        order_code: orderCode,
+        book_slug: bookSlug,
+        book_title: product.title,
+        amount: product.price,
+        buyer_email: email,
+        slip_path: slipPath,
+        status: "pending"
+      });
+
+      if (insErr) throw new Error(`บันทึกคำสั่งซื้อไม่สำเร็จ: ${insErr.message}`);
+
+      // Pre-save buyer email & order code locally so Member Reader auto-fills it on this phone!
+      try {
+        localStorage.setItem(`baytislab_${bookSlug}_buyer_email`, email);
+        localStorage.setItem(`baytislab_${bookSlug}_access_code`, orderCode);
+      } catch {}
+
+      // Show clean Success Screen
+      $("#modalEyebrow").textContent = `ORDER RECEIVED · ${orderCode}`;
+      $("#modalTitle").textContent = "ส่งสลิปเรียบร้อยแล้ว!";
+      $("#modalBody").innerHTML = `
+        <div class="checkout-success-box">
+          <div class="success-check-circle">✓</div>
+          <div style="font-size:1.05rem;font-weight:800;color:var(--ink);">ได้รับหลักฐานการโอนของคุณแล้วครับ</div>
+          <div class="summary-box" style="width:100%;text-align:left;margin:4px 0;">
+            <div><strong>หนังสือ:</strong> ${product.title}</div>
+            <div><strong>ยอดโอน:</strong> ${formatBaht(product.price)}</div>
+            <div><strong>อีเมล:</strong> ${email}</div>
+            <div><strong>รหัสปลดล็อกของคุณ:</strong> <span style="color:var(--accent);font-weight:800;font-size:1.05rem;">${orderCode}</span></div>
+          </div>
+          <p style="margin:0;font-size:0.86rem;color:var(--ink-2);">
+            ระบบบันทึกรหัสปลดล็อกไว้ในเครื่องนี้ให้แล้ว! เมื่อทาง BAYTIS LAB กดอนุมัติสลิป (ปกติ 5–15 นาที) กดปุ่มด้านล่างเพื่อเข้าอ่านได้เลย <strong>ไม่ต้องรอรหัสทางอีเมล</strong>
+          </p>
+          ${product.readerUrl ? `
+            <a href="${product.readerUrl}" class="btn btn-accent btn-block">
+              ไปหน้าเข้าอ่านหนังสือ (Member Reader) →
+            </a>
+          ` : ""}
+          <a href="${BRAND.links.instagramDm}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            ต้องการเปิดสิทธิ์ด่วน? ทักแจ้งรหัส ${orderCode} ทางแชท IG
+          </a>
+        </div>
+      `;
+      showToast("ส่งสลิปเรียบร้อยแล้ว!");
+    } catch (err) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = `ยืนยันการโอน & ขอเปิดสิทธิ์ทันที (${formatBaht(product.price)})`;
+      statusEl.textContent = err.message || "เกิดข้อผิดพลาด กรุณาลองใหม่หรือส่งทางแชท IG ครับ";
+    }
   });
 }
 

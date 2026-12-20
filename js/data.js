@@ -21,12 +21,16 @@ export const BRAND = {
     instagramDm: "https://ig.me/m/baytislab",
     recoveryVideoId: "i9aDYJlFRaM"
   },
+  supabase: {
+    url: "https://mxmydpcpljzoobtgkhuu.supabase.co",
+    publishableKey: "sb_publishable_bcQWCul4ML4yiRN_pXyqbQ_cYDdFYAj"
+  },
   // ตั้งค่าการรับชำระเงินสำหรับขาย E-Book (ฟรี 0% ค่าธรรมเนียมผ่าน Thai QR PromptPay)
   payment: {
     qrImage: "./assets/promptpay-qr.jpg",
     bankLabel: "SCB · Thai QR Payment (PromptPay)",
     promptPayMasked: "x-xxxx-xxxx992-1",
-    bankNote: "สแกนหรือบันทึกรูป QR เพื่อโอนผ่านแอปธนาคาร แล้วส่งสลิปพร้อมอีเมล (Gmail) ทางแชท IG @baytislab เพื่อเปิดสิทธิ์เข้าอ่านใน Member Reader ทันที"
+    bankNote: "สแกนจ่ายแล้วแนบสลิปพร้อมอีเมลด้านล่างเพื่อเปิดสิทธิ์เข้าอ่านทันที"
   }
 };
 
@@ -158,12 +162,15 @@ export const RECOVER_SERVICE = {
 export const PRODUCTS = [
   {
     id: "ig-fatloss-mini",
+    bookSlug: "fatloss",
     category: "mini",
     badge: "POCKET GUIDE · พร้อมอ่าน",
     featured: true,
     bestseller: true,
     comingSoon: false,
     readerUrl: "./ebooks/fatloss/",
+    qrImage: "./assets/qr-fatloss-99.jpg",
+    qrFixedAmount: true,
     title: "ลดไขมันฉบับคนไม่มีเวลา",
     subtitle: "คู่มือพกพา 11 หน้า อ่านง่ายบนมือถือ วางแผนกิน + จัดจาน 2:1:1 + โพยโปรตีน + ตารางเวท 30 นาที + เช็กลิสต์ 4 สัปดาห์ติ๊กได้จริง",
     price: 99,
