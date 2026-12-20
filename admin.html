@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>BAYTIS LAB — Owner Order Approval</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css?v=7" />
+  <style>
+    body { padding-bottom: 48px; }
+    .admin-wrap { max-width: 900px; margin: 0 auto; padding: 24px 18px 48px; }
+    .login-card {
+      max-width: 400px; margin: 54px auto; background: #FFFFFF;
+      border: 1px solid var(--border); border-radius: 24px; padding: 30px 24px;
+      text-align: center; box-shadow: var(--shadow-md);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .order-card {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow-xs);
+      display: grid; grid-template-columns: 1fr; gap: 16px;
+    }
+    @media (min-width: 680px) {
+      .order-card { grid-template-columns: 170px 1fr; align-items: start; }
+    }
+    .slip-thumb {
+      width: 100%; max-height: 240px; object-fit: contain; border-radius: 12px;
+      border: 1px solid var(--border); background: #F8FAFC; cursor: zoom-in;
+    }
+    .status-pill {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
+    }
+    .status-pill.pending { background: #FEF3C7; color: #B45309; }
+    .status-pill.approved { background: #DCFCE7; color: #15803D; }
+    .status-pill.rejected { background: #FEE2E2; color: #DC2626; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-mark">
+        <img src="./assets/brand-avatar.jpg" alt="BAYTIS LAB" />
+        <span class="brand-mark-text">
+          <span class="brand-mark-title">BAYTIS LAB ADMIN</span>
+          <span class="brand-mark-sub">1-CLICK ORDER &amp; SLIP APPROVAL</span>
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <button id="refreshBtn" class="btn btn-outline btn-sm hidden">รีเฟรช</button>
+        <button id="logoutBtn" class="btn btn-ghost btn-sm hidden">ออกจากระบบ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <!-- Owner Login View (Email + Admin PIN — Zero Email Rate Limit!) -->
+    <div id="adminLoginView" class="login-card">
+      <span class="eyebrow" style="margin:0 auto;">OWNER ONLY</span>
+      <h2 style="margin:4px 0 0;font-size:1.25rem;">เข้าสู่ระบบหลังบ้านร้านค้า</h2>
+      <p style="margin:0;font-size:0.84rem;color:var(--muted);">ไม่ต้องรอรหัสอีเมล — กรอกอีเมลเจ้าของร้านและรหัสผ่าน Admin ได้เลย</p>
+
+      <form id="adminLoginForm" style="display:flex;flex-direction:column;gap:10px;margin-top:6px;">
+        <input id="adminEmailInput" class="input" type="email" placeholder="อีเมลเจ้าของร้าน" autocomplete="email" required />
+        <input id="adminPinInput" class="input" type="password" placeholder="รหัสผ่าน Admin" autocomplete="current-password" required />
+        <button id="adminSubmitBtn" type="submit" class="btn btn-accent btn-block">เข้าสู่ระบบหลังบ้าน</button>
+      </form>
+
+      <div id="adminLoginStatus" style="font-size:0.82rem;font-weight:600;color:#DC2626;min-height:1.2em;"></div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="adminDashView" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+        <div>
+          <span class="eyebrow">ORDERS &amp; BUYER ACCESS</span>
+          <h1 style="margin:6px 0 0;font-size:1.55rem;">รายการแจ้งโอน &amp; เปิดสิทธิ์ 1 คลิก</h1>
+        </div>
+        <div class="filter-pills" id="orderFilterPills">
+          <button class="filter-pill active" data-status="pending">รอตรวจสลิป</button>
+          <button class="filter-pill" data-status="approved">อนุมัติแล้ว</button>
+          <button class="filter-pill" data-status="all">ทั้งหมด</button>
+        </div>
+      </div>
+
+      <!-- Quick Manual Grant -->
+      <div class="card" style="margin-bottom:20px;padding:16px 20px;">
+        <form id="manualGrantForm" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <strong style="font-size:0.86rem;">เปิดสิทธิ์ด่วน:</strong>
+          <input id="manualEmail" class="input" type="email" placeholder="อีเมลลูกค้า (Gmail)" required style="flex:1;min-width:180px;background:#fff;" />
+          <input id="manualCode" class="input" type="text" placeholder="รหัสปลดล็อก (ว่างไว้สุ่มให้)" style="width:180px;background:#fff;text-transform:uppercase;" />
+          <select id="manualSlug" class="select" style="width:auto;background:#fff;">
+            <option value="fatloss">เล่ม 1: ลดไขมัน (fatloss)</option>
+          </select>
+          <button type="submit" class="btn btn-primary btn-sm">+ เปิดสิทธิ์ &amp; คัดลอกรหัส</button>
+        </form>
+      </div>
+
+      <div id="ordersList"></div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+    const supabase = createClient(
+      "https://mxmydpcpljzoobtgkhuu.supabase.co",
+      "sb_publishable_bcQWCul4ML4yiRN_pXyqbQ_cYDdFYAj"
+    );
+
+    const loginView = document.getElementById("adminLoginView");
+    const dashView = document.getElementById("adminDashView");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    const loginStatus = document.getElementById("adminLoginStatus");
+    const ordersList = document.getElementById("ordersList");
+    const toastEl = document.getElementById("toast");
+
+    let activeFilter = "pending";
+    let allOrders = [];
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function fmtDate(iso) {
+      try {
+        return new Date(iso).toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" });
+      } catch { return iso; }
+    }
+
+    function showDashboard() {
+      loginView.classList.add("hidden");
+      dashView.classList.remove("hidden");
+      refreshBtn.classList.remove("hidden");
+      logoutBtn.classList.remove("hidden");
+      loadOrders();
+    }
+
+    function showLogin() {
+      loginView.classList.remove("hidden");
+      dashView.classList.add("hidden");
+      refreshBtn.classList.add("hidden");
+      logoutBtn.classList.add("hidden");
+    }
+
+    async function ensureSession() {
+      const { data } = await supabase.auth.getSession();
+      if (data?.session) return data.session;
+      const { data: anon, error } = await supabase.auth.signInAnonymously();
+      if (error || !anon?.session) throw new Error("กรุณาเปิด Allow anonymous sign-ins ใน Supabase ก่อนครับ");
+      return anon.session;
+    }
+
+    async function loadOrders() {
+      ordersList.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">กำลังโหลดรายการคำสั่งซื้อ...</div>`;
+
+      const { data, error } = await supabase
+        .from("orders")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(100);
+
+      if (error) {
+        showLogin();
+        return;
+      }
+
+      allOrders = data || [];
+      await renderOrders();
+    }
+
+    async function renderOrders() {
+      const list = activeFilter === "all"
+        ? allOrders
+        : allOrders.filter((o) => o.status === activeFilter);
+
+      if (!list.length) {
+        ordersList.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:36px;">ยังไม่มีรายการในหมวดนี้ครับ</div>`;
+        return;
+      }
+
+      const slipPaths = list.map((o) => o.slip_path).filter(Boolean);
+      const urlMap = {};
+      if (slipPaths.length) {
+        const { data: signed } = await supabase.storage
+          .from("payment-slips")
+          .createSignedUrls(slipPaths, 3600);
+        if (Array.isArray(signed)) {
+          signed.forEach((item, i) => {
+            if (item?.signedUrl) urlMap[slipPaths[i]] = item.signedUrl;
+          });
+        }
+      }
+
+      ordersList.innerHTML = list.map((o) => {
+        const slipUrl = o.slip_path ? urlMap[o.slip_path] : "";
+        const statusText = o.status === "approved" ? "อนุมัติแล้ว ✓" : o.status === "rejected" ? "ปฏิเสธ" : "รอตรวจสลิป";
+        return `
+          <div class="order-card">
+            <div>
+              ${slipUrl
+                ? `<a href="${slipUrl}" target="_blank" rel="noopener"><img src="${slipUrl}" class="slip-thumb" alt="สลิป ${o.order_code}" /></a>`
+                : `<div class="slip-thumb" style="height:140px;display:grid;place-items:center;font-size:0.8rem;color:var(--muted);">ไม่มีรูปสลิป</div>`
+              }
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="status-pill ${o.status}">${statusText}</span>
+                <span style="font-size:0.78rem;color:var(--muted);">${fmtDate(o.created_at)}</span>
+              </div>
+              <div style="font-size:1.05rem;font-weight:800;">${o.book_title} · <span style="color:var(--accent);">฿${o.amount}</span></div>
+              <div style="font-size:0.9rem;">
+                <strong>อีเมล:</strong> <span style="color:var(--accent);font-weight:700;">${o.buyer_email}</span><br/>
+                <strong>รหัสปลดล็อก:</strong> <code>${o.order_code}</code>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">
+                ${o.status !== "approved" ? `
+                  <button class="btn btn-line btn-sm" data-approve-id="${o.id}" data-email="${o.buyer_email}" data-code="${o.order_code}" data-slug="${o.book_slug}">
+                    ✓ อนุมัติ &amp; เปิดสิทธิ์ทันที
+                  </button>
+                  <button class="btn btn-outline btn-sm" data-reject-id="${o.id}" style="color:#DC2626;">ปฏิเสธ</button>
+                ` : `
+                  <button class="btn btn-outline btn-sm" data-copy-reply="${o.buyer_email}" data-copy-code="${o.order_code}">คัดลอกรหัสส่งให้ลูกค้า</button>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    ordersList.addEventListener("click", async (e) => {
+      const approveBtn = e.target.closest("[data-approve-id]");
+      if (approveBtn) {
+        const id = approveBtn.dataset.approveId;
+        const email = approveBtn.dataset.email.trim().toLowerCase();
+        const code = approveBtn.dataset.code.trim().toUpperCase();
+        const slug = approveBtn.dataset.slug || "fatloss";
+        approveBtn.disabled = true;
+        approveBtn.textContent = "กำลังเปิดสิทธิ์...";
+
+        const { error: buyErr } = await supabase
+          .from("allowed_buyers")
+          .upsert({ email, book_slug: slug, access_code: code, note: "Approved via Admin" }, { onConflict: "email,book_slug" });
+
+        if (buyErr) {
+          showToast(`เปิดสิทธิ์ไม่สำเร็จ: ${buyErr.message}`);
+          approveBtn.disabled = false;
+          approveBtn.textContent = "✓ อนุมัติ & เปิดสิทธิ์ทันที";
+          return;
+        }
+
+        await supabase.from("orders").update({ status: "approved" }).eq("id", id);
+        showToast(`เปิดสิทธิ์ ${email} (รหัส ${code}) เรียบร้อย!`);
+        loadOrders();
+        return;
+      }
+
+      const rejectBtn = e.target.closest("[data-reject-id]");
+      if (rejectBtn) {
+        await supabase.from("orders").update({ status: "rejected" }).eq("id", rejectBtn.dataset.rejectId);
+        showToast("เปลี่ยนสถานะเป็นปฏิเสธแล้ว");
+        loadOrders();
+        return;
+      }
+
+      const copyBtn = e.target.closest("[data-copy-reply]");
+      if (copyBtn) {
+        const email = copyBtn.dataset.copyReply;
+        const code = copyBtn.dataset.copyCode;
+        const msg = `เปิดสิทธิ์ E-Book "ลดไขมันฉบับคนไม่มีเวลา" ให้เรียบร้อยแล้วครับ!\nเข้าอ่านได้ที่: https://baytislab.github.io/ebooks/fatloss/\nอีเมล: ${email}\nรหัสปลดล็อก: ${code} 💛`;
+        await navigator.clipboard.writeText(msg);
+        showToast("คัดลอกข้อความ+รหัสปลดล็อกแล้ว!");
+      }
+    });
+
+    document.getElementById("manualGrantForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("manualEmail").value.trim().toLowerCase();
+      const rawCode = document.getElementById("manualCode").value.trim().toUpperCase();
+      const code = rawCode || `BL-${String(Date.now()).slice(-6)}`;
+      const slug = document.getElementById("manualSlug").value;
+
+      const { error } = await supabase
+        .from("allowed_buyers")
+        .upsert({ email, book_slug: slug, access_code: code, note: "Manual grant" }, { onConflict: "email,book_slug" });
+
+      if (error) {
+        showToast(`ผิดพลาด: ${error.message}`);
+        return;
+      }
+
+      const msg = `เปิดสิทธิ์ E-Book "ลดไขมันฉบับคนไม่มีเวลา" ให้แล้วครับ!\nเข้าอ่านที่: https://baytislab.github.io/ebooks/fatloss/\nอีเมล: ${email}\nรหัสปลดล็อก: ${code}`;
+      try { await navigator.clipboard.writeText(msg); } catch {}
+      document.getElementById("manualEmail").value = "";
+      document.getElementById("manualCode").value = "";
+      showToast(`เปิดสิทธิ์แล้ว! คัดลอกรหัส ${code} ให้แล้ว`);
+    });
+
+    document.getElementById("orderFilterPills").addEventListener("click", (e) => {
+      const pill = e.target.closest(".filter-pill");
+      if (!pill) return;
+      activeFilter = pill.dataset.status;
+      document.querySelectorAll("#orderFilterPills .filter-pill").forEach((p) => {
+        p.classList.toggle("active", p === pill);
+      });
+      renderOrders();
+    });
+
+    adminLoginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("adminEmailInput").value.trim().toLowerCase();
+      const pin = document.getElementById("adminPinInput").value.trim();
+      loginStatus.textContent = "กำลังตรวจสอบ...";
+      try {
+        await ensureSession();
+        const { data: res, error } = await supabase.rpc("claim_admin_access", { p_email: email, p_pin: pin });
+        if (error) throw new Error(error.message);
+        if (!res || !res.ok) throw new Error(res?.error || "รหัสไม่ถูกต้อง");
+        loginStatus.textContent = "";
+        showDashboard();
+      } catch (err) {
+        loginStatus.textContent = err.message;
+      }
+    });
+
+    refreshBtn.addEventListener("click", loadOrders);
+    logoutBtn.addEventListener("click", async () => {
+      await supabase.auth.signOut();
+      showLogin();
+    });
+
+    // Boot: check if already unlocked as admin
+    (async function boot() {
+      const { data } = await supabase.auth.getSession();
+      if (data?.session) {
+        const { data: s } = await supabase
+          .from("active_reader_sessions")
+          .select("is_admin")
+          .eq("user_id", data.session.user.id)
+          .eq("is_admin", true)
+          .maybeSingle();
+        if (s?.is_admin) {
+          showDashboard();
+          return;
+        }
+      }
+      showLogin();
+    })();
+  </script>
+</body>
+</html>
