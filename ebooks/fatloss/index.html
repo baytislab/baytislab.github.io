@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/pages.css?v=2" />
-  <link rel="stylesheet" href="./css/reader.css?v=2" />
+  <link rel="stylesheet" href="./css/pages.css?v=3" />
+  <link rel="stylesheet" href="./css/reader.css?v=3" />
 </head>
 <body class="mode-page reader-locked">
 
@@ -30,49 +30,27 @@
         <p style="margin-top:6px;">รอสักครู่นะครับ กำลังเชื่อมต่อบัญชีผู้อ่านของคุณ</p>
       </div>
 
-      <!-- Step 1: Enter Email -->
+      <!-- Step 1: Enter Email + Access Code (No Email OTP Needed, Zero Rate Limit!) -->
       <div id="stepEmail" class="auth-step hidden">
         <h1>ลดไขมันฉบับคนไม่มีเวลา</h1>
-        <p style="margin-top:6px;">กรอกอีเมลที่คุณแจ้งไว้ตอนสั่งซื้อ เพื่อรับลิงก์หรือรหัส 6 หลักสำหรับปลดล็อกหนังสือ</p>
+        <p style="margin-top:6px;">กรอกอีเมลและรหัสปลดล็อกที่ได้รับหลังสั่งซื้อ เพื่อเข้าอ่านหนังสือทันที</p>
 
-        <form id="emailForm" class="auth-form" style="margin-top:16px;">
-          <label class="auth-label" for="buyerEmailInput">อีเมลที่ลงทะเบียนสิทธิ์</label>
+        <form id="unlockForm" class="auth-form" style="margin-top:16px;">
+          <label class="auth-label" for="buyerEmailInput">อีเมลที่ลงทะเบียนสิทธิ์ (Gmail)</label>
           <input id="buyerEmailInput" class="auth-input" type="email" placeholder="example@gmail.com" autocomplete="email" required />
-          <div id="emailStatus" class="auth-status"></div>
-          <button id="sendOtpBtn" type="submit" class="auth-btn">ส่งรหัสเข้าอ่านไปที่อีเมล</button>
+
+          <label class="auth-label" for="accessCodeInput" style="margin-top:4px;">รหัสปลดล็อก / รหัสออเดอร์</label>
+          <input id="accessCodeInput" class="auth-input" type="text" placeholder="เช่น BL-470176" autocomplete="off" required style="text-transform:uppercase;font-weight:700;letter-spacing:0.06em;" />
+
+          <div id="unlockStatus" class="auth-status"></div>
+          <button id="unlockBtn" type="submit" class="auth-btn">ปลดล็อกและเปิดอ่านทันที</button>
         </form>
 
         <div class="auth-divider"></div>
-        <p style="font-size:0.8rem;">ยังไม่ได้สั่งซื้อเล่มนี้?</p>
-        <a href="../../index.html#product/ig-fatloss-mini" class="auth-btn secondary" style="margin-top:8px;">ดูรายละเอียด &amp; สั่งซื้อ (฿99)</a>
-      </div>
-
-      <!-- Step 2: Enter OTP or Click Magic Link -->
-      <div id="stepOtp" class="auth-step hidden">
-        <h1>ตรวจสอบอีเมลของคุณ</h1>
-        <p style="margin-top:6px;">
-          เราส่งรหัสไปที่ <strong id="sentEmailDisplay"></strong> แล้ว<br />
-          คุณสามารถ <strong>กดลิงก์ในอีเมล</strong> หรือ <strong>กรอกรหัส 6 หลัก</strong> ด้านล่างได้เลย
-        </p>
-
-        <form id="otpForm" class="auth-form" style="margin-top:14px;">
-          <label class="auth-label" for="otpInput">รหัสยืนยัน 6 หลัก (ถ้ามีในอีเมล)</label>
-          <input id="otpInput" class="auth-input otp-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="000000" autocomplete="one-time-code" required />
-          <div id="otpStatus" class="auth-status"></div>
-          <button id="verifyOtpBtn" type="submit" class="auth-btn">ยืนยันและเปิดอ่านหนังสือ</button>
-          <button id="backToEmailBtn" type="button" class="auth-btn secondary">เปลี่ยนอีเมล / ส่งรหัสใหม่</button>
-        </form>
-      </div>
-
-      <!-- Step 3: Logged in, but NOT in allowed_buyers -->
-      <div id="stepDenied" class="auth-step hidden">
-        <h1>อีเมลนี้ยังไม่มีสิทธิ์เข้าถึง</h1>
-        <div style="margin:10px 0;"><span id="deniedEmailBadge" class="buyer-email-pill"></span></div>
-        <p>หากคุณชำระเงินแล้ว กรุณาส่งสลิปพร้อมอีเมลนี้มาทางแชท IG <strong>@baytislab</strong> เพื่อเปิดสิทธิ์เข้าอ่านทันทีครับ</p>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
-          <a href="https://ig.me/m/baytislab" target="_blank" rel="noopener" class="auth-btn">แจ้งเปิดสิทธิ์ทางแชท IG (@baytislab)</a>
-          <a href="../../index.html#product/ig-fatloss-mini" class="auth-btn secondary">สั่งซื้อเล่มนี้ (฿99)</a>
-          <button id="deniedSignOutBtn" type="button" class="auth-btn secondary">ลองใช้อีเมลอื่น</button>
+        <p style="font-size:0.8rem;">ยังไม่ได้สั่งซื้อ หรือจำรหัสปลดล็อกไม่ได้?</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+          <a href="../../index.html#product/ig-fatloss-mini" class="auth-btn secondary" style="font-size:0.82rem;">สั่งซื้อ (฿99)</a>
+          <a href="https://ig.me/m/baytislab" target="_blank" rel="noopener" class="auth-btn secondary" style="font-size:0.82rem;">ทัก IG @baytislab</a>
         </div>
       </div>
     </div>
@@ -153,6 +131,6 @@
   <!-- Toast -->
   <div id="readerToast" class="reader-toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/reader.js?v=2"></script>
+  <script type="module" src="./js/reader.js?v=3"></script>
 </body>
 </html>
