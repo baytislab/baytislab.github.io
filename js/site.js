@@ -4,7 +4,7 @@
    to data.js appears automatically with 1-Screen Supabase Checkout!
    ============================================================ */
 
-import { BRAND, PRODUCTS } from "./data.js?v=8";
+import { BRAND, PRODUCTS } from "./data.js?v=9";
 
 const IG_USERNAME = "baytislab";
 const LINE_OA_ID = "@baytislab";

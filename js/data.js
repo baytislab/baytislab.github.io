@@ -248,32 +248,44 @@ export const PRODUCTS = [
   },
   {
     id: "ig-gym-starter-mini",
+    bookSlug: "gym-starter",
     category: "mini",
-    badge: "COMING SOON",
-    featured: false,
+    badge: "POCKET GUIDE · พร้อมอ่าน",
+    featured: true,
     bestseller: false,
-    comingSoon: true,
+    comingSoon: false,
+    readerUrl: "./ebooks/gym-starter/",
+    qrImage: "./assets/qr-gym-starter-99.jpg",
+    qrFixedAmount: true,
     title: "ตารางเวทมือใหม่ 3 วัน/สัปดาห์",
-    subtitle: "เข้ายิมแบบไม่หลงทาง รู้ทันทีว่าต้องเล่นท่าไหน กี่เซ็ต พักกี่นาที",
+    subtitle: "คู่มือพกพา 12 หน้า เข้าฟิตเนสแบบไม่หลงทาง 6 รูปแบบท่าหลัก + Day A/B/C + ตัวจับเวลาพักในหน้า + Double Progression + เช็กลิสต์ 4 สัปดาห์ติ๊กได้จริง",
     price: 99,
     originalPrice: 149,
-    pages: "12 หน้า · PDF มือถือ",
+    pages: "12 หน้า · Member Web Reader + จับเวลาพัก + เช็กลิสต์ 4 สัปดาห์",
     format: "9:16 Mobile Ready",
-    coverImage: "./assets/cover-ig-gym-starter-mini.jpg",
-    accent: "#1D4ED8",
+    coverImage: "./assets/cover-ig-gym-starter-mini.jpg?v=2",
+    accent: "#FACC15",
     coverTag: "POCKET GUIDE 03",
     coverLine1: "3-DAY GYM",
     coverLine2: "STARTER SHEET",
     checkoutUrl: "",
     highlights: [
-      "โครงสร้าง Full Body 3 วัน (จันทร์-พุธ-ศุกร์) ที่ได้ผลจริงตามงานวิจัย",
-      "วิธีเลือกน้ำหนักด้วย RPE ไม่หนักเกินจนเจ็บ ไม่เบาเกินจนไม่พัฒนา",
-      "เช็กลิสต์ Warm-up 5 นาทีก่อนยกเวททุกครั้ง"
+      "โครงสร้าง Full Body 3 วัน (Day A / B / C) พร้อมภาพมาสคอตสาธิตท่าแตะซูมได้และปุ่มจับเวลาพักในตาราง",
+      "วิธีเลือกน้ำหนักด้วยสเกล RPE 7–8 + สูตรวอร์มอัป 5 นาที + หลักเพิ่มน้ำหนัก Double Progression แบบไม่เจ็บ",
+      "เทคนิค Tempo 2-0-1, การหายใจ Bracing, แนวทางโปรตีน/การนอน + เช็กลิสต์ 4 สัปดาห์ติ๊กเก็บประวัติบนคลาวด์"
     ],
     sampleChapters: [
       {
-        title: "หน้า 01 · ทำไมมือใหม่ควรเริ่มที่ Full Body 3 วัน/สัปดาห์?",
-        body: "งานวิจัยด้าน Resistance Training ชี้ว่าความถี่ 2–3 ครั้ง/กล้ามเนื้อ/สัปดาห์ ช่วยให้ระบบประสาทเรียนรู้ท่ายกได้ไวกว่าการแยกเล่นส่วนละ 1 วัน และมีเวลาพักฟื้นเพียงพอ"
+        title: "หน้า 02 · ทำไมมือใหม่ควรเริ่มที่ Full Body 3 วัน/สัปดาห์?",
+        body: "ฝึกท่าหลักในรูปแบบเดิม 2–3 ครั้ง/สัปดาห์ ช่วยให้ระบบประสาทจำฟอร์มได้ไวกว่าการแยกเล่นส่วนละ 1 วัน พร้อมจังหวะพักซ่อมแซมกล้ามเนื้อ 48 ชั่วโมงพอดี"
+      },
+      {
+        title: "หน้า 03 · จำ 6 รูปแบบท่าหลัก แล้วจะไม่หลงทางในยิม",
+        body: "Squat · Hinge · Push แนวนอน · Pull แนวนอน · Push แนวตั้ง · Pull แนวตั้ง — ถ้าเครื่องไหนไม่ว่าง สลับใช้ท่าอื่นในรูปแบบเดียวกันได้ทันที"
+      },
+      {
+        title: "หน้า 06–08 · ตารางฝึก Day A / B / C พร้อมตัวจับเวลาพักในตัว",
+        body: "ระบุครบทั้งท่าฝึก เซ็ต × ครั้ง ระดับ RPE และเวลาพัก แค่แตะปุ่มเวลาพัก (เช่น 2 นาที / 90 วิ / 60 วิ) ในตารางก็เริ่มนับถอยหลังได้ทันที"
       }
     ]
   },
