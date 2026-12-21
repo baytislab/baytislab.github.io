@@ -1,0 +1,607 @@
+/* ============================================================
+   BAYTISLAB — Book 03: ตารางเวทมือใหม่ 3 วัน/สัปดาห์
+   Exact 9:16 (540 × 960) Editorial Page Styles (Scoped to .sheet .paper)
+   Theme: Carbon Black (#0B0B0D) · Electric Yellow (#FACC15) · Clean White
+   ============================================================ */
+
+@font-face {
+  font-family: "Thai";
+  src: url("../assets/thai.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.sheet {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 18px 44px rgba(11, 11, 13, 0.16);
+  background: #FFFFFF;
+}
+
+.sheet .paper {
+  --ink: #0B0B0D;
+  --yellow: #FACC15;
+  --gold: #CA8A04;
+  --mist: #F6F7F9;
+  --line: #E4E7EC;
+  --muted: #49505C;
+  width: 540px;
+  height: 960px;
+  position: relative;
+  transform-origin: 0 0;
+  background: #FFFFFF;
+  color: var(--ink);
+  font: 450 19px/1.48 "Thai", "Plus Jakarta Sans", Arial, sans-serif;
+  padding: 30px 32px 0;
+  overflow: hidden;
+}
+
+.sheet .paper * {
+  box-sizing: border-box;
+}
+
+.sheet .paper header,
+.sheet .paper footer,
+.sheet .paper .mast,
+.sheet .paper .brand,
+.sheet .paper .weekline,
+.sheet .paper .caption,
+.sheet .paper .daylinks,
+.sheet .paper .weeks,
+.sheet .paper .score,
+.sheet .paper .axis {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet .paper header,
+.sheet .paper footer,
+.sheet .paper .brand {
+  font: bold 14px/1.25 "Plus Jakarta Sans", Arial, sans-serif;
+  letter-spacing: 0.7px;
+}
+
+.sheet .paper header {
+  padding: 0 0 15px;
+  border-bottom: 2px solid var(--line);
+}
+
+.sheet .paper header::before,
+.sheet .paper .mast::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 18px;
+  transform: skewX(-18deg);
+  background: var(--yellow);
+  margin-right: 17px;
+  box-shadow: 5px 0 0 #FFFFFF, 8px 0 0 var(--yellow);
+}
+
+.sheet .paper header::after {
+  content: "BAYTISLAB";
+  font: italic 900 15px "Plus Jakarta Sans", Arial, sans-serif;
+  margin-left: auto;
+}
+
+.sheet .paper footer {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 23px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.sheet .paper footer span {
+  color: var(--ink);
+  border-bottom: 4px solid var(--yellow);
+}
+
+.sheet .paper h1,
+.sheet .paper h2,
+.sheet .paper h3,
+.sheet .paper p,
+.sheet .paper ul {
+  margin: 0;
+}
+
+.sheet .paper h2 {
+  font-size: 33px;
+  letter-spacing: -0.8px;
+  line-height: 1.35;
+  margin: 21px 0 15px;
+  font-weight: 820;
+}
+
+.sheet .paper h3 {
+  font-size: 22px;
+  line-height: 1.35;
+  margin-bottom: 5px;
+}
+
+.sheet .paper mark {
+  background: linear-gradient(transparent 59%, var(--yellow) 59%, var(--yellow) 88%, transparent 88%);
+  color: inherit;
+}
+
+.sheet .paper small {
+  font-size: 16px;
+  color: var(--muted);
+  display: block;
+  margin: 10px 0 0;
+}
+
+.sheet .paper a {
+  color: inherit;
+}
+
+.sheet .paper img {
+  object-fit: contain;
+  display: block;
+  width: 100%;
+  margin: 15px auto;
+  cursor: zoom-in;
+  -webkit-user-drag: none;
+}
+
+.sheet .paper aside,
+.sheet .paper .tech,
+.sheet .paper .scale > div {
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 17px 19px;
+  margin-top: 18px;
+}
+
+.sheet .paper aside {
+  font-size: 18px;
+  border-left: 6px solid var(--yellow);
+}
+
+.sheet .paper aside strong {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 2px 7px;
+  font-size: 16px;
+  border-radius: 4px;
+  margin-right: 4px;
+}
+
+/* ---------- Page 01: Black-Yellow Cover (Signed Cover Image via <img>) ---------- */
+#p01 .paper {
+  background: #0B0B0D;
+  color: #FFFFFF;
+}
+
+#p01 .cover-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  cursor: default;
+  pointer-events: none;
+}
+
+#p01 .cover-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 43%, rgba(11, 11, 13, 0.4) 52%, #0B0B0DF5 63%, #0B0B0D 76%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+#p01 .mast,
+#p01 .cover-title,
+#p01 .brand {
+  position: relative;
+  z-index: 2;
+}
+
+#p01 .mast {
+  justify-content: flex-start;
+  font: italic 900 21px "Plus Jakarta Sans", Arial, sans-serif;
+  letter-spacing: 1px;
+}
+
+#p01 .mast::before {
+  box-shadow: 5px 0 0 #0B0B0D, 8px 0 0 var(--yellow);
+  margin-right: 17px;
+}
+
+#p01 .mast span {
+  font: 700 15px "Plus Jakarta Sans", Arial, sans-serif;
+  margin-left: 10px;
+  color: var(--yellow);
+  letter-spacing: 2px;
+}
+
+#p01 .cover-title {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 85px;
+}
+
+#p01 .en {
+  display: inline-block;
+  color: #0B0B0D;
+  background: var(--yellow);
+  font: italic 900 20px/1.55 "Plus Jakarta Sans", Arial, sans-serif;
+  letter-spacing: 1px;
+  padding: 1px 11px;
+  transform: skew(-6deg);
+}
+
+#p01 h1 {
+  font-size: 53px;
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -1.5px;
+  margin: 22px 0 13px;
+}
+
+#p01 h1 em {
+  font-style: normal;
+  color: var(--yellow);
+}
+
+#p01 .cover-title p {
+  color: #EDF0F5;
+  font-size: 19px;
+}
+
+#p01 .badge {
+  font-weight: 600;
+  font-size: 15px;
+  border: 1px solid #68686B;
+  border-radius: 6px;
+  padding: 9px 5px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+#p01 .brand {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 29px;
+  letter-spacing: 1.65px;
+}
+
+/* ---------- Page 02–12 Content Styles ---------- */
+#p02 img { height: 182px; }
+.sheet .paper .weekline a,
+.sheet .paper .daylinks a {
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 9px 14px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 750;
+}
+
+.sheet .paper .weekline span {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.sheet .paper .reasons {
+  counter-reset: points;
+  margin-top: 15px;
+}
+
+.sheet .paper .reasons article {
+  counter-increment: points;
+  position: relative;
+  padding: 15px 0 15px 54px;
+  border-top: 1px solid var(--line);
+  font-size: 18.5px;
+}
+
+.sheet .paper .reasons article::before {
+  content: counter(points, decimal-leading-zero);
+  position: absolute;
+  top: 17px;
+  left: 0;
+  font: italic 900 23px "Plus Jakarta Sans", Arial, sans-serif;
+  color: var(--gold);
+}
+
+#p03 img { height: 191px; margin: 10px auto; }
+
+.sheet .paper table {
+  width: 100%;
+  border-spacing: 0;
+  text-align: center;
+  table-layout: fixed;
+  font-size: 17px;
+  line-height: 1.26;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+.sheet .paper th {
+  background: var(--ink);
+  color: #FFFFFF;
+  height: 43px;
+  font-weight: 650;
+}
+
+.sheet .paper td {
+  height: 48px;
+  border-top: 1px solid var(--line);
+}
+
+.sheet .paper th:first-child,
+.sheet .paper td:first-child {
+  text-align: left;
+  padding-left: 12px;
+}
+
+.sheet .paper td:first-child { font-weight: 700; }
+.sheet .paper tr:nth-child(even) { background: var(--mist); }
+.sheet .paper .patterns { font-size: 15.5px; }
+.sheet .paper .patterns th:first-child { width: 26%; }
+.sheet .paper .patterns th:last-child { width: 40%; }
+.sheet .paper .patterns td { padding-right: 5px; height: 44px; }
+
+#p04 img { height: 165px; margin-top: 8px; margin-bottom: 4px; }
+.sheet .paper .caption {
+  font-weight: 700;
+  font-size: 16px;
+  text-align: center;
+  background: var(--mist);
+  border-radius: 7px;
+  padding: 7px 0;
+}
+.sheet .paper .caption span { flex: 1; }
+.sheet .paper .caption span + span { border-left: 1px solid #CBD0D9; }
+
+.sheet .paper .timeline article {
+  display: grid;
+  grid-template-columns: 106px 1fr;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+}
+
+.sheet .paper .timeline b {
+  align-self: start;
+  padding: 5px 7px;
+  background: var(--yellow);
+  color: var(--ink);
+  border-radius: 5px;
+  text-align: center;
+}
+
+.sheet .paper .scale > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 12px;
+  padding: 12px;
+  font-size: 17.5px;
+}
+
+.sheet .paper .scale b {
+  font: 900 30px "Plus Jakarta Sans", Arial, sans-serif;
+  width: 70px;
+  text-align: center;
+  flex: none;
+}
+
+.sheet .paper .scale .goal {
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.sheet .paper ul { padding-left: 23px; }
+.sheet .paper li { margin-top: 7px; }
+
+.sheet .paper .sub {
+  font: bold italic 19px "Plus Jakarta Sans", Arial, sans-serif;
+  color: var(--gold);
+  margin-top: -9px;
+}
+
+.sheet .paper .sub + img {
+  height: 193px;
+  margin: 10px 0 4px;
+}
+
+.sheet .paper .gym { margin-top: 10px; }
+.sheet .paper .gym th:first-child { width: 44%; }
+.sheet .paper .gym th:nth-child(2) { width: 25%; }
+.sheet .paper .gym th:nth-child(3) { width: 12%; }
+.sheet .paper .gym td { height: 51px; }
+.sheet .paper .gym td:nth-child(2) { white-space: nowrap; font-weight: 650; }
+.sheet .paper .gym td:first-child { font: 600 16px/1.25 "Plus Jakarta Sans", "Thai", Arial, sans-serif; }
+.sheet .paper .gym button {
+  font: 700 16px "Thai", sans-serif;
+  border: 0;
+  border-radius: 6px;
+  background: var(--yellow);
+  color: var(--ink);
+  width: 74px;
+  height: 39px;
+  cursor: pointer;
+}
+.sheet .paper .gym button:hover {
+  background: #EAB308;
+}
+.sheet .paper .gym ~ aside {
+  margin-top: 12px;
+  padding: 11px 13px;
+  font-size: 17.5px;
+  line-height: 1.4;
+}
+
+#p09 h2 { font-size: 31px; }
+#p09 #stairs {
+  margin: 15px 0;
+  background: var(--ink);
+  border-radius: 14px;
+  color: #FFFFFF;
+  padding: 18px;
+}
+#p09 figcaption { font-weight: 650; font-size: 17px; }
+#p09 .steps {
+  display: flex;
+  gap: 5px;
+  align-items: end;
+  padding: 14px 0 10px;
+}
+#p09 .steps div {
+  flex: 1;
+  text-align: center;
+  background: #37373E;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 0;
+  border-top: 4px solid var(--yellow);
+  font-size: 16px;
+}
+#p09 .steps div:nth-child(2) { height: 110px; }
+#p09 .steps div:nth-child(3) { height: 141px; }
+#p09 .steps div:last-child { height: 172px; background: var(--yellow); color: #0B0B0D; }
+#p09 .steps b { font-size: 19px; }
+#p09 .axis { font-size: 16px; color: #EEEEEE; }
+#p09 .axis span { color: var(--yellow); font-weight: bold; }
+#p09 article { padding-block: 11px; }
+#p09 aside { margin-top: 10px; padding: 13px; }
+
+#p10 .tech { background: #FFFFFF; font-size: 18.5px; margin-top: 14px; padding: 13px 16px; }
+#p10 .rhythm { display: flex; gap: 7px; margin: 12px 0; }
+#p10 .rhythm span { flex: 1; text-align: center; background: var(--mist); border-radius: 6px; padding: 8px 0; font-size: 16px; }
+#p10 .rhythm b { display: block; font: 900 34px "Plus Jakarta Sans", Arial, sans-serif; color: var(--gold); }
+#p10 .strip { margin: 12px 0; padding: 8px 12px; font-weight: 700; background: var(--yellow); color: var(--ink); border-radius: 6px; }
+#p10 .daylinks { gap: 10px; margin-top: 18px; }
+#p10 .daylinks a { flex: 1; text-align: center; font: bold 16px "Plus Jakarta Sans", Arial, sans-serif; }
+
+#p11 img { height: 170px; margin: 9px 0; }
+#p11 .reasons { margin-top: 5px; }
+#p11 article { padding-block: 11px; }
+#p11 .dark { background: var(--ink); color: #FFFFFF; border: 0; margin-top: 10px; }
+#p11 .dark a { color: var(--yellow); }
+
+#p03 aside,
+#p04 aside { padding: 12px 15px; margin-top: 12px; }
+
+/* ---------- Page 12: Interactive 4-Week Gym Tracker ---------- */
+#p12 h2 { margin: 15px 0 12px; }
+#p12 .weeks { gap: 7px; }
+#p12 .weeks button {
+  flex: 1;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 0;
+  background: var(--mist);
+  color: var(--ink);
+  font: 700 15px/1.25 "Thai", sans-serif;
+  cursor: pointer;
+}
+#p12 .weeks button small {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+#p12 .weeks [aria-pressed="true"] {
+  background: var(--yellow);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+#p12 .weeks [aria-pressed="true"] small {
+  color: var(--ink);
+  font-weight: 700;
+}
+#p12 .score { margin: 9px 0; font-weight: bold; }
+#p12 #reset {
+  background: #FFFFFF;
+  border: 0;
+  color: var(--muted);
+  font: 600 15px "Thai", sans-serif;
+  text-decoration: underline;
+  padding: 6px;
+  cursor: pointer;
+}
+#p12 progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+  border: none;
+  appearance: none;
+  background: var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+#p12 progress::-webkit-progress-bar { background: var(--line); }
+#p12 progress::-webkit-progress-value { background: var(--yellow); }
+#p12 progress::-moz-progress-bar { background: var(--yellow); }
+
+#p12 .tasks label {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 8px 0;
+  min-height: 55px;
+  border-bottom: 1px solid var(--line);
+  font-size: 17.5px;
+  cursor: pointer;
+}
+#p12 .tasks input {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  accent-color: #0B0B0D;
+}
+#p12 aside { margin-top: 10px; padding: 11px 14px; font-size: 16.5px; }
+
+/* Subtle Buyer-Only Social DRM Watermark */
+.reader-watermark {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 5px;
+  font: 600 10px/1 "Plus Jakarta Sans", sans-serif;
+  color: rgba(11, 11, 13, 0.24);
+  text-align: center;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  user-select: none;
+  z-index: 6;
+}
+
+#p01 .reader-watermark {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.reader-watermark-diag {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-32deg);
+  font: 700 19px/1 "Plus Jakarta Sans", sans-serif;
+  color: rgba(11, 11, 13, 0.032);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 6;
+}
+
+#p01 .reader-watermark-diag {
+  color: rgba(255, 255, 255, 0.04);
+}
