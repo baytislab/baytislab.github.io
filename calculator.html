@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>คำนวณแคลอรี Carb Cycling &amp; ตารางซ้อม Hybrid ฟรี | BAYTISLAB</title>
+  <meta name="description" content="เครื่องมือคำนวณแคลอรี โปรตีน คาร์บ ไขมันแบบ Carb Cycling (วันซ้อมหนัก vs วันพัก) พร้อมจัดตารางซ้อมวิ่งควบคู่เวท 7 วันอัตโนมัติฟรี โดย BAYTISLAB" />
+  <meta name="theme-color" content="#0B0B0D" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://baytislab.github.io/calculator.html" />
+  <meta property="og:title" content="คำนวณแคลอรี Carb Cycling &amp; ตารางซ้อม Hybrid ฟรี — BAYTISLAB" />
+  <meta property="og:description" content="คำนวณพลังงานแยกวันซ้อมหนัก vs วันพัก + รับตารางซ้อมวิ่งควบคู่เวท 7 วันอัตโนมัติฟรีใน 30 วินาที" />
+  <meta property="og:image" content="https://baytislab.github.io/assets/bio-link-banner.png" />
+
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/hybrid.css?v=2" />
+</head>
+<body>
+  <!-- ==================== NAVBAR (Same as index.html) ==================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="./index.html" class="brand-logo" aria-label="BAYTISLAB หน้าหลัก">
+        <img src="./assets/brand-avatar.jpg" alt="BAYTISLAB" />
+        <span>BAYTIS<span class="dot">LAB</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="เมนูหลัก">
+        <a href="./index.html#authority">จุดเด่น</a>
+        <a href="./index.html#services">บริการ</a>
+        <a href="./index.html#results">ผลลัพธ์ลูกค้า</a>
+        <a href="./index.html#packages">แพ็กเกจบริการ</a>
+        <a href="./index.html#ebooks">E-Book</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="./calculator.html" class="btn btn-yellow btn-sm nav-cta-desktop" aria-current="page">
+          คำนวณแคลอรี &amp; ตารางซ้อมฟรี
+        </a>
+        <button id="menuToggleBtn" class="menu-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu" aria-label="เมนูมือถือ">
+      <a href="./index.html#authority">จุดเด่น</a>
+      <a href="./index.html#services">บริการทั้ง 4 กลุ่ม &amp; นวดฟื้นฟู</a>
+      <a href="./index.html#results">ผลลัพธ์ลูกค้า</a>
+      <a href="./index.html#packages">แพ็กเกจบริการ</a>
+      <a href="./index.html#ebooks">Pocket Guide &amp; E-Book</a>
+      <a href="./calculator.html" class="btn btn-yellow btn-block">คำนวณแคลอรี &amp; ตารางซ้อมฟรี</a>
+    </div>
+  </header>
+
+  <!-- ==================== CALCULATOR HERO ==================== -->
+  <section class="calc-hero">
+    <div class="container">
+      <span class="eyebrow on-dark">HYBRID NUTRITION &amp; SCHEDULE ENGINE</span>
+      <h1 class="section-title" style="color:#FFFFFF;margin-top:12px;">
+        คำนวณแคลอรี <span style="color:var(--yellow);">Carb Cycling</span> &amp; จัดตารางซ้อม 7 วันฟรี
+      </h1>
+      <p class="section-lead" style="max-width:680px;">
+        คำนวณด้วยสูตร Mifflin-St Jeor แยกพลังงาน <strong>วันซ้อมหนัก</strong> กับ <strong>วันพัก</strong> เพื่อเติมแรงให้สายวิ่ง+เวทโดยไม่เสียกล้ามเนื้อ พร้อมจัดตารางซ้อมแยกวันเวทขาหนักไม่ให้ชนวันวิ่งหนักอัตโนมัติ
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== CALCULATOR MAIN ==================== -->
+  <main class="section section-surface">
+    <div class="container calc-layout">
+      <!-- LEFT: INPUT FORM -->
+      <section class="form-card" aria-label="แบบฟอร์มคำนวณแคลอรีและตารางซ้อม">
+        <div style="margin-bottom:18px;">
+          <span class="eyebrow">STEP 1 · YOUR DATA</span>
+          <h2 style="margin:8px 0 4px;font-size:1.25rem;font-weight:800;">กรอกข้อมูลของคุณ</h2>
+          <p style="margin:0;font-size:0.84rem;color:var(--muted);">ปรับตัวเลขแล้วกดคำนวณเพื่อดูแผนโภชนาการและตาราง 7 วันทันที</p>
+        </div>
+
+        <form id="hybridCalcForm">
+          <!-- Sex -->
+          <div class="field">
+            <label>เพศ</label>
+            <div class="seg-group seg-2" id="sexGroup" role="radiogroup" aria-label="เลือกเพศ">
+              <button type="button" class="seg-btn active" data-sex="male">ชาย</button>
+              <button type="button" class="seg-btn" data-sex="female">หญิง</button>
+            </div>
+            <input type="hidden" id="sexInput" value="male" />
+          </div>
+
+          <!-- Age, Weight, Height -->
+          <div class="field-row-2">
+            <div class="field">
+              <label for="ageInput">อายุ (ปี)</label>
+              <input id="ageInput" class="input num" type="number" min="15" max="80" value="30" required />
+            </div>
+            <div class="field">
+              <label for="weightInput">น้ำหนัก (กก.)</label>
+              <input id="weightInput" class="input num" type="number" min="35" max="180" step="0.5" value="70" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="heightInput">ส่วนสูง (ซม.)</label>
+            <input id="heightInput" class="input num" type="number" min="130" max="220" value="175" required />
+          </div>
+
+          <!-- Goal -->
+          <div class="field">
+            <label>เป้าหมายหลักของคุณ</label>
+            <div class="goal-stack" id="goalGroup">
+              <label class="goal-option active">
+                <input type="radio" name="goal" value="cut" checked />
+                <div>
+                  <div class="goal-option-title">ลดไขมันรักษากล้ามเนื้อ</div>
+                  <div class="goal-option-sub">ลดไขมันแบบมีแรงซ้อม ไม่เสียมวลกล้ามเนื้อ</div>
+                </div>
+              </label>
+
+              <label class="goal-option">
+                <input type="radio" name="goal" value="recomp" />
+                <div>
+                  <div class="goal-option-title">ปรับสมดุลรูปร่างและเพิ่มความฟิต</div>
+                  <div class="goal-option-sub">หุ่นกระชับขึ้น วิ่งอึดขึ้น และยกเวทได้หนักขึ้น</div>
+                </div>
+              </label>
+
+              <label class="goal-option">
+                <input type="radio" name="goal" value="bulk" />
+                <div>
+                  <div class="goal-option-title">เพิ่มกล้ามเนื้อและความอึด</div>
+                  <div class="goal-option-sub">เติมพลังงานเพียงพอเพื่อสร้างกล้ามและพัฒนาเพซ</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Strength Days (2-5) -->
+          <div class="field">
+            <label>จำนวนวันฝึกเวทเทรนนิ่งต่อสัปดาห์</label>
+            <div class="seg-group seg-4" id="strengthDaysGroup">
+              <button type="button" class="seg-btn" data-strength="2">2 วัน</button>
+              <button type="button" class="seg-btn active" data-strength="3">3 วัน</button>
+              <button type="button" class="seg-btn" data-strength="4">4 วัน</button>
+              <button type="button" class="seg-btn" data-strength="5">5 วัน</button>
+            </div>
+            <input type="hidden" id="strengthDaysInput" value="3" />
+          </div>
+
+          <!-- Run Days (2-5) -->
+          <div class="field" style="margin-bottom:20px;">
+            <label>จำนวนวันซ้อมวิ่งต่อสัปดาห์</label>
+            <div class="seg-group seg-4" id="runDaysGroup">
+              <button type="button" class="seg-btn" data-run="2">2 วัน</button>
+              <button type="button" class="seg-btn active" data-run="3">3 วัน</button>
+              <button type="button" class="seg-btn" data-run="4">4 วัน</button>
+              <button type="button" class="seg-btn" data-run="5">5 วัน</button>
+            </div>
+            <input type="hidden" id="runDaysInput" value="3" />
+          </div>
+
+          <button type="submit" class="btn btn-yellow btn-lg btn-block">
+            คำนวณแคลอรี &amp; สร้างตารางซ้อม →
+          </button>
+        </form>
+      </section>
+
+      <!-- RIGHT: OUTPUT & CONVERSION FLOW -->
+      <section id="resultSection" class="result-stack" aria-live="polite">
+        <!-- BMR / TDEE Summary Strip -->
+        <div class="card" style="padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <span class="eyebrow">YOUR HYBRID PROFILE</span>
+            <div id="profileHeadline" style="margin-top:6px;font-weight:800;font-size:1rem;">
+              เป้าหมาย: ลดไขมันรักษากล้ามเนื้อ · เวท 3 วัน + วิ่ง 3 วัน/สัปดาห์
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:0.74rem;color:var(--muted);font-weight:600;">BMR (Mifflin-St Jeor)</div>
+              <div id="bmrVal" class="num" style="font-size:1.15rem;font-weight:800;">1,649 kcal</div>
+            </div>
+            <div>
+              <div style="font-size:0.74rem;color:var(--muted);font-weight:600;">TDEE เฉลี่ย</div>
+              <div id="tdeeVal" class="num" style="font-size:1.15rem;font-weight:800;">2,605 kcal</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Carb Cycling Comparison Cards -->
+        <div class="macro-compare-grid">
+          <!-- Training Day Card -->
+          <article class="macro-card training">
+            <span class="macro-card-tag">วันซ้อมหนัก · TRAINING DAY</span>
+            <div class="macro-kcal num"><span id="trainKcal" style="font-size:inherit;opacity:1;">2,450</span> <span>kcal / วัน</span></div>
+            <div class="macro-sub">เพิ่มคาร์โบไฮเดรตเพื่อเติมแรงซ้อมวิ่ง+เวท และป้องกันการเสียกล้ามเนื้อ</div>
+
+            <div class="macro-rows">
+              <div class="macro-row">
+                <div class="macro-row-top">
+                  <span>โปรตีน (Protein)</span>
+                  <span class="num"><strong id="trainP">140</strong> กรัม</span>
+                </div>
+                <div class="macro-bar-track"><div id="trainPBar" class="macro-bar-fill bar-protein" style="width:24%;"></div></div>
+              </div>
+
+              <div class="macro-row">
+                <div class="macro-row-top">
+                  <span>คาร์โบไฮเดรต (Carbs)</span>
+                  <span class="num" style="color:var(--yellow);"><strong id="trainC">353</strong> กรัม</span>
+                </div>
+                <div class="macro-bar-track"><div id="trainCBar" class="macro-bar-fill bar-carbs" style="width:57%;"></div></div>
+              </div>
+
+              <div class="macro-row">
+                <div class="macro-row-top">
+                  <span>ไขมันดี (Fat)</span>
+                  <span class="num"><strong id="trainF">53</strong> กรัม</span>
+                </div>
+                <div class="macro-bar-track"><div id="trainFBar" class="macro-bar-fill bar-fat" style="width:19%;"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Rest / Light Day Card -->
+          <article class="macro-card rest">
+            <span class="macro-card-tag">วันพัก / ซ้อมเบา · REST DAY</span>
+            <div class="macro-kcal num"><span id="restKcal" style="font-size:inherit;opacity:1;">1,980</span> <span>kcal / วัน</span></div>
+            <div class="macro-sub">ปรับลดคาร์บลง แต่คงโปรตีน ~2.0 g/kg และไขมัน ~0.85 g/kg เพื่อฟื้นฟูและดึงไขมันมาใช้</div>
+
+            <div class="macro-rows">
+              <div class="macro-row">
+                <div class="macro-row-top">
+                  <span>โปรตีน (Protein)</span>
+                  <span class="num"><strong id="restP">140</strong> กรัม</span>
+                </div>
+                <div class="macro-bar-track"><div id="restPBar" class="macro-bar-fill bar-protein" style="width:28%;"></div></div>
+              </div>
+
+              <div class="macro-row">
+                <div class="macro-row-top">
+                  <span>คาร์โบไฮเดรต (Carbs)</span>
+                  <span class="num"><strong id="restC">220</strong> กรัม</span>
+                </div>
+                <div class="macro-bar-track"><div id="restCBar" class="macro-bar-fill bar-carbs" style="width:45%;"></div></div>
+              </div>
+
+              <div class="macro-row">
+                <div class="macro-row-top">
+                  <span>ไขมันดี (Fat)</span>
+                  <span class="num"><strong id="restF">60</strong> กรัม</span>
+                </div>
+                <div class="macro-bar-track"><div id="restFBar" class="macro-bar-fill bar-fat" style="width:27%;"></div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 2. Free 7-Day Smart Hybrid Schedule -->
+        <div class="schedule-box">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <span class="eyebrow">FREE 7-DAY HYBRID SCHEDULE</span>
+              <h3 style="margin:6px 0 2px;font-size:1.15rem;font-weight:800;">ตัวอย่างตารางซ้อม 1 สัปดาห์ (แจกฟรี)</h3>
+            </div>
+            <span id="scheduleSafetyBadge" style="font-size:0.78rem;font-weight:700;color:#15803D;background:#DCFCE7;padding:5px 11px;border-radius:999px;">
+              ✓ แยกวันเวทขาหนักออกจากวันวิ่งหนักแล้ว
+            </span>
+          </div>
+          <p id="scheduleNote" style="margin:6px 0 0;font-size:0.84rem;color:var(--muted);">
+            จัดวางวันซ้อมอัตโนมัติให้กล้ามเนื้อขาฟื้นตัวทัน ลดความเสี่ยงปวดเข่าและอาการล้าสะสม
+          </p>
+
+          <div id="scheduleGrid" class="schedule-grid"></div>
+        </div>
+
+        <!-- 3. Blurred Upsell Lock Box + Smart IG / LINE Conversion Flow -->
+        <div class="upsell-lock-box">
+          <div class="upsell-blur-bg" aria-hidden="true">
+            <div style="font-weight:800;font-size:1rem;margin-bottom:10px;">
+              WEEK 2–8 HYBRID PROGRESSION &amp; THAI MEAL BLUEPRINT (PREVIEW)
+            </div>
+            <div class="upsell-fake-grid">
+              <div class="upsell-fake-item">
+                <strong>Week 2–4 · Strength &amp; Base Build</strong><br/>
+                Back Squat 4×6 @RPE 8 · Tempo Run 25 min @Zone 3 · Progressive Overload Sheet
+              </div>
+              <div class="upsell-fake-item">
+                <strong>Week 5–7 · Peak Hybrid Load</strong><br/>
+                Intervals 6×800m · RDL 4×8 · Deload Protocol &amp; Mobility Warmup
+              </div>
+              <div class="upsell-fake-item">
+                <strong>เมนูอาหารไทยวันซ้อมหนัก (<span id="blurTrainKcal">2,450</span> kcal)</strong><br/>
+                เช้า: ข้าวต้มอกไก่+ไข่ลวก · กลางวัน: กะเพราอกไก่ไข่ดาวน้ำ+ข้าวเพิ่ม · ก่อนซ้อม: กล้วย+ขนมปัง
+              </div>
+              <div class="upsell-fake-item">
+                <strong>เมนูอาหารไทยวันพัก (<span id="blurRestKcal">1,980</span> kcal)</strong><br/>
+                เช้า: ไข่ต้ม 3 ฟอง+กาแฟดำ · กลางวัน: เกาเหลาหมูชิ้น+ข้าวครึ่งทัพพี · เย็น: ปลากะพงนึ่งมะนาว
+              </div>
+            </div>
+          </div>
+
+          <div class="upsell-overlay">
+            <div class="upsell-lock-icon" aria-hidden="true">🔒</div>
+            <span class="eyebrow on-dark">UNLOCK FULL 8-WEEK BLUEPRINT</span>
+            <h3 class="upsell-title">
+              ตารางซ้อม Hybrid เต็ม 8 สัปดาห์ + คู่มือจัดอาหารไทยตามค่าแคลอรีของคุณ <span>(ราคา 390 บาท)</span>
+            </h3>
+            <p class="upsell-desc">
+              ส่งผลคำนวณของคุณเข้าแชทตอนนี้ เพื่อให้โค้ชแนะนำตาราง 8 สัปดาห์หรือปรับแผนที่เหมาะกับตัวเลข <strong id="upsellKcalHint" style="color:var(--yellow);">2,450 / 1,980 kcal</strong> ของคุณโดยตรง
+            </p>
+
+            <div class="upsell-actions">
+              <button type="button" id="sendIgBtn" class="btn btn-yellow btn-lg btn-block">
+                คัดลอกผลคำนวณ &amp; ทักแชท IG (@baytislab)
+              </button>
+              <a id="sendLineBtn" href="https://line.me/R/oaMessage/@baytislab/" target="_blank" rel="noopener" class="sub-line-link on-dark" style="padding:6px;">
+                หรือส่งผลคำนวณทาง LINE OA (@baytislab)
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER (Same as index.html) ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="./index.html" class="brand-logo" style="margin-bottom:12px;">
+            <img src="./assets/brand-avatar.jpg" alt="BAYTISLAB" />
+            <span>BAYTIS<span class="dot">LAB</span></span>
+          </a>
+          <p style="margin:0;font-size:0.88rem;color:#A1A7B5;max-width:340px;">
+            Hybrid Athlete &amp; Sports Science — ออกแบบโปรแกรมซ้อม โภชนาการ และการฟื้นฟูร่างกายด้วยหลักวิทยาศาสตร์การกีฬาสำหรับคนทำงานจริง
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">เมนูลัด</h3>
+          <ul class="footer-links">
+            <li><a href="./calculator.html">คำนวณแคลอรี &amp; ตารางซ้อมฟรี</a></li>
+            <li><a href="./index.html#authority">จุดเด่นด้านวิทยาศาสตร์การกีฬา</a></li>
+            <li><a href="./index.html#services">บริการ 4 กลุ่ม &amp; นวดฟื้นฟู</a></li>
+            <li><a href="./index.html#results">ผลลัพธ์ลูกค้า</a></li>
+            <li><a href="./index.html#packages">แพ็กเกจบริการ</a></li>
+            <li><a href="./index.html#ebooks">Pocket Guide &amp; E-Book</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">ช่องทางติดต่อ &amp; โซเชียล</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="https://www.instagram.com/baytislab/" target="_blank" rel="noopener">
+                Instagram (@baytislab) <span class="social-pill-tag">หลัก</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://line.me/R/oaMessage/@baytislab/" target="_blank" rel="noopener">
+                LINE OA (@baytislab) <span class="social-pill-tag sub">รอง</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/@baytislab" target="_blank" rel="noopener">
+                YouTube (@baytislab)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.lemon8-app.com/@baytislab" target="_blank" rel="noopener">
+                Lemon8 (@baytislab)
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="yearNow">2026</span> BAYTISLAB · Hybrid Athlete &amp; Sports Science</span>
+        <span>Primary Contact: IG @baytislab · Secondary: LINE OA @baytislab</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/calculator.js?v=1"></script>
+</body>
+</html>
