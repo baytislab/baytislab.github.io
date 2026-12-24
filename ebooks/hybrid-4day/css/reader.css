@@ -158,14 +158,105 @@ html, body {
   transition: width 0.25s ease;
 }
 
-/* ---------- Reader Stage ---------- */
+/* ---------- Reader Stage (Single-Page Fit Mode + Scroll/Flow Mode) ---------- */
 .reader-stage {
-  padding-top: calc(var(--topbar-h) + 18px);
-  padding-bottom: calc(var(--bottombar-h) + 28px + env(safe-area-inset-bottom, 0px));
+  padding-top: calc(var(--topbar-h) + 14px);
+  padding-bottom: calc(var(--bottombar-h) + 24px + env(safe-area-inset-bottom, 0px));
   padding-left: 10px;
   padding-right: 10px;
   min-height: 100dvh;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Mode 1: Single-Page Fit-to-Screen (Default on MacBook / Desktop) */
+body.mode-page {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body.mode-page .reader-stage {
+  height: calc(100dvh - var(--topbar-h) - var(--bottombar-h) - env(safe-area-inset-bottom, 0px));
+  min-height: 0;
+  margin-top: var(--topbar-h);
+  padding: 12px 14px;
+  gap: 0;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  body.mode-page .reader-stage {
+    padding: 14px 76px;
+  }
+}
+
+body.mode-page .page-frame {
+  display: none;
+}
+
+body.mode-page .page-frame.is-active {
+  display: block;
+}
+
+/* Mode 2: Scroll / Mobile Responsive Flow Mode */
+body.mode-scroll .reader-stage {
+  padding-top: calc(var(--topbar-h) + 14px);
+  padding-bottom: calc(var(--bottombar-h) + 28px + env(safe-area-inset-bottom, 0px));
+}
+
+body.mode-scroll.flow .reader-stage {
+  padding-left: 8px;
+  padding-right: 8px;
+  gap: 14px;
+}
+
+/* Floating Desktop Side Arrows (Visible only in Single-Page Fit Mode on wider screens) */
+.stage-arrow {
+  display: none;
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 35;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(11, 11, 13, 0.16);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--navy);
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 700;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(11, 11, 13, 0.14);
+  transition: all 0.16s ease;
+}
+
+.stage-arrow-prev { left: 18px; }
+.stage-arrow-next { right: 18px; }
+
+.stage-arrow:hover:not(:disabled) {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--accent);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.stage-arrow:disabled {
+  opacity: 0.24;
+  cursor: default;
+}
+
+@media (min-width: 900px) {
+  body.mode-page:not(.reader-locked) .stage-arrow {
+    display: inline-flex;
+  }
 }
 
 /* ---------- Bottom Navigation Bar ---------- */
