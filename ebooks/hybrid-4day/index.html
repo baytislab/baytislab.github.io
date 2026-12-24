@@ -1,146 +1,683 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>HYBRID TRAINING &amp; NUTRITION V2 (22 หน้า) | BAYTIS LAB Member Reader</title>
-  <meta name="description" content="BAYTIS LAB Member E-Book Reader — Hybrid Training & Nutrition Visual Field Manual 22 หน้า (สำหรับผู้มีสิทธิ์เข้าถึงเท่านั้น)" />
-  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BAYTISLAB — Hybrid Athlete &amp; Sports Science Coaching | ออกแบบโปรแกรมซ้อมและโภชนาการ</title>
+  <meta name="description" content="ออกแบบโปรแกรมซ้อมวิ่งควบคู่เวทและโภชนาการ Carb Cycling ด้วยหลักวิทยาศาสตร์การกีฬา สำหรับสาย Hybrid Athlete และคนทำงานเวลาน้อย พร้อมเครื่องมือคำนวณแคลอรีและตารางซ้อมฟรี" />
   <meta name="theme-color" content="#0B0B0D" />
-  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Open Graph / Social Bio Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://baytislab.github.io/" />
+  <meta property="og:title" content="BAYTISLAB — Hybrid Athlete &amp; Sports Science | คำนวณแคลอรี &amp; ตารางซ้อมฟรี" />
+  <meta property="og:description" content="ออกแบบโปรแกรมซ้อมและโภชนาการด้วยหลักวิทยาศาสตร์การกีฬา สำหรับสาย Hybrid Athlete และคนทำงานเวลาน้อย — เริ่มคำนวณฟรีได้เลย" />
+  <meta property="og:image" content="https://baytislab.github.io/assets/bio-link-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BAYTISLAB — Hybrid Athlete &amp; Sports Science" />
+  <meta name="twitter:description" content="จบปัญหาซ้อมวิ่งควบคู่เวทแล้วล้า บาดเจ็บ หรือกินไม่ถึง คำนวณแคลอรีและตารางซ้อมฟรี" />
+  <meta name="twitter:image" content="https://baytislab.github.io/assets/bio-link-banner.png" />
+
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/pages.css?v=2" />
-  <link rel="stylesheet" href="./css/reader.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/hybrid.css?v=4" />
 </head>
-<body class="reader-locked">
+<body>
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="./index.html" class="brand-logo" aria-label="BAYTISLAB หน้าหลัก">
+        <img src="./assets/brand-avatar.jpg" alt="BAYTISLAB" />
+        <span>BAYTIS<span class="dot">LAB</span></span>
+      </a>
 
-  <!-- ==================== BUYER-ONLY AUTHENTICATION GATE ==================== -->
-  <div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-label="เข้าสู่ระบบอ่าน E-Book">
-    <div class="auth-card">
-      <div class="auth-logo-wrap">
-        <img src="../../assets/brand-avatar.jpg" alt="BAYTIS LAB" style="width:68px;height:68px;border-radius:50%;border:2.5px solid #FACC15;object-fit:cover;" />
-        <span class="auth-badge">BAYTIS LAB · FLAGSHIP MEMBER READER</span>
-      </div>
+      <nav class="nav-links" aria-label="เมนูหลัก">
+        <a href="#authority">จุดเด่น</a>
+        <a href="#services">บริการ</a>
+        <a href="#packages">แพ็กเกจบริการ</a>
+        <a href="./ebook.html">E-Book Hybrid</a>
+        <a href="#ebooks">Pocket Guide</a>
+      </nav>
 
-      <!-- Loading state -->
-      <div id="stepLoading" class="auth-step">
-        <h1>กำลังตรวจสอบสิทธิ์...</h1>
-        <p style="margin-top:6px;">รอสักครู่นะครับ กำลังเชื่อมต่อบัญชีผู้อ่านของคุณ</p>
-      </div>
-
-      <!-- Step 1: Enter Email + Access Code (Zero Rate Limit) -->
-      <div id="stepEmail" class="auth-step hidden">
-        <h1>HYBRID TRAINING &amp; NUTRITION<br /><span style="font-size:0.95rem;color:#525866;">ฉบับเต็ม V2 (22 หน้า) · 4 Days/Week Visual Manual</span></h1>
-        <p style="margin-top:6px;">กรอกอีเมลและรหัสปลดล็อกที่ได้รับหลังสั่งซื้อ เพื่อเข้าอ่านหนังสือ ดูภาพสาธิตทุกท่า และใช้บัตรบันทึกการซ้อม 12 สัปดาห์ทันที</p>
-
-        <form id="unlockForm" class="auth-form" style="margin-top:16px;">
-          <label class="auth-label" for="buyerEmailInput">อีเมลที่ลงทะเบียนสิทธิ์ (Gmail)</label>
-          <input id="buyerEmailInput" class="auth-input" type="email" placeholder="example@gmail.com" autocomplete="email" required />
-
-          <label class="auth-label" for="accessCodeInput" style="margin-top:4px;">รหัสปลดล็อก / รหัสออเดอร์</label>
-          <input id="accessCodeInput" class="auth-input" type="text" placeholder="เช่น BL-470176" autocomplete="off" required style="text-transform:uppercase;font-weight:700;letter-spacing:0.06em;" />
-
-          <div id="unlockStatus" class="auth-status"></div>
-          <button id="unlockBtn" type="submit" class="auth-btn">ปลดล็อกและเปิดอ่านทันที</button>
-        </form>
-
-        <div class="auth-divider"></div>
-        <p style="font-size:0.8rem;">ยังไม่ได้สั่งซื้อ หรือจำรหัสปลดล็อกไม่ได้?</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
-          <a href="../../ebook.html#order" class="auth-btn secondary" style="font-size:0.82rem;">สั่งซื้อ (฿390)</a>
-          <a href="https://ig.me/m/baytislab" target="_blank" rel="noopener" class="auth-btn secondary" style="font-size:0.82rem;">ทัก IG @baytislab</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== TOP READER BAR ==================== -->
-  <header class="reader-topbar">
-    <div class="topbar-left">
-      <button id="tocOpenBtn" class="ui-btn" aria-label="เปิดสารบัญ" aria-controls="tocDrawer" aria-expanded="false">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        <span class="btn-label-desktop">สารบัญ</span>
-      </button>
-      <div class="topbar-brand">
-        <span class="topbar-book-title">HYBRID TRAINING &amp; NUTRITION V2</span>
-        <span class="topbar-sub" id="topbarProgressLabel">BAYTIS LAB · หน้า 01 / 22</span>
+      <div class="nav-actions">
+        <a href="./calculator.html" class="btn btn-yellow btn-sm nav-cta-desktop">
+          คำนวณแคลอรี &amp; ตารางซ้อมฟรี
+        </a>
+        <button id="menuToggleBtn" class="menu-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
     </div>
 
-    <div class="topbar-right">
-      <button id="flowToggleBtn" class="ui-btn" title="สลับโหมดอ่านสบายบนมือถือ / หน้า A4">
-        <span id="flowToggleText">ดูหน้า A4</span>
-      </button>
-    </div>
-
-    <div class="progress-track" aria-hidden="true">
-      <div id="progressFill" class="progress-fill"></div>
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="mobile-menu" aria-label="เมนูมือถือ">
+      <a href="#authority">จุดเด่น</a>
+      <a href="#services">บริการทั้ง 4 กลุ่ม &amp; นวดฟื้นฟู</a>
+      <a href="#results">ผลลัพธ์ลูกค้า</a>
+      <a href="#packages">แพ็กเกจบริการ</a>
+      <a href="./ebook.html" style="color:var(--yellow);">E-Book Hybrid (390 บาท)</a>
+      <a href="#ebooks">Pocket Guide ฉบับย่อ</a>
+      <a href="./calculator.html" class="btn btn-yellow btn-block">คำนวณแคลอรี &amp; ตารางซ้อมฟรี</a>
     </div>
   </header>
 
-  <!-- ==================== TABLE OF CONTENTS DRAWER ==================== -->
-  <div id="tocBackdrop" class="toc-backdrop" aria-hidden="true"></div>
-  <aside id="tocDrawer" class="toc-drawer" aria-label="สารบัญหนังสือ" aria-hidden="true">
-    <div class="toc-head">
-      <div>
-        <div class="toc-kicker">BAYTIS LAB · FLAGSHIP V2</div>
-        <h2 class="toc-title">สารบัญ (22 หน้า)</h2>
+  <main>
+    <!-- ==================== HERO SECTION (5-SECOND HOOK) ==================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow on-dark">HYBRID ATHLETE · SPORTS SCIENCE</span>
+          <h1 class="hero-title">
+            ออกแบบโปรแกรมซ้อมและโภชนาการด้วยหลัก<span class="hl">วิทยาศาสตร์การกีฬา</span> สำหรับสาย Hybrid Athlete และคนทำงานเวลาน้อย
+          </h1>
+          <p class="hero-sub">
+            จบปัญหาซ้อมวิ่งควบคู่เวทแล้วล้า บาดเจ็บ หรือกินไม่ถึง ด้วยระบบที่คำนวณและปรับตามตารางชีวิตจริงของคุณ
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="./calculator.html" class="btn btn-yellow btn-lg">
+              เริ่มคำนวณตารางซ้อม &amp; โภชนาการฟรี →
+            </a>
+            <a href="https://ig.me/m/baytislab" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg">
+              ทักปรึกษาทาง IG (@baytislab)
+            </a>
+          </div>
+
+          <div class="hero-alt-contact">
+            ไม่สะดวกทาง IG? <a href="https://line.me/R/oaMessage/@baytislab/" target="_blank" rel="noopener" class="sub-line-link on-dark" data-line-fallback>ติดต่อทาง LINE OA (@baytislab)</a>
+          </div>
+
+          <div class="hero-trust-strip">
+            <div>
+              <div class="trust-stat-val">Carb Cycling</div>
+              <div class="trust-stat-lbl">แยกแคลอรีวันซ้อม vs วันพัก</div>
+            </div>
+            <div>
+              <div class="trust-stat-val">0% Guesswork</div>
+              <div class="trust-stat-lbl">คุมโหลดไม่ให้เวทชนวันวิ่งหนัก</div>
+            </div>
+            <div>
+              <div class="trust-stat-val">4–6 วัน/สัปดาห์</div>
+              <div class="trust-stat-lbl">ยืดหยุ่นตามตารางคนทำงาน</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Performance Telemetry Card -->
+        <aside class="hero-panel" aria-label="ตัวอย่างระบบ BAYTISLAB">
+          <div class="hero-panel-top">
+            <img src="./assets/brand-avatar.jpg" alt="BAYTISLAB System" />
+            <div>
+              <span class="hero-panel-badge">BAYTISLAB SYSTEM</span>
+              <div class="hero-panel-name">Hybrid Performance Blueprint</div>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="hero-metric-box accent">
+              <div class="hero-metric-label">วันซ้อมหนัก (Training)</div>
+              <div class="hero-metric-num">2,450 kcal</div>
+            </div>
+            <div class="hero-metric-box">
+              <div class="hero-metric-label">วันพัก (Rest Day)</div>
+              <div class="hero-metric-num">1,980 kcal</div>
+            </div>
+          </div>
+
+          <ul class="hero-panel-list">
+            <li>คำนวณ BMR &amp; TDEE ด้วยสูตร Mifflin-St Jeor + Carb Cycling</li>
+            <li>จัดวันเวทขาหนักแยกจากวันวิ่งหนัก ลดอาการล้าสะสมและบาดเจ็บ</li>
+            <li>รองรับอาหารไทยในชีวิตประจำวัน ไม่ต้องคลีนจืดจนตบะแตก</li>
+            <li>ผสาน Sports Massage &amp; Mobility ฟื้นฟูร่างกายให้ซ้อมได้ต่อเนื่อง</li>
+          </ul>
+
+          <a href="./calculator.html" class="btn btn-yellow btn-block" style="margin-top:18px;">
+            ลองคำนวณค่าของคุณฟรี (ใช้เวลา 30 วิ)
+          </a>
+        </aside>
       </div>
-      <button id="tocCloseBtn" class="ui-btn icon-only" aria-label="ปิดสารบัญ">✕</button>
-    </div>
+    </section>
 
-    <div class="toc-progress-summary">
-      <span id="tocPercentText">ความคืบหน้า: 5%</span>
-      <span>ล็อกสิทธิ์เฉพาะสมาชิก ✓</span>
-    </div>
+    <!-- ==================== AUTHORITY SECTION (#authority) ==================== -->
+    <section id="authority" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">01 · SPORTS SCIENCE AUTHORITY</span>
+          <h2 class="section-title">ทำไมซ้อมหนักเท่าเดิม แต่ผลลัพธ์ต่างกันเมื่อใช้หลักวิทยาศาสตร์การกีฬา?</h2>
+          <p class="section-lead">
+            การฝึกสาย Hybrid (เวทเทรนนิ่ง + วิ่ง) ไม่ใช่การจับสองตารางมาซ้อนกัน แต่ต้องบริหารแรงล้า สารอาหาร และการฟื้นตัวให้แม่นยำ
+          </p>
+        </div>
 
-    <nav id="tocList" class="toc-list"></nav>
+        <div class="grid-3">
+          <article class="card">
+            <div class="authority-icon">01</div>
+            <h3>คุม Interference Effect อย่างเป็นระบบ</h3>
+            <p>
+              จัดลำดับวันเวทขาหนัก (Lower Strength) แยกออกจากวันวิ่งหนัก (Tempo / Interval / Long Run) เพื่อป้องกันอาการล้าสะสม ปวดเข่า-หน้าแข้ง และพัฒนากล้ามเนื้อควบคู่ความอึดได้จริง
+            </p>
+          </article>
 
-    <div class="toc-foot">
-      <div style="font-size:0.74rem;color:var(--muted);text-align:center;" id="tocBuyerInfo"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <a href="../../calculator.html" class="ui-btn" style="width:100%;">คำนวณแคลอรี</a>
-        <button id="signOutBtn" class="ui-btn" style="width:100%;">ออกจากระบบ</button>
+          <article class="card">
+            <div class="authority-icon">02</div>
+            <h3>โภชนาการแบบ Carb Cycling เฉพาะสาย Hybrid</h3>
+            <p>
+              เติมคาร์โบไฮเดรตในวันซ้อมหนักเพื่อให้มีแรงซ้อมถึงเป้าหมายและรักษามวลกล้ามเนื้อ พร้อมปรับลดคาร์บในวันพักโดยคงโปรตีน ~2.0 g/kg ให้ไขมันลดลงอย่างต่อเนื่อง
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="authority-icon">03</div>
+            <h3>ฝึกถูกฟอร์ม + ฟื้นฟูครบวงจร</h3>
+            <p>
+              อ้างอิงหลักชีวกลศาสตร์ (Biomechanics), RPE / Heart Rate Zone และเทคนิคการฟื้นฟูด้วย Sports Massage &amp; Mobility ทำให้คนทำงานเวลาน้อยพัฒนาได้โดยไม่บาดเจ็บกลางทาง
+            </p>
+          </article>
+        </div>
+
+        <div class="credential-bar">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <img src="./assets/coach-bay-avatar.jpg" alt="โค้ชเบย์ BAYTISLAB" style="width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #FACC15;flex-shrink:0;" />
+            <div>
+              <strong style="font-size:1.02rem;color:#FACC15;">โค้ชเบย์ (Coach Bay) · BAYTISLAB</strong>
+              <div style="font-size:0.86rem;color:#D1D5DB;margin-top:2px;">
+                ป.โท วิทยาศาสตร์การกีฬาและสุขภาพ (M.Sc.) มหาวิทยาลัยเกษตรศาสตร์ · อาจารย์ประจำสาขาวิทยาศาสตร์การกีฬาและสุขภาพ
+              </div>
+            </div>
+          </div>
+          <div class="credential-pills">
+            <span class="credential-pill hl">M.Sc. Sports Science</span>
+            <span class="credential-pill">General &amp; Hybrid Athletes</span>
+            <span class="credential-pill">Youth Athlete Development</span>
+            <span class="credential-pill">Mobile Sports Massage</span>
+          </div>
+        </div>
       </div>
-      <a href="../../index.html" class="ui-btn" style="width:100%;">← กลับหน้าหลัก BAYTIS LAB</a>
-    </div>
-  </aside>
+    </section>
 
-  <!-- ==================== PROTECTED BOOK STAGE (LOADED ONLY AFTER VERIFIED LOGIN) ==================== -->
-  <main id="readerStage" class="reader-stage" aria-label="เนื้อหา E-Book Hybrid Training & Nutrition V2"></main>
+    <!-- ==================== 4-GROUP SERVICES + SPORTS MASSAGE VIDEO (#services) ==================== -->
+    <section id="services" class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">02 · FULL-SPECTRUM SERVICES</span>
+          <h2 class="section-title">บริการที่ BAYTISLAB ดูแลครบทั้ง 4 กลุ่มหลัก</h2>
+          <p class="section-lead">
+            ไม่ว่าคุณจะเป็นคนทำงานทั่วไป นักกีฬา นักกีฬาเยาวชน หรือต้องการนวดฟื้นฟูกล้ามเนื้อเฉพาะทาง — ทุกโปรแกรมวางแผนด้วยหลักวิทยาศาสตร์การกีฬา
+          </p>
+        </div>
 
-  <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
-  <footer class="reader-bottombar" aria-label="แถบเปลี่ยนหน้า">
-    <div class="bottombar-inner">
-      <button id="prevBtn" class="nav-step-btn" aria-label="หน้าก่อนหน้า">‹ ก่อนหน้า</button>
-      <div id="pageIndicatorWrap" class="page-indicator-wrap" title="แตะเพื่อเปิดสารบัญ">
-        <span id="pageCounter" class="page-counter">1 / 22</span>
-        <span class="page-hint">แตะเพื่อเลือกบท</span>
+        <div class="grid-2">
+          <!-- 1. General Fitness -->
+          <article class="service-card">
+            <div class="service-card-top">
+              <span class="service-tag">01 · GENERAL FITNESS</span>
+              <span style="font-size:0.78rem;font-weight:700;color:var(--muted);">คนทั่วไป &amp; คนทำงาน</span>
+            </div>
+            <h3 style="margin:0;font-size:1.15rem;font-weight:800;">เทรนคนทั่วไป · ลดไขมัน &amp; เพิ่มกล้ามเนื้อ</h3>
+            <p style="margin:0;font-size:0.9rem;color:var(--muted);">
+              เหมาะสำหรับผู้เริ่มต้นหรือคนทำงานเวลาน้อยที่อยากปรับรูปร่าง แข็งแรงขึ้น และจัดอาหารให้เข้ากับชีวิตจริงแบบไม่ต้องอด
+            </p>
+            <ul class="service-bullets">
+              <li>สอนเทคนิคเวทเทรนนิ่งที่ปลอดภัยและได้ผลจริงตั้งแต่มือใหม่</li>
+              <li>วางตารางออกกำลังกายที่ทำได้ต่อเนื่อง 2–4 วัน/สัปดาห์</li>
+              <li>คำนวณโภชนาการด้วยอาหารไทยที่หาทานได้ง่ายทุกวัน</li>
+            </ul>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px;">
+              <button type="button" class="btn btn-dark btn-sm" data-package-ig="บริการเทรนคนทั่วไป (ลดไขมัน / เพิ่มกล้ามเนื้อ / ปรับรูปร่าง)">
+                สอบถามทาง IG
+              </button>
+              <a href="https://line.me/R/oaMessage/@baytislab/?%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B5%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%20%E0%B8%AA%E0%B8%99%E0%B9%83%E0%B8%88%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%97%E0%B8%A3%E0%B8%99%E0%B8%84%E0%B8%99%E0%B8%97%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B9%84%E0%B8%9B%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A" target="_blank" rel="noopener" class="sub-line-link">
+                หรือ LINE OA
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. General & Hybrid Athletes -->
+          <article class="service-card">
+            <div class="service-card-top">
+              <span class="service-tag">02 · ATHLETE PERFORMANCE</span>
+              <span style="font-size:0.78rem;font-weight:700;color:var(--muted);">นักกีฬา &amp; สาย Hybrid</span>
+            </div>
+            <h3 style="margin:0;font-size:1.15rem;font-weight:800;">เทรนนักกีฬาทั่วไป &amp; Hybrid Athlete</h3>
+            <p style="margin:0;font-size:0.9rem;color:var(--muted);">
+              สำหรับนักวิ่ง นักกีฬาชนิดต่างๆ และสาย Hybrid ที่ต้องการเพิ่มพละกำลัง ความเร็ว ความอึด และลดโอกาสบาดเจ็บจากการซ้อมหนัก
+            </p>
+            <ul class="service-bullets">
+              <li>โปรแกรม Strength &amp; Conditioning เฉพาะชนิดกีฬาและระยะวิ่ง</li>
+              <li>บริหารโหลดซ้อมแยกวันขาหนักออกจากวันซ้อมความเร็ว/วิ่งยาว</li>
+              <li>วางแผนพลังงาน Carb Cycling เพื่อพีกฟอร์มในวันแข่งขัน</li>
+            </ul>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px;">
+              <button type="button" class="btn btn-dark btn-sm" data-package-ig="บริการเทรนนักกีฬา / Hybrid Athlete (Strength & Conditioning + วิ่ง)">
+                สอบถามทาง IG
+              </button>
+              <a href="https://line.me/R/oaMessage/@baytislab/?%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B5%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%20%E0%B8%AA%E0%B8%99%E0%B9%83%E0%B8%88%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%97%E0%B8%A3%E0%B8%99%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%81%E0%B8%B5%E0%B8%AC%E0%B8%B2%20%2F%20Hybrid%20%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A" target="_blank" rel="noopener" class="sub-line-link">
+                หรือ LINE OA
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. Youth Athlete Development -->
+          <article class="service-card">
+            <div class="service-card-top">
+              <span class="service-tag">03 · YOUTH ATHLETE</span>
+              <span style="font-size:0.78rem;font-weight:700;color:var(--muted);">นักกีฬาเด็ก &amp; เยาวชน</span>
+            </div>
+            <h3 style="margin:0;font-size:1.15rem;font-weight:800;">เทรนนักกีฬาเด็ก &amp; พัฒนาสมรรถภาพเยาวชน</h3>
+            <p style="margin:0;font-size:0.9rem;color:var(--muted);">
+              วางรากฐานร่างกายที่แข็งแรงและคล่องตัวให้เยาวชนตามช่วงวัย ด้วยหลัก Long-Term Athlete Development ที่ปลอดภัยต่อการเจริญเติบโต
+            </p>
+            <ul class="service-bullets">
+              <li>พัฒนาพื้นฐาน Agility, Speed, Balance และ Coordination</li>
+              <li>ฝึกความแข็งแรงด้วยน้ำหนักตัวและแรงต้านที่เหมาะสมกับช่วงอายุ</li>
+              <li>เสริมความมั่นคงของข้อต่อ ลดความเสี่ยงบาดเจ็บจากการซ้อมและแข่ง</li>
+            </ul>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px;">
+              <button type="button" class="btn btn-dark btn-sm" data-package-ig="บริการเทรนนักกีฬาเด็ก & เยาวชน (Youth Athlete Development)">
+                สอบถามทาง IG
+              </button>
+              <a href="https://line.me/R/oaMessage/@baytislab/?%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B5%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%20%E0%B8%AA%E0%B8%99%E0%B9%83%E0%B8%88%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%97%E0%B8%A3%E0%B8%99%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%81%E0%B8%B5%E0%B8%AC%E0%B8%B2%E0%B9%80%E0%B8%94%E0%B9%87%E0%B8%81%20%2F%20%E0%B9%80%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B8%8A%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A" target="_blank" rel="noopener" class="sub-line-link">
+                หรือ LINE OA
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. Sports Massage & Recovery -->
+          <article class="service-card">
+            <div class="service-card-top">
+              <span class="service-tag">04 · SPORTS MASSAGE</span>
+              <span style="font-size:0.78rem;font-weight:700;color:var(--muted);">ดูแลนวดฟื้นฟูถึงที่พัก</span>
+            </div>
+            <h3 style="margin:0;font-size:1.15rem;font-weight:800;">ดูแลนวดฟื้นฟูกล้ามเนื้อ (Mobile Sports Massage)</h3>
+            <p style="margin:0;font-size:0.9rem;color:var(--muted);">
+              บริการนวดกีฬาและคลายกล้ามเนื้อเฉพาะจุดแบบส่วนตัวถึงที่พัก ปรับเทคนิคและแรงกดตามสภาพกล้ามเนื้อของแต่ละบุคคล
+            </p>
+            <ul class="service-bullets">
+              <li>บรรเทาอาการปวดล้าหลังซ้อมหนัก (DOMS) และตึงสะสมจากการทำงาน</li>
+              <li>เลือกเน้นเฉพาะจุดได้ เช่น คอ บ่า ไหล่ สะบัก หลัง หรือขา-น่อง</li>
+              <li>ฟื้นความยืดหยุ่นและช่วงการเคลื่อนไหวพร้อมคำแนะนำการดูแลหลังนวด</li>
+            </ul>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px;">
+              <button type="button" class="btn btn-yellow btn-sm" data-package-ig="บริการนวดฟื้นฟูกล้ามเนื้อ Mobile Sports Massage ถึงที่พัก">
+                จองคิวนวดทาง IG
+              </button>
+              <a href="https://line.me/R/oaMessage/@baytislab/?%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B5%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%20%E0%B8%AA%E0%B8%99%E0%B9%83%E0%B8%88%E0%B8%88%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%99%E0%B8%A7%E0%B8%94%20Mobile%20Sports%20Massage%20%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A" target="_blank" rel="noopener" class="sub-line-link">
+                หรือ LINE OA
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Mobile Sports Massage Video Showcase (Original YouTube Video Preserved!) -->
+        <div id="recover" class="recovery-showcase">
+          <div>
+            <span class="eyebrow on-dark">RECOVERY IN ACTION · VIDEO</span>
+            <h3 style="margin:12px 0 8px;font-size:1.38rem;font-weight:800;line-height:1.3;color:#FFFFFF;">
+              ชมบรรยากาศบริการ <span style="color:var(--yellow);">Mobile Sports Massage</span> ถึงที่พักของคุณ
+            </h3>
+            <p style="margin:0 0 16px;font-size:0.92rem;color:#D1D5DB;">
+              ประเมินจุดตึงและข้อควรระวังก่อนนวดทุกครั้ง ปรับแรงกดตามความสบาย เพื่อฟื้นฟูร่างกายให้พร้อมกลับไปซ้อมและทำงานได้อย่างเต็มประสิทธิภาพโดยไม่ต้องเสียเวลาเดินทาง
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+              <button type="button" class="btn btn-yellow" data-package-ig="สอบถามคิวและรายละเอียดบริการ Mobile Sports Massage ถึงที่พัก">
+                ทักจองคิวนวดทาง IG (@baytislab)
+              </button>
+              <a href="https://line.me/R/oaMessage/@baytislab/?%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B5%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%20%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B8%96%E0%B8%B2%E0%B8%A1%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%99%E0%B8%A7%E0%B8%94%20Mobile%20Sports%20Massage%20%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A" target="_blank" rel="noopener" class="sub-line-link on-dark">
+                หรือติดต่อทาง LINE OA
+              </a>
+            </div>
+          </div>
+
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube.com/embed/i9aDYJlFRaM?rel=0"
+              title="BAYTISLAB Mobile Sports Massage & Muscle Recovery"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
       </div>
-      <button id="nextBtn" class="nav-step-btn" aria-label="หน้าถัดไป">ถัดไป ›</button>
+    </section>
+
+    <!-- ==================== MEASURABLE PROOF / RESULTS (#results) ==================== -->
+    <section id="results" class="section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">03 · MEASURABLE RESULTS</span>
+          <h2 class="section-title">ผลลัพธ์จริงที่วัดเป็นตัวเลขได้</h2>
+          <p class="section-lead">
+            ตัวอย่างการพัฒนาของลูกเทรนที่ปรับตารางซ้อมและโภชนาการตามระบบ BAYTISLAB ควบคู่กับงานประจำ
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Case 1 -->
+          <article class="case-card">
+            <div class="case-top">
+              <div>
+                <div class="case-profile">คุณต้น · พนักงานออฟฟิศ (อายุ 31 ปี)</div>
+                <div class="case-meta">เป้าหมาย: ลดไขมัน + วิ่ง 10K แข็งแรงขึ้น</div>
+              </div>
+              <span class="case-duration">12 สัปดาห์</span>
+            </div>
+
+            <div class="case-stats">
+              <div class="case-stat">
+                <div class="case-stat-val pos">-6.4%</div>
+                <div class="case-stat-lbl">ไขมันในร่างกาย</div>
+              </div>
+              <div class="case-stat">
+                <div class="case-stat-val">5:35 /km</div>
+                <div class="case-stat-lbl">10K (จาก 6:45)</div>
+              </div>
+              <div class="case-stat">
+                <div class="case-stat-val pos">+25 kg</div>
+                <div class="case-stat-lbl">Back Squat</div>
+              </div>
+            </div>
+
+            <p class="case-quote">
+              “เมื่อก่อนวิ่งเสร็จแล้วไปเวทต่อ หมดแรงและปวดเข่าตลอด พอจัดตารางใหม่แยกวันขาหนักกับวันวิ่งหนัก + กินคาร์บตามวันซ้อม น้ำหนักลงแต่แรงเวทกับเพซวิ่งดีขึ้นพร้อมกัน”
+            </p>
+          </article>
+
+          <!-- Case 2 -->
+          <article class="case-card">
+            <div class="case-top">
+              <div>
+                <div class="case-profile">คุณเมย์ · สายวิ่ง Half Marathon (อายุ 28 ปี)</div>
+                <div class="case-meta">เป้าหมาย: ปรับรูปร่างกระชับ + วิ่งเร็วขึ้น</div>
+              </div>
+              <span class="case-duration">16 สัปดาห์</span>
+            </div>
+
+            <div class="case-stats">
+              <div class="case-stat">
+                <div class="case-stat-val pos">-4.2%</div>
+                <div class="case-stat-lbl">ไขมันในร่างกาย</div>
+              </div>
+              <div class="case-stat">
+                <div class="case-stat-val">5:28 /km</div>
+                <div class="case-stat-lbl">21K (จาก 6:10)</div>
+              </div>
+              <div class="case-stat">
+                <div class="case-stat-val pos">+30 kg</div>
+                <div class="case-stat-lbl">Deadlift</div>
+              </div>
+            </div>
+
+            <p class="case-quote">
+              “กินเยอะขึ้นในวันซ้อมยาวตามสูตร Carb Cycling แต่เอวเล็กลงชัดเจน จบฮาล์ฟมาราธอนแบบไม่เป็นตะคริวและฟื้นตัวไวกว่าเดิมมากค่ะ”
+            </p>
+          </article>
+
+          <!-- Case 3 -->
+          <article class="case-card">
+            <div class="case-top">
+              <div>
+                <div class="case-profile">คุณภัทร · เจ้าของธุรกิจเวลาน้อย (อายุ 36 ปี)</div>
+                <div class="case-meta">เป้าหมาย: หุ่นลีนฟิต ซ้อมแค่ 4 วัน/สัปดาห์</div>
+              </div>
+              <span class="case-duration">10 สัปดาห์</span>
+            </div>
+
+            <div class="case-stats">
+              <div class="case-stat">
+                <div class="case-stat-val pos">-5.1%</div>
+                <div class="case-stat-lbl">ไขมันในร่างกาย</div>
+              </div>
+              <div class="case-stat">
+                <div class="case-stat-val">24:40</div>
+                <div class="case-stat-lbl">5K (จาก 31:00)</div>
+              </div>
+              <div class="case-stat">
+                <div class="case-stat-val pos">+17.5 kg</div>
+                <div class="case-stat-lbl">Bench Press</div>
+              </div>
+            </div>
+
+            <p class="case-quote">
+              “ชอบตรงตารางไม่เว่อร์ ทำได้จริงวันละ 45 นาที เมนูอาหารไทยสั่งกินข้างออฟฟิศได้เลย ไม่ต้องทำกับข้าวเองทุกมื้อ”
+            </p>
+          </article>
+        </div>
+
+        <p class="case-note">
+          * ผลลัพธ์ของแต่ละบุคคลขึ้นอยู่กับความสม่ำเสมอ พื้นฐานร่างกาย และโภชนาการในชีวิตประจำวัน
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== PRODUCTIZED SERVICES / PACKAGES (#packages) ==================== -->
+    <section id="packages" class="section section-surface">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow">04 · PRODUCTIZED PACKAGES</span>
+          <h2 class="section-title">เลือกแพ็กเกจที่ตรงกับจังหวะชีวิตของคุณ</h2>
+          <p class="section-lead">
+            เริ่มต้นจากแผน 8 สัปดาห์ทำตามเองได้ทันที หรือให้โค้ชดูแลปรับตารางและโภชนาการรายสัปดาห์แบบใกล้ชิด
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Tier 1 -->
+          <article class="pricing-card">
+            <span class="pricing-badge">TIER 1 · STARTER PLAN</span>
+            <h3 class="pricing-title">ตารางซ้อม Hybrid 8 สัปดาห์ + คู่มือจัดเมนูอาหารไทย</h3>
+            <div class="pricing-price">
+              <span class="pricing-amount num">฿390</span>
+              <span class="pricing-unit">/ ชุด (ไฟล์ PDF)</span>
+            </div>
+            <p class="pricing-desc">
+              เหมาะสำหรับคนที่อยากได้โครงสร้างซ้อมวิ่งควบคู่เวทที่ชัดเจนและจัดเมนูอาหารไทยได้เองทันที
+            </p>
+            <ul class="pricing-list">
+              <li>โปรแกรมซ้อม Hybrid เต็ม 8 สัปดาห์ (เวท + วิ่ง แบบไม่ชนกัน)</li>
+              <li>คู่มือจัดอาหารไทยตามแคลอรีวันซ้อมหนัก vs วันพัก</li>
+              <li>โพยโปรตีนร้านสะดวกซื้อ &amp; อาหารตามสั่ง</li>
+              <li>ตารางคุมความหนักด้วย RPE และ Heart Rate Zone</li>
+            </ul>
+            <div class="pricing-cta">
+              <a href="./ebook.html" class="btn btn-yellow btn-block">
+                ดูรายละเอียด E-Book (฿390) →
+              </a>
+              <button type="button" class="btn btn-dark btn-block" data-package-ig="Tier 1: ตารางซ้อม Hybrid 8 สัปดาห์ + คู่มือจัดเมนูอาหารไทย (ราคา 390 บาท)">
+                สมัคร / สอบถามทาง IG
+              </button>
+              <a href="https://line.me/R/oaMessage/@baytislab/?%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B5%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%20BAYTISLAB%20%E0%B8%AA%E0%B8%99%E0%B9%83%E0%B8%88%20Tier%201%3A%20%E0%B8%95%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%8B%E0%B9%89%E0%B8%AD%E0%B8%A1%20Hybrid%208%20%E0%B8%AA%E0%B8%B1%E0%B8%9B%E0%B8%94%E0%B8%B2%E0%B8%AB%E0%B9%8C%20%2B%20%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B9%84%E0%B8%97%E0%B8%A2%20(390%20%E0%B8%9A%E0%B8%B2%E0%B8%97)%20%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A" target="_blank" rel="noopener" class="sub-line-link">
+                ติดต่อทาง LINE OA
+              </a>
+            </div>
+          </article>
+
+          <!-- Tier 2 (Featured) -->
+          <article class="pricing-card featured">
+            <span class="pricing-badge">TIER 2 · แนะนำที่สุด</span>
+            <h3 class="pricing-title">Online Coaching รายเดือน</h3>
+            <div class="pricing-price">
+              <span class="pricing-amount num">รายเดือน</span>
+              <span class="pricing-unit">/ ปรับแผนเฉพาะบุคคล</span>
+            </div>
+            <p class="pricing-desc">
+              ดูแลครบทั้งโปรแกรมซ้อม โภชนาการ และการตรวจฟอร์มแบบใกล้ชิด ไม่ต้องเดาเองอีกต่อไป
+            </p>
+            <ul class="pricing-list">
+              <li>ออกแบบโปรแกรมซ้อมเวท + วิ่งเฉพาะบุคคลตามตารางชีวิตจริง</li>
+              <li>คำนวณและปรับโภชนาการ Carb Cycling รายสัปดาห์ตามน้ำหนักจริง</li>
+              <li>ตรวจคลิปฟอร์มการฝึก (Video Form Check) แก้จุดเสี่ยงบาดเจ็บ</li>
+              <li>เช็กอินติดตามผลและปรึกษาปัญหาการซ้อมได้ต่อเนื่องทุกสัปดาห์</li>
+            </ul>
+            <div class="pricing-cta">
+              <button type="button" class="btn btn-yellow btn-block" data-package-ig="Tier 2: Online Coaching รายเดือน (ออกแบบโปรแกรมเฉพาะบุคคล + ปรับโภชนาการ + ตรวจฟอร์ม)">
+                สมัคร / สอบถามทาง IG
+              </button>
+              <a href="https://line.me/R/oaMessage/@baytislab/?%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B5%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%20BAYTISLAB%20%E0%B8%AA%E0%B8%99%E0%B9%83%E0%B8%88%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B8%96%E0%B8%B2%E0%B8%A1%20Tier%202%3A%20Online%20Coaching%20%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%94%E0%B8%B7%E0%B8%AD%E0%B8%99%20%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A" target="_blank" rel="noopener" class="sub-line-link on-dark">
+                ติดต่อทาง LINE OA
+              </a>
+            </div>
+          </article>
+
+          <!-- Tier 3 -->
+          <article class="pricing-card">
+            <span class="pricing-badge">TIER 3 · VIP PRIVATE</span>
+            <h3 class="pricing-title">1-on-1 Coaching &amp; Assessment</h3>
+            <div class="pricing-price">
+              <span class="pricing-amount num">Private</span>
+              <span class="pricing-unit">/ ดูแลแบบตัวต่อตัว</span>
+            </div>
+            <p class="pricing-desc">
+              สำหรับผู้ที่ต้องการประเมินสมรรถภาพเชิงลึก เทรนส่วนตัวแบบจับจุด และวางแผนฟื้นฟูร่างกายครบระบบ
+            </p>
+            <ul class="pricing-list">
+              <li>ประเมินสมรรถภาพทางกาย การเคลื่อนไหว (Movement Screen) และจุดอ่อน</li>
+              <li>เทรนส่วนตัว 1-on-1 ปรับเทคนิคเวทและการวิ่งแบบเรียลไทม์</li>
+              <li>วางแผนโภชนาการและการฟื้นตัว (รองรับบริการ Mobile Sports Massage)</li>
+              <li>จำกัดจำนวนรับต่อเดือนเพื่อคุณภาพการดูแลสูงสุด</li>
+            </ul>
+            <div class="pricing-cta">
+              <button type="button" class="btn btn-dark btn-block" data-package-ig="Tier 3: 1-on-1 Coaching & Assessment (ประเมินสมรรถภาพเชิงลึกและเทรนส่วนตัว)">
+                สมัคร / สอบถามทาง IG
+              </button>
+              <a href="https://line.me/R/oaMessage/@baytislab/?%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B5%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A%20BAYTISLAB%20%E0%B8%AA%E0%B8%99%E0%B9%83%E0%B8%88%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B8%96%E0%B8%B2%E0%B8%A1%20Tier%203%3A%201-on-1%20Coaching%20%26%20Assessment%20%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A" target="_blank" rel="noopener" class="sub-line-link">
+                ติดต่อทาง LINE OA
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LIVE E-BOOK STORE SECTION (#ebooks / #store) ==================== -->
+    <section id="ebooks" class="section">
+      <span id="store" aria-hidden="true"></span>
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">05 · POCKET GUIDE &amp; E-BOOK STORE</span>
+          <h2 class="section-title">คลังคู่มือพกพา &amp; E-Book (Member Web Reader)</h2>
+          <p class="section-lead">
+            เล่มที่เปิดขายแล้วสามารถสแกนจ่าย QR ล็อกยอดอัตโนมัติ แนบสลิปบนเว็บ และเข้าอ่านพร้อมเช็กลิสต์ 4 สัปดาห์ได้ทันทีหลังอนุมัติ
+          </p>
+        </div>
+
+        <div id="ebookFilterBar" class="ebook-filter-bar" role="tablist" aria-label="กรองรายการหนังสือ">
+          <button type="button" class="ebook-filter-btn active" data-ebook-filter="all">ทั้งหมดทุกเล่ม</button>
+          <button type="button" class="ebook-filter-btn" data-ebook-filter="live">พร้อมอ่านตอนนี้</button>
+          <button type="button" class="ebook-filter-btn" data-ebook-filter="mini">Pocket Guide ฉบับย่อ</button>
+          <button type="button" class="ebook-filter-btn" data-ebook-filter="ebook">Full E-Book &amp; Program</button>
+        </div>
+
+        <div id="ebookGrid" class="ebook-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== FINAL LEAD-MAGNET CTA BANNER ==================== -->
+    <section class="section-tight section-dark">
+      <div class="container" style="text-align:center;max-width:720px;">
+        <span class="eyebrow on-dark">FREE HYBRID TOOL</span>
+        <h2 class="section-title" style="color:#FFFFFF;">ยังไม่รู้ว่าควรกินกี่แคล และจัดวันวิ่งกับวันเวทยังไง?</h2>
+        <p class="section-lead" style="margin-bottom:24px;">
+          ใช้เครื่องมือคำนวณ Carb Cycling &amp; ตารางซ้อม 7 วันฟรีของ BAYTISLAB รู้ตัวเลขทันทีใน 30 วินาที
+        </p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+          <a href="./calculator.html" class="btn btn-yellow btn-lg">
+            คำนวณแคลอรี &amp; ตารางซ้อมฟรี →
+          </a>
+          <a href="https://ig.me/m/baytislab" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg">
+            ทักแชท IG (@baytislab)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="./index.html" class="brand-logo" style="margin-bottom:12px;">
+            <img src="./assets/brand-avatar.jpg" alt="BAYTISLAB" />
+            <span>BAYTIS<span class="dot">LAB</span></span>
+          </a>
+          <p style="margin:0;font-size:0.88rem;color:#A1A7B5;max-width:340px;">
+            Hybrid Athlete &amp; Sports Science — ออกแบบโปรแกรมซ้อม โภชนาการ และการฟื้นฟูร่างกายด้วยหลักวิทยาศาสตร์การกีฬาสำหรับคนทำงานจริง
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">เมนูลัด</h3>
+          <ul class="footer-links">
+            <li><a href="./ebook.html">E-Book Hybrid (390 บาท)</a></li>
+            <li><a href="./calculator.html">คำนวณแคลอรี &amp; ตารางซ้อมฟรี</a></li>
+            <li><a href="#authority">จุดเด่นด้านวิทยาศาสตร์การกีฬา</a></li>
+            <li><a href="#services">บริการ 4 กลุ่ม &amp; นวดฟื้นฟู</a></li>
+            <li><a href="#results">ผลลัพธ์ลูกค้า</a></li>
+            <li><a href="#packages">แพ็กเกจบริการ</a></li>
+            <li><a href="#ebooks">Pocket Guide ฉบับย่อ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">ช่องทางติดต่อ &amp; โซเชียล</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="https://www.instagram.com/baytislab/" target="_blank" rel="noopener">
+                Instagram (@baytislab) <span class="social-pill-tag">หลัก</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://line.me/R/oaMessage/@baytislab/" target="_blank" rel="noopener">
+                LINE OA (@baytislab) <span class="social-pill-tag sub">รอง</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/@baytislab" target="_blank" rel="noopener">
+                YouTube (@baytislab)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.lemon8-app.com/@baytislab" target="_blank" rel="noopener">
+                Lemon8 (@baytislab)
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="yearNow">2026</span> BAYTISLAB · Hybrid Athlete &amp; Sports Science</span>
+        <span>Primary Contact: IG @baytislab · Secondary: LINE OA @baytislab</span>
+      </div>
     </div>
   </footer>
 
-  <!-- ==================== EXERCISE DEMO MODAL (Tap any exercise on Pages 04-12 & 18!) ==================== -->
-  <dialog id="detail" aria-label="ภาพสาธิตและคีย์ฟอร์มท่าฝึก">
-    <div class="dialogTop">
-      <span>EXERCISE DEMO · BAYTIS LAB</span>
-      <button type="button" id="close">ปิด ×</button>
+  <!-- Checkout / Coffee Modal Backdrop (Keeps #product/ig-fatloss-mini & #coffee live!) -->
+  <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <span id="modalEyebrow" class="eyebrow">QUICK CHECKOUT</span>
+          <h3 id="modalTitle" style="margin:6px 0 0;font-size:1.2rem;font-weight:800;">สั่งซื้อใน 2 ขั้นตอนง่ายๆ</h3>
+        </div>
+        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="ปิด">×</button>
+      </div>
+      <div id="modalBody"></div>
     </div>
-    <div id="focus"></div>
-  </dialog>
+  </div>
 
-  <!-- ==================== IMAGE ZOOM DIALOG ==================== -->
-  <dialog id="imgZoomDialog" class="img-zoom-dialog" aria-label="ขยายภาพประกอบ">
-    <button type="button" id="imgZoomClose" class="img-zoom-close" aria-label="ปิดภาพ">✕</button>
-    <img id="imgZoomTarget" alt="" />
-    <div id="imgZoomCaption" class="img-zoom-caption"></div>
-  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <div id="readerToast" class="reader-toast" role="status" aria-live="polite"></div>
-
-  <script type="module" src="./js/reader.js?v=2"></script>
+  <script type="module" src="./js/site.js?v=5"></script>
 </body>
 </html>
