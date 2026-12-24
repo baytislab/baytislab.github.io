@@ -57,8 +57,10 @@ const progressFill = document.getElementById("progressFill");
 const pageCounter = document.getElementById("pageCounter");
 const prevBtn = document.getElementById("prevBtn");
 const nextBtn = document.getElementById("nextBtn");
-const flowToggleBtn = document.getElementById("flowToggleBtn");
-const flowToggleText = document.getElementById("flowToggleText");
+const stagePrevBtn = document.getElementById("stagePrevBtn");
+const stageNextBtn = document.getElementById("stageNextBtn");
+const modeToggleBtn = document.getElementById("modeToggleBtn");
+const modeToggleText = document.getElementById("modeToggleText");
 
 const tocOpenBtn = document.getElementById("tocOpenBtn");
 const tocCloseBtn = document.getElementById("tocCloseBtn");
@@ -82,7 +84,9 @@ const imgZoomClose = document.getElementById("imgZoomClose");
 
 /* ---------------- Reader State ---------------- */
 let pages = [];
+let pageFrames = [];
 let currentIndex = 0;
+let currentMode = "page"; // "page" (fit-to-screen single page) | "scroll" (mobile flow or desktop full-width scroll)
 let currentUser = null;
 let currentBuyerEmail = "";
 let readerInitialized = false;
@@ -251,28 +255,110 @@ function scheduleCloudSync() {
   }, 1000);
 }
 
-/* ---------------- Layout Scaling (Mobile Flow vs Crisp A4) ---------------- */
+/* ---------------- Layout Scaling & Reading Modes (Fit-to-Screen vs Scroll/Flow) ---------------- */
+function isMobileViewport() {
+  return (document.documentElement.clientWidth || window.innerWidth) <= 820;
+}
+
 function applyScale() {
-  const w = document.documentElement.clientWidth || window.innerWidth;
-  document.documentElement.style.setProperty("--scale", Math.min(1, (w - 20) / 794));
+  if (!pageFrames.length) return;
+  const vw = document.documentElement.clientWidth || window.innerWidth;
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const mobile = vw <= 820;
+
+  if (currentMode === "page") {
+    const padX = vw >= 900 ? 156 : 24;
+    const padY = 58 + 60 + 28; // topbar + bottombar + breathing room
+    const availW = Math.max(260, vw - padX);
+    const availH = Math.max(320, vh - padY);
+    const s = Math.min(1, availW / 794, availH / 1123);
+    const fw = Math.round(794 * s);
+    const fh = Math.round(1123 * s);
+
+    pageFrames.forEach((frame, i) => {
+      const page = pages[i];
+      frame.style.width = `${fw}px`;
+      frame.style.height = `${fh}px`;
+      page.style.transform = `scale(${s})`;
+    });
+  } else {
+    // Scroll mode: on mobile (<= 820px) uses responsive .flow for pages #p02-#p22 + full-width scaled #p01 cover;
+    // on desktop (> 820px) renders crisp full-width A4 pages stacked vertically.
+    const useFlow = mobile;
+    document.body.classList.toggle("flow", useFlow);
+    const availW = Math.max(280, vw - (mobile ? 16 : 48));
+    const s = Math.min(1, availW / 794);
+    const fw = Math.round(794 * s);
+    const fh = Math.round(1123 * s);
+
+    pageFrames.forEach((frame, i) => {
+      const page = pages[i];
+      if (useFlow && i > 0) {
+        frame.style.width = "";
+        frame.style.height = "";
+        page.style.transform = "";
+      } else {
+        frame.style.width = `${fw}px`;
+        frame.style.height = `${fh}px`;
+        page.style.transform = `scale(${s})`;
+      }
+    });
+  }
+  updateModeToggleLabel();
 }
 
-function setFlowMode(isFlow, notify = false) {
-  document.body.classList.toggle("flow", isFlow);
-  flowToggleText.textContent = isFlow ? "ดูหน้า A4" : "อ่านสบาย";
+function updateModeToggleLabel() {
+  if (!modeToggleText) return;
+  const mobile = isMobileViewport();
+  if (currentMode === "page") {
+    modeToggleText.textContent = mobile ? "อ่านสบาย" : "ขยายเลื่อนอ่าน";
+  } else {
+    modeToggleText.textContent = "พอดีจอทีละหน้า";
+  }
+}
+
+function setReadingMode(mode, notify = false) {
+  currentMode = mode === "scroll" ? "scroll" : "page";
+  const mobile = isMobileViewport();
+  document.body.classList.toggle("mode-page", currentMode === "page");
+  document.body.classList.toggle("mode-scroll", currentMode === "scroll");
+  document.body.classList.toggle("flow", currentMode === "scroll" && mobile);
+
   applyScale();
-  if (notify) showToast(isFlow ? "โหมดอ่านสบายบนมือถือ" : "โหมดหน้ากระดาษ A4 เต็มแผ่น");
-}
+  syncActiveFrame();
 
-function updatePositionUI() {
-  if (!pages.length) return;
-  const y = Math.min(window.innerHeight * 0.34, 280);
-  let idx = pages.reduce((last, p, i) => (p.getBoundingClientRect().top <= y ? i : last), 0);
-  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
-    idx = pages.length - 1;
+  if (currentMode === "scroll") {
+    const targetFrame = pageFrames[currentIndex];
+    if (targetFrame) {
+      requestAnimationFrame(() => {
+        const top = targetFrame.getBoundingClientRect().top + window.scrollY - 68;
+        window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+      });
+    }
+  } else {
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  currentIndex = idx;
+  updateChromeUI();
+
+  if (notify) {
+    if (currentMode === "page") {
+      showToast("โหมดทีละหน้าพอดีจอ (กดปุ่ม ‹ › หรือลูกศรซ้าย-ขวาได้)");
+    } else {
+      showToast(mobile ? "โหมดอ่านสบายบนมือถือ" : "โหมดเลื่อนอ่านเต็มความกว้าง (เหมาะตอนกรอกสถิติ)");
+    }
+  }
+}
+
+function syncActiveFrame() {
+  pageFrames.forEach((frame, i) => {
+    frame.classList.toggle("is-active", i === currentIndex);
+  });
+}
+
+function updateChromeUI() {
+  if (!pages.length) return;
+  const idx = currentIndex;
   const pageNum = idx + 1;
   const total = pages.length;
   const pct = Math.round((pageNum / total) * 100);
@@ -282,23 +368,44 @@ function updatePositionUI() {
   pageCounter.textContent = `${pageNum} / ${total}`;
   tocPercentText.textContent = `ความคืบหน้า: ${pct}%`;
 
-  prevBtn.disabled = idx === 0;
-  nextBtn.disabled = idx === total - 1;
+  const atFirst = idx === 0;
+  const atLast = idx === total - 1;
+  prevBtn.disabled = atFirst;
+  nextBtn.disabled = atLast;
+  if (stagePrevBtn) stagePrevBtn.disabled = atFirst;
+  if (stageNextBtn) stageNextBtn.disabled = atLast;
   tocList.querySelectorAll(".toc-item").forEach((el, i) => el.classList.toggle("active", i === idx));
 
   safeSet(STORAGE_PAGE_KEY, idx);
 }
 
-function goToPage(idx) {
+function updatePositionFromScroll() {
+  if (currentMode !== "scroll" || !pageFrames.length) return;
+  const y = Math.min(window.innerHeight * 0.34, 280);
+  let idx = pageFrames.reduce((last, f, i) => (f.getBoundingClientRect().top <= y ? i : last), 0);
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+    idx = pageFrames.length - 1;
+  }
+  if (idx !== currentIndex) {
+    currentIndex = idx;
+    updateChromeUI();
+  }
+}
+
+function goToPage(idx, smooth = true) {
   const clamped = Math.max(0, Math.min(pages.length - 1, idx));
-  const target = pages[clamped];
-  if (!target) return;
-  const top = target.getBoundingClientRect().top + window.scrollY - 66;
-  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   currentIndex = clamped;
-  safeSet(STORAGE_PAGE_KEY, clamped);
+  syncActiveFrame();
+  updateChromeUI();
   scheduleCloudSync();
-  setTimeout(updatePositionUI, 250);
+
+  if (currentMode === "scroll") {
+    const targetFrame = pageFrames[clamped];
+    if (targetFrame) {
+      const top = targetFrame.getBoundingClientRect().top + window.scrollY - 68;
+      window.scrollTo({ top: Math.max(0, top), behavior: smooth ? "smooth" : "instant" });
+    }
+  }
 }
 
 function openToc() {
@@ -591,6 +698,13 @@ function bindV2Interactions() {
 /* ---------------- Initialize Reader ---------------- */
 function initReaderRuntime() {
   pages = Array.from(stage.querySelectorAll(".page"));
+  pageFrames = pages.map((pageEl, i) => {
+    const frame = document.createElement("div");
+    frame.className = i === 0 ? "page-frame is-cover-frame" : "page-frame";
+    pageEl.parentNode.insertBefore(frame, pageEl);
+    frame.appendChild(pageEl);
+    return frame;
+  });
 
   tocList.innerHTML = pages
     .map((p, i) => {
@@ -606,16 +720,19 @@ function initReaderRuntime() {
     .join("");
 
   bindV2Interactions();
-  setFlowMode(window.innerWidth <= 800, false);
 
   const savedIdx = Number(safeGet(STORAGE_PAGE_KEY, "0"));
-  if (Number.isInteger(savedIdx) && savedIdx > 0 && savedIdx < pages.length) {
+  currentIndex = Number.isInteger(savedIdx) && savedIdx >= 0 && savedIdx < pages.length ? savedIdx : 0;
+
+  // Desktop (> 820px): default to crisp Fit-to-Screen Single-Page Mode!
+  // Mobile (<= 820px): default to comfortable Mobile Responsive Flow Mode!
+  setReadingMode(isMobileViewport() ? "scroll" : "page", false);
+
+  if (currentIndex > 0) {
     setTimeout(() => {
-      goToPage(savedIdx);
-      showToast(`อ่านต่อจากหน้า ${savedIdx + 1} ล่าสุด`);
+      if (currentMode === "scroll") goToPage(currentIndex, false);
+      showToast(`อ่านต่อจากหน้า ${currentIndex + 1} ล่าสุด`);
     }, 120);
-  } else {
-    updatePositionUI();
   }
 
   if (!readerInitialized) {
@@ -628,7 +745,13 @@ function initReaderRuntime() {
     });
     prevBtn.addEventListener("click", () => goToPage(currentIndex - 1));
     nextBtn.addEventListener("click", () => goToPage(currentIndex + 1));
-    flowToggleBtn.addEventListener("click", () => setFlowMode(!document.body.classList.contains("flow"), true));
+    if (stagePrevBtn) stagePrevBtn.addEventListener("click", () => goToPage(currentIndex - 1));
+    if (stageNextBtn) stageNextBtn.addEventListener("click", () => goToPage(currentIndex + 1));
+    if (modeToggleBtn) {
+      modeToggleBtn.addEventListener("click", () => {
+        setReadingMode(currentMode === "page" ? "scroll" : "page", true);
+      });
+    }
     tocOpenBtn.addEventListener("click", openToc);
     pageIndicatorWrap.addEventListener("click", openToc);
     tocCloseBtn.addEventListener("click", closeToc);
@@ -641,13 +764,47 @@ function initReaderRuntime() {
     imgZoomTarget.addEventListener("click", () => imgZoomDialog.close());
     imgZoomDialog.addEventListener("click", (e) => { if (e.target === imgZoomDialog) imgZoomDialog.close(); });
 
+    // Keyboard Left/Right navigation in Single-Page Fit Mode
+    document.addEventListener("keydown", (e) => {
+      if (document.body.classList.contains("reader-locked")) return;
+      if (detailDialog.open || imgZoomDialog.open || tocDrawer.classList.contains("open")) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (currentMode !== "page") return;
+      if (e.key === "ArrowRight" || e.key === "PageDown") {
+        e.preventDefault();
+        goToPage(currentIndex + 1);
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        e.preventDefault();
+        goToPage(currentIndex - 1);
+      }
+    });
+
+    // Touch horizontal swipe in Single-Page Fit Mode
+    let touchStartX = 0;
+    let touchStartY = 0;
+    stage.addEventListener("touchstart", (e) => {
+      if (currentMode !== "page" || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      if (currentMode !== "page" || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) goToPage(currentIndex + 1);
+        else goToPage(currentIndex - 1);
+      }
+    }, { passive: true });
+
     window.addEventListener("resize", applyScale);
     let scrollTick = false;
     window.addEventListener("scroll", () => {
       if (scrollTick) return;
       scrollTick = true;
       requestAnimationFrame(() => {
-        updatePositionUI();
+        updatePositionFromScroll();
         scrollTick = false;
       });
     }, { passive: true });
@@ -695,6 +852,7 @@ signOutBtn.addEventListener("click", async () => {
   currentUser = null;
   stage.innerHTML = "";
   pages = [];
+  pageFrames = [];
   accessCodeInput.value = "";
   unlockStatus.textContent = "";
   showAuthStep(stepEmail);
