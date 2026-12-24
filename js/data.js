@@ -290,6 +290,49 @@ export const PRODUCTS = [
     ]
   },
   {
+    id: "ebook-hybrid-4day",
+    bookSlug: "hybrid-4day",
+    category: "ebook",
+    badge: "FLAGSHIP E-BOOK · พร้อมอ่าน",
+    featured: true,
+    bestseller: true,
+    comingSoon: false,
+    readerUrl: "./ebooks/hybrid-4day/",
+    qrImage: "./assets/qr-hybrid-390.jpg",
+    qrFixedAmount: true,
+    title: "HYBRID TRAINING & NUTRITION (4 Days/Week)",
+    subtitle: "คู่มือฉบับเต็ม V2 (22 หน้า) ภาพมาสคอตสาธิตละเอียดครบทุกท่า + ซ้อม 4 วัน/สัปดาห์ 8–12 สัปดาห์ + Carb Cycling + คู่มืออาหารไทย + บัตรบันทึกการซ้อม D1–D4 ซิงค์คลาวด์",
+    price: 390,
+    originalPrice: 590,
+    pages: "22 หน้า · Member Web Reader + บัตรบันทึก 12 สัปดาห์",
+    format: "Flagship Edition V2",
+    coverImage: "./assets/cover-hybrid-ebook-390.jpg?v=2",
+    accent: "#FACC15",
+    coverTag: "FLAGSHIP EDITION",
+    coverLine1: "HYBRID TRAINING",
+    coverLine2: "& NUTRITION",
+    checkoutUrl: "",
+    highlights: [
+      "โครงสร้างโปรแกรมซ้อม Hybrid 8–12 สัปดาห์ (4 วัน/สัปดาห์) ลด Interference Effect พร้อมสัปดาห์ Deload",
+      "ระบบโภชนาการ Carb Cycling แยกวันซ้อมหนัก vs วันพัก + คู่มือจัดอาหารไทยแบบไม่ชั่งกรัม",
+      "อ่านผ่านระบบ Member Web Reader ป้องกันการส่งต่อ + ตารางบันทึกผลและเช็กลิสต์ 12 สัปดาห์ + งานวิจัยอ้างอิงจริง"
+    ],
+    sampleChapters: [
+      {
+        title: "บทที่ 1–6 · โครงสร้างซ้อม 4 วัน/สัปดาห์ (Phase 1–3, 12 สัปดาห์)",
+        body: "แยกวันเวทขาหนัก (D1) ออกจากวันวิ่งคุณภาพ/วิ่งยาว (D4) ชัดเจน พร้อมวิธีคุมความหนักด้วย RPE และ Zone 2 ตามหลักวิทยาศาสตร์การกีฬา"
+      },
+      {
+        title: "บทที่ 9–12 · Carb Cycling + คู่มือจัดอาหารไทยที่ใช้ได้จริง",
+        body: "ปรับสัดส่วนคาร์บระหว่างวันซ้อมหนัก (5–6 g/kg) กับวันพัก (2.5–3.5 g/kg) โดยคงโปรตีน 1.8–2.2 g/kg พร้อมโพยร้านตามสั่งและ 7-Eleven"
+      },
+      {
+        title: "บทที่ 14–16 · Recovery Protocol + ตารางบันทึกผล 12 สัปดาห์",
+        body: "แนวทางการนอน 7–9 ชม., 5 สัญญาณ Overtraining, คลายบาดเจ็บยอดฮิต และตารางบันทึกน้ำหนักเวท + เพซวิ่ง + เช็กลิสต์ 12 สัปดาห์"
+      }
+    ]
+  },
+  {
     id: "ebook-strength-blueprint",
     category: "ebook",
     badge: "COMING SOON",
