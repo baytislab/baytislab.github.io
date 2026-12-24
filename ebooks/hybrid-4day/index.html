@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>HYBRID TRAINING &amp; NUTRITION V2 (22 หน้า) | BAYTIS LAB Member Reader</title>
+  <meta name="description" content="BAYTIS LAB Member E-Book Reader — Hybrid Training & Nutrition Visual Field Manual 22 หน้า (สำหรับผู้มีสิทธิ์เข้าถึงเท่านั้น)" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0B0B0D" />
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/pages.css?v=2" />
+  <link rel="stylesheet" href="./css/reader.css?v=2" />
+</head>
+<body class="reader-locked">
+
+  <!-- ==================== BUYER-ONLY AUTHENTICATION GATE ==================== -->
+  <div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-label="เข้าสู่ระบบอ่าน E-Book">
+    <div class="auth-card">
+      <div class="auth-logo-wrap">
+        <img src="../../assets/brand-avatar.jpg" alt="BAYTIS LAB" style="width:68px;height:68px;border-radius:50%;border:2.5px solid #FACC15;object-fit:cover;" />
+        <span class="auth-badge">BAYTIS LAB · FLAGSHIP MEMBER READER</span>
+      </div>
+
+      <!-- Loading state -->
+      <div id="stepLoading" class="auth-step">
+        <h1>กำลังตรวจสอบสิทธิ์...</h1>
+        <p style="margin-top:6px;">รอสักครู่นะครับ กำลังเชื่อมต่อบัญชีผู้อ่านของคุณ</p>
+      </div>
+
+      <!-- Step 1: Enter Email + Access Code (Zero Rate Limit) -->
+      <div id="stepEmail" class="auth-step hidden">
+        <h1>HYBRID TRAINING &amp; NUTRITION<br /><span style="font-size:0.95rem;color:#525866;">ฉบับเต็ม V2 (22 หน้า) · 4 Days/Week Visual Manual</span></h1>
+        <p style="margin-top:6px;">กรอกอีเมลและรหัสปลดล็อกที่ได้รับหลังสั่งซื้อ เพื่อเข้าอ่านหนังสือ ดูภาพสาธิตทุกท่า และใช้บัตรบันทึกการซ้อม 12 สัปดาห์ทันที</p>
+
+        <form id="unlockForm" class="auth-form" style="margin-top:16px;">
+          <label class="auth-label" for="buyerEmailInput">อีเมลที่ลงทะเบียนสิทธิ์ (Gmail)</label>
+          <input id="buyerEmailInput" class="auth-input" type="email" placeholder="example@gmail.com" autocomplete="email" required />
+
+          <label class="auth-label" for="accessCodeInput" style="margin-top:4px;">รหัสปลดล็อก / รหัสออเดอร์</label>
+          <input id="accessCodeInput" class="auth-input" type="text" placeholder="เช่น BL-470176" autocomplete="off" required style="text-transform:uppercase;font-weight:700;letter-spacing:0.06em;" />
+
+          <div id="unlockStatus" class="auth-status"></div>
+          <button id="unlockBtn" type="submit" class="auth-btn">ปลดล็อกและเปิดอ่านทันที</button>
+        </form>
+
+        <div class="auth-divider"></div>
+        <p style="font-size:0.8rem;">ยังไม่ได้สั่งซื้อ หรือจำรหัสปลดล็อกไม่ได้?</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+          <a href="../../ebook.html#order" class="auth-btn secondary" style="font-size:0.82rem;">สั่งซื้อ (฿390)</a>
+          <a href="https://ig.me/m/baytislab" target="_blank" rel="noopener" class="auth-btn secondary" style="font-size:0.82rem;">ทัก IG @baytislab</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOP READER BAR ==================== -->
+  <header class="reader-topbar">
+    <div class="topbar-left">
+      <button id="tocOpenBtn" class="ui-btn" aria-label="เปิดสารบัญ" aria-controls="tocDrawer" aria-expanded="false">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span class="btn-label-desktop">สารบัญ</span>
+      </button>
+      <div class="topbar-brand">
+        <span class="topbar-book-title">HYBRID TRAINING &amp; NUTRITION V2</span>
+        <span class="topbar-sub" id="topbarProgressLabel">BAYTIS LAB · หน้า 01 / 22</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="flowToggleBtn" class="ui-btn" title="สลับโหมดอ่านสบายบนมือถือ / หน้า A4">
+        <span id="flowToggleText">ดูหน้า A4</span>
+      </button>
+    </div>
+
+    <div class="progress-track" aria-hidden="true">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- ==================== TABLE OF CONTENTS DRAWER ==================== -->
+  <div id="tocBackdrop" class="toc-backdrop" aria-hidden="true"></div>
+  <aside id="tocDrawer" class="toc-drawer" aria-label="สารบัญหนังสือ" aria-hidden="true">
+    <div class="toc-head">
+      <div>
+        <div class="toc-kicker">BAYTIS LAB · FLAGSHIP V2</div>
+        <h2 class="toc-title">สารบัญ (22 หน้า)</h2>
+      </div>
+      <button id="tocCloseBtn" class="ui-btn icon-only" aria-label="ปิดสารบัญ">✕</button>
+    </div>
+
+    <div class="toc-progress-summary">
+      <span id="tocPercentText">ความคืบหน้า: 5%</span>
+      <span>ล็อกสิทธิ์เฉพาะสมาชิก ✓</span>
+    </div>
+
+    <nav id="tocList" class="toc-list"></nav>
+
+    <div class="toc-foot">
+      <div style="font-size:0.74rem;color:var(--muted);text-align:center;" id="tocBuyerInfo"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <a href="../../calculator.html" class="ui-btn" style="width:100%;">คำนวณแคลอรี</a>
+        <button id="signOutBtn" class="ui-btn" style="width:100%;">ออกจากระบบ</button>
+      </div>
+      <a href="../../index.html" class="ui-btn" style="width:100%;">← กลับหน้าหลัก BAYTIS LAB</a>
+    </div>
+  </aside>
+
+  <!-- ==================== PROTECTED BOOK STAGE (LOADED ONLY AFTER VERIFIED LOGIN) ==================== -->
+  <main id="readerStage" class="reader-stage" aria-label="เนื้อหา E-Book Hybrid Training & Nutrition V2"></main>
+
+  <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
+  <footer class="reader-bottombar" aria-label="แถบเปลี่ยนหน้า">
+    <div class="bottombar-inner">
+      <button id="prevBtn" class="nav-step-btn" aria-label="หน้าก่อนหน้า">‹ ก่อนหน้า</button>
+      <div id="pageIndicatorWrap" class="page-indicator-wrap" title="แตะเพื่อเปิดสารบัญ">
+        <span id="pageCounter" class="page-counter">1 / 22</span>
+        <span class="page-hint">แตะเพื่อเลือกบท</span>
+      </div>
+      <button id="nextBtn" class="nav-step-btn" aria-label="หน้าถัดไป">ถัดไป ›</button>
+    </div>
+  </footer>
+
+  <!-- ==================== EXERCISE DEMO MODAL (Tap any exercise on Pages 04-12 & 18!) ==================== -->
+  <dialog id="detail" aria-label="ภาพสาธิตและคีย์ฟอร์มท่าฝึก">
+    <div class="dialogTop">
+      <span>EXERCISE DEMO · BAYTIS LAB</span>
+      <button type="button" id="close">ปิด ×</button>
+    </div>
+    <div id="focus"></div>
+  </dialog>
+
+  <!-- ==================== IMAGE ZOOM DIALOG ==================== -->
+  <dialog id="imgZoomDialog" class="img-zoom-dialog" aria-label="ขยายภาพประกอบ">
+    <button type="button" id="imgZoomClose" class="img-zoom-close" aria-label="ปิดภาพ">✕</button>
+    <img id="imgZoomTarget" alt="" />
+    <div id="imgZoomCaption" class="img-zoom-caption"></div>
+  </dialog>
+
+  <div id="readerToast" class="reader-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/reader.js?v=2"></script>
+</body>
+</html>
